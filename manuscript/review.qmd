@@ -19,6 +19,11 @@ format:
     toc: true
 ---
 
+```{r}
+#| include: false
+here::i_am("manuscript/review.qmd")
+```
+
 {{< pagebreak >}}
 
 # Reviewer 1
@@ -239,10 +244,23 @@ Was there a sensitivity assessment made say with 10 or 100x larger ?
 
 **Response**
 
-*Response to be added.*
+Thank you for highlighting this.
+We ran a sensitivity analysis to assess the impact of the sample size on the precision of our results for the epidemic scenarios (@fig-replicate-sensitivity).
 
-**Charlie**: I think we can just do a set of runs with 10, 25, 50 and 100 and show that the mean and error bars are pretty similar from 25 onwards, or something like that.
-Basically some very small analysis to show it's not a big issue.
+```{r}
+#| label: fig-replicate-sensitivity
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   Monte Carlo precision of estimated reductions in final epidemic size and peak daily incidence as the number of replicates increases.
+#|   For each pathogen archetype (influenza-like and SARS-CoV-2-like), we paired 100 intervention runs (random allocation, 40% coverage, 60% efficacy) with 100 no-intervention runs by iteration.
+#|   For each pair, we expressed the difference between baseline and intervention outcomes as a percentage of baseline.
+#|   At each batch size (10, 25, 50 or 100 pairs), we drew 1,000 bootstrap samples with replacement from the 100 paired reductions.
+#|   Within each sample, we calculated the 5th percentile, mean and 95th percentile of the reductions (columns).
+#|   Points show the median of each statistic across bootstrap samples. Bars show its central 90% sampling interval (5th to 95th percentiles across samples).
+#|   Dashed lines show each statistic calculated from all 100 pairs.
+knitr::include_graphics(here::here("scripts", "sample_size", "sample-size-epidemic.png"))
+```
 
 ::: {.callout-note collapse="true" title="Comment 13"}
 - The definition of "high-risk settings" (i.e. list of locations) should be stated explicitly in the main manuscript .
