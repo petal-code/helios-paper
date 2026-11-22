@@ -57,7 +57,7 @@ sampling_intervals <- function(x) {
   full <- effect_stats(x)
   map_dfr(replicate_counts, function(n) {
     draws <- replicate(1000, effect_stats(sample(x, n, replace = TRUE)))
-    bounds <- apply(draws, 1, quantile, c(0.025, 0.5, 0.975))
+    bounds <- apply(draws, 1, quantile, c(0.05, 0.5, 0.95))
     tibble(
       n = n,
       statistic = names(full),
