@@ -125,11 +125,18 @@ panel_a <- ggplot(
 panel_a
 
 # Targeting results
+# Targeted runs are saved in this figure's outputs folder. The random runs are identical to the
+# Figure 2 runs with the same settings and seed, so they are run once and read from the Figure 2
+# outputs folder (see figures/endemic_simulations_workstation.R).
 dir_sim <- here::here("figures", "endemic_targeting", "outputs")
-files <- list.files(path = dir_sim, pattern = "\\.rds$", full.names = TRUE)
+dir_sim_random <- here::here("figures", "endemic_scenario", "outputs")
+files <- c(
+  list.files(path = dir_sim, pattern = "\\.rds$", full.names = TRUE),
+  list.files(path = dir_sim_random, pattern = "\\.rds$", full.names = TRUE)
+)
 
 if (length(files) == 0L) {
-  stop("No archived simulation outputs found in ", dir_sim)
+  stop("No archived simulation outputs found in ", dir_sim, " or ", dir_sim_random)
 }
 
 read_simulation <- function(filepath) {
@@ -160,8 +167,8 @@ all_sims <- map_dfr(files, read_simulation)
 metrics <- all_sims |>
   mutate(
     window = case_when(
-      year %in% 5:7 ~ "baseline",
-      year %in% 15:17 ~ "post",
+      year %in% 11:20 ~ "baseline", # Years 1-10 are burn-in
+      year %in% 31:40 ~ "post", # Intervention starts in year 21; years 21-30 are the transition
       TRUE ~ NA_character_
     )
   ) |>
@@ -176,7 +183,9 @@ metrics <- metrics |>
   mutate(
     efficacy = round(efficacy, 1),
     coverage = round(coverage, 1)
-  )
+  ) |>
+  # Keep only the Figure 3 settings (the Figure 2 folder also contains 100% coverage and efficacy)
+  filter(coverage <= 0.8, efficacy <= 0.8)
 
 # % reduction per run
 reductions <- metrics |>
@@ -215,6 +224,7 @@ summarise_manuscript <- function(data) {
     summarise(
       n = sum(!is.na(value)),
       mean_value = mean(value, na.rm = TRUE),
+      median_value = median(value, na.rm = TRUE),
       min_value = min(value, na.rm = TRUE),
       max_value = max(value, na.rm = TRUE),
       q05 = quantile(value, 0.05, na.rm = TRUE),
@@ -710,6 +720,70 @@ final_figure
 ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
+  width = 12,
+  height = 14,
+  units = "in",
+  dpi = 600
+)
+
+
+# Alternative summary of relative extra impact (panels C and F) for comparison
+# Relative extra impact is calculated for each random/targeted pair. The figure above summarises it
+# by the mean and range across pairs. Because the per-pair ratio divides by the random run's
+# reduction, which is close to zero in some low coverage and efficacy runs, a few pairs can dominate
+# the mean and range. This version summarises the same per-pair values by the median and
+# interquartile range instead; all other panels are unchanged.
+summarise_rel_impact_median <- function(data, pathogen) {
+  data |>
+    filter(
+      archetype == pathogen,
+      efficacy %in% c(0.4, 0.6, 0.8),
+      coverage %in% c(0.2, 0.4, 0.6, 0.8)
+    ) |>
+    group_by(coverage, efficacy) |>
+    summarise(
+      median_rel_impact = median(rel_extra_impact, na.rm = TRUE),
+      low = quantile(rel_extra_impact, 0.25, na.rm = TRUE),
+      high = quantile(rel_extra_impact, 0.75, na.rm = TRUE),
+      .groups = "drop"
+    ) |>
+    mutate(coverage_label = scales::percent(coverage, accuracy = 1))
+}
+
+panel_c_median <- (panel_c %+% summarise_rel_impact_median(reductions_paired, "sars_cov_2")) +
+  aes(y = median_rel_impact) +
+  labs(y = "Relative Extra Impact\n(median, IQR)")
+panel_f_median <- (panel_f %+% summarise_rel_impact_median(reductions_paired, "flu")) +
+  aes(y = median_rel_impact) +
+  labs(y = "Relative Extra Impact\n(median, IQR)")
+
+final_figure_median <- plot_grid(
+  panel_a,
+  plot_grid(
+    panel_b,
+    plot_grid(panel_c_median, panel_d, ncol = 1, labels = c("C", "D"), label_size = 14, align = "v"),
+    ncol = 2,
+    labels = c("B", ""),
+    label_size = 14
+  ),
+  plot_grid(
+    panel_e,
+    plot_grid(panel_f_median, panel_g, ncol = 1, labels = c("F", "G"), label_size = 14, align = "v"),
+    ncol = 2,
+    labels = c("E", ""),
+    label_size = 14
+  ),
+  ncol = 1,
+  nrow = 3,
+  rel_heights = c(1, 2.5, 2.5),
+  labels = c("A", "")
+)
+
+final_figure_median
+
+ggsave(
+  filename = here::here("figures", "endemic_targeting", "plot_median_iqr.png"),
+  plot = final_figure_median,
   width = 12,
   height = 14,
   units = "in",

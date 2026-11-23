@@ -43,8 +43,8 @@ all_sims <- purrr::map_dfr(files, read_simulation)
 metrics <- all_sims |>
   mutate(
     window = case_when(
-      year %in% 5:7 ~ "baseline",
-      year %in% 15:17 ~ "post"
+      year %in% 11:20 ~ "baseline", # Years 1-10 are burn-in
+      year %in% 31:40 ~ "post" # Intervention starts in year 21; years 21-30 are the transition
     )
   ) |>
   filter(!is.na(window)) |>

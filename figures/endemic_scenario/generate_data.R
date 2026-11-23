@@ -3,7 +3,7 @@ source(here::here("packages.R"))
 # Core parameters
 archetypes <- c("flu", "sars_cov_2")
 iterations <- 1:25
-years_to_simulate <- 20
+years_to_simulate <- 40
 simulation_time_days <- (365 * years_to_simulate)
 human_population <- 50000
 duration_of_immunity <- 365
@@ -118,7 +118,7 @@ for (i in 1:nrow(simulations_to_run)) {
         coverage_target = "square_footage",
         coverage_type = simulations_to_run$coverage_type[i],
         efficacy = simulations_to_run$efficacy[i],
-        timestep = 365 * 10 * 2
+        timestep = 365 * 20 * 2 # Turn on UV-C at the start of year 21, adjust for dt=0.5
       )
   }
 
