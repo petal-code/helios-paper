@@ -211,9 +211,9 @@ Similarly, previous work has highlighted that aggregated mobile network data can
 
 **Response**
 
-*Response to be added.*
-
-**Charlie**: This is vague but let's find a couple of examples of this and just address them to show we're taking this seriously (if there are any, this is fair comment).
+* Leisure venue size and visit frequency (mean 50, overdispersion of 2, and mean of three visits per week)
+* Pathogen natural history parameters (R2C6 independently flags these as needing references)
+* Dwell times in the Wells-Riley calculation (12 hours at home, 8 at school or work, and 2.5 at leisure venues)
 
 ::: {.callout-note collapse="true" title="Comment 11"}
 - In the background it is said that "…we lack a coherent framework to quantify the impact of IAQ interventions in airborne transmission dynamics".
