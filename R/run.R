@@ -44,7 +44,7 @@ assign_simulations <- function(
   simulation_group_index <- rep(1:n_nodes, times = sims_per_node)
 }
 
-run_simulation_hipercow <- function(
+run_simulation <- function(
   parameters,
   file_save = FALSE,
   directory = NULL,
