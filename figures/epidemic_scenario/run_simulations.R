@@ -14,7 +14,7 @@ message("Saving paired simulations to ", output_dir)
 
 purrr::walk(
   parameter_lists,
-  run_simulation_hipercow,
+  run_simulation,
   file_save = TRUE,
   directory = paste0(output_dir, "/"),
   paired_seed = TRUE,
