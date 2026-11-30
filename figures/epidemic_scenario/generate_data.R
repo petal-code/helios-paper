@@ -5,7 +5,6 @@ config <- list(
   dt = 0.5,
   simulation_time_days = 4 * 365,
   timestep_uvc_on = 1,
-  disable_hospitalisation = TRUE,
   human_population = 50000,
   setting_size = list(
     size_per_individual_workplace = 10,
@@ -16,11 +15,13 @@ config <- list(
 )
 
 # Number of simulations per scenario
-N <- 25
+N <- 50
+
+archetypes <- c("flu", "sars_cov_2")
 
 # Generate all parameter lists for this figure
 simulation_settings <- tidyr::crossing(
-  archetype = c("flu", "sars_cov_2"),
+  archetype = archetypes,
   coverage_type = c("random", "targeted_riskiness"),
   coverage = seq(0, 1, by = 0.2),
   riskiness = "setting_specific_riskiness",
@@ -31,7 +32,7 @@ simulation_settings <- tidyr::crossing(
 ) |>
   mutate(
     id = row_number(),
-    seed = 1000 + id
+    seed = 1000 * match(archetype, archetypes) + iteration
   )
 
 parameter_lists <- purrr::pmap(
