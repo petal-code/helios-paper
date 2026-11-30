@@ -9,7 +9,9 @@ parameter_lists <- readRDS(file.path(
 ))
 
 output_dir <- file.path(data_dir, version)
-if (!dir.create(output_dir)) stop("Could not create output directory: ", output_dir)
+if (!dir.create(output_dir)) {
+  stop("Could not create output directory: ", output_dir)
+}
 message("Saving paired simulations to ", output_dir)
 
 purrr::walk(
