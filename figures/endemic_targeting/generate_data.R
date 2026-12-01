@@ -3,7 +3,7 @@ source(here::here("packages.R"))
 
 # Core parameters
 archetypes <- c("flu", "sars_cov_2")
-iterations <- 1:25
+iterations <- 1:50
 years_to_simulate <- 40
 simulation_time_days <- (365 * years_to_simulate)
 human_population <- 50000
@@ -47,11 +47,6 @@ simulations_to_run <- rbind(
   )
 )
 
-# Seed by archetype and iteration only, so that every coverage, efficacy and
-# allocation strategy within a replicate shares a seed. Runs in the same
-# replicate are then identical until the intervention switches on, and
-# random and targeted runs can be compared as pairs. Figure 2 uses the same
-# seeds, so its random allocation runs match those here.
 simulations_to_run <- simulations_to_run |>
   dplyr::mutate(
     scenario = "endemic",
@@ -121,7 +116,7 @@ for (i in 1:nrow(simulations_to_run)) {
         coverage_target = "square_footage",
         coverage_type = simulations_to_run$coverage_type[i],
         efficacy = simulations_to_run$efficacy[i],
-        timestep = 365 * 20 * 2 # Turn on UV-C at the start of year 21, adjust for dt=0.5
+        timestep = 365 * 20 * 2 # Turn on UV-C 20 years in, adjust for dt=0.5
       )
   }
 

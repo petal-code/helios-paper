@@ -73,14 +73,14 @@ reductions_summary <- reductions |>
   group_by(archetype, coverage, efficacy) |>
   summarise(
     mean_incidence_reduction = mean(incidence_reduction, na.rm = TRUE),
-    low_incidence = min(incidence_reduction, na.rm = TRUE),
-    hi_incidence = max(incidence_reduction, na.rm = TRUE),
+    low_incidence = quantile(incidence_reduction, 0.025, na.rm = TRUE),
+    hi_incidence = quantile(incidence_reduction, 0.975, na.rm = TRUE),
     mean_active_reduction = mean(active_infected_reduction, na.rm = TRUE),
-    low_active = min(active_infected_reduction, na.rm = TRUE),
-    hi_active = max(active_infected_reduction, na.rm = TRUE),
+    low_active = quantile(active_infected_reduction, 0.025, na.rm = TRUE),
+    hi_active = quantile(active_infected_reduction, 0.975, na.rm = TRUE),
     mean_prevalence_reduction = mean(prevalence_reduction, na.rm = TRUE),
-    low_prev = min(prevalence_reduction, na.rm = TRUE),
-    hi_prev = max(prevalence_reduction, na.rm = TRUE),
+    low_prev = quantile(prevalence_reduction, 0.025, na.rm = TRUE),
+    hi_prev = quantile(prevalence_reduction, 0.975, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -169,8 +169,8 @@ post_active_sc2 <- metrics |>
   group_by(archetype, coverage, efficacy) |>
   summarise(
     mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = min(mean_prevalence, na.rm = TRUE),
-    hi = max(mean_prevalence, na.rm = TRUE),
+    low = quantile(mean_prevalence, 0.025, na.rm = TRUE),
+    hi = quantile(mean_prevalence, 0.975, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -295,8 +295,8 @@ post_active_flu <- metrics |>
   group_by(archetype, coverage, efficacy) |>
   summarise(
     mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = min(mean_prevalence, na.rm = TRUE),
-    hi = max(mean_prevalence, na.rm = TRUE),
+    low = quantile(mean_prevalence, 0.025, na.rm = TRUE),
+    hi = quantile(mean_prevalence, 0.975, na.rm = TRUE),
     .groups = "drop"
   )
 
