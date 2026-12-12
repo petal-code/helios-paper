@@ -267,8 +267,8 @@ panel_b_summary <- reductions |>
   group_by(efficacy, coverage, coverage_type) |>
   summarise(
     mean_reduction = mean(pct_reduction_incidence, na.rm = TRUE),
-    low = quantile(pct_reduction_incidence, 0.025, na.rm = TRUE),
-    hi = quantile(pct_reduction_incidence, 0.975, na.rm = TRUE),
+    low = quantile(pct_reduction_incidence, 0.05, na.rm = TRUE),
+    hi = quantile(pct_reduction_incidence, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -350,8 +350,8 @@ panel_c_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_rel_impact = mean(rel_extra_impact, na.rm = TRUE),
-    low = quantile(rel_extra_impact, 0.025, na.rm = TRUE),
-    high = quantile(rel_extra_impact, 0.975, na.rm = TRUE),
+    low = quantile(rel_extra_impact, 0.05, na.rm = TRUE),
+    high = quantile(rel_extra_impact, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -412,8 +412,8 @@ panel_d_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_diff = mean(diff_inc, na.rm = TRUE),
-    low = quantile(diff_inc, 0.025, na.rm = TRUE),
-    high = quantile(diff_inc, 0.975, na.rm = TRUE),
+    low = quantile(diff_inc, 0.05, na.rm = TRUE),
+    high = quantile(diff_inc, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -468,8 +468,8 @@ panel_e_summary <- reductions |>
   group_by(efficacy, coverage, coverage_type) |>
   summarise(
     mean_reduction = mean(pct_reduction_incidence, na.rm = TRUE),
-    low = quantile(pct_reduction_incidence, 0.025, na.rm = TRUE),
-    hi = quantile(pct_reduction_incidence, 0.975, na.rm = TRUE),
+    low = quantile(pct_reduction_incidence, 0.05, na.rm = TRUE),
+    hi = quantile(pct_reduction_incidence, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -549,8 +549,8 @@ panel_f_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_rel_impact = mean(rel_extra_impact, na.rm = TRUE),
-    low = quantile(rel_extra_impact, 0.025, na.rm = TRUE),
-    high = quantile(rel_extra_impact, 0.975, na.rm = TRUE),
+    low = quantile(rel_extra_impact, 0.05, na.rm = TRUE),
+    high = quantile(rel_extra_impact, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -609,8 +609,8 @@ panel_g_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_diff = mean(diff_inc, na.rm = TRUE),
-    low = quantile(diff_inc, 0.025, na.rm = TRUE),
-    high = quantile(diff_inc, 0.975, na.rm = TRUE),
+    low = quantile(diff_inc, 0.05, na.rm = TRUE),
+    high = quantile(diff_inc, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -655,10 +655,14 @@ panel_g <- ggplot(
 panel_g
 
 
+# Extra space at the top of each labelled panel, so the panel letter does not overlap the y-axis
+# title:
+tag_space <- theme(plot.margin = margin(t = 22, r = 5.5, b = 5.5, l = 5.5))
+
 # SC2 plot
 right_col <- plot_grid(
-  panel_c,
-  panel_d,
+  panel_c + tag_space,
+  panel_d + tag_space,
   ncol = 1,
   labels = c("C", "D"),
   label_size = 14,
@@ -667,7 +671,7 @@ right_col <- plot_grid(
 )
 
 combined_sc2_plot <- plot_grid(
-  panel_b,
+  panel_b + tag_space,
   right_col,
   ncol = 2,
   labels = c("B", ""),
@@ -679,8 +683,8 @@ combined_sc2_plot
 
 # Flu plot
 right_col <- plot_grid(
-  panel_f,
-  panel_g,
+  panel_f + tag_space,
+  panel_g + tag_space,
   ncol = 1,
   labels = c("F", "G"),
   label_size = 14,
@@ -689,7 +693,7 @@ right_col <- plot_grid(
 )
 
 combined_flu_plot <- plot_grid(
-  panel_e,
+  panel_e + tag_space,
   right_col,
   ncol = 2,
   labels = c("E", ""),
@@ -716,7 +720,7 @@ ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
   width = 12,
-  height = 14,
+  height = 16,
   units = "in",
   dpi = 600
 )
