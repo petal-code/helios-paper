@@ -346,10 +346,10 @@ We simulated two pathogen archetypes with epidemiological properties similar to 
 For both pathogen archetypes, we carried out a suite of simulations assuming both endemic transmission (i.e. in which transmission is recurring and individuals are routinely reinfected due to declining immunity levels, and which matches the current dynamics of SARS-CoV-2 and influenza A/B); and an alternative set of “epidemic” scenarios in which a novel pathogen with properties similar to those of influenza A/B or SARS-CoV-2 emerges into the population.
 
 We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations.
-Each scenario was replicated 25 times to account for stochastic variation between model runs.
+Each scenario was replicated 50 times to account for stochastic variation between model runs.
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
-Endemic simulations were run for 20 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 10th year, across indoor settings including workplaces, schools, and leisure venues.
-The period spanning years 5–7 served as the baseline, and years 15–17 as the post-intervention phase for purposes of evaluation.
+Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
+The period spanning years 10-20 served as the baseline, and years 31-40 as the post-intervention phase for purposes of evaluation.
 For epidemic scenarios, we computed epidemic final size and peak infection incidence as metrics to assess AQI impact.
 Epidemic simulations were run for 4 years, with interventions introduced at the start of the simulation.
 
@@ -403,7 +403,7 @@ Random AQI installation at 40% coverage and 60% efficacy reduced the final epide
 #|   **Projected impact of AQI installation on infection incidence.**
 #|   **(A)** The percentage reduction in annual incidence of infection (y-axis) and how this varies with AQI coverage (x-axis), for the SARS-CoV-2 archetype.
 #|   Coloured lines represent different assumptions about the efficacy of installed AQIs at reducing onward transmission.
-#|   Error bars indicate the range of impact observed across 25 stochastic simulations.
+#|   Error bars indicate the range of impact observed across 50 stochastic simulations.
 #|   **(B)** Active infection prevalence (y-axis) and its dependence on AQI coverage for the SARS-CoV-2 archetype.
 #|   **(C)** Heatmap showing percentage reduction in annualized disease incidence across AQI coverage and efficacy.
 #|   **(D)** As for **(A)**, but for the influenza A/B archetype.
@@ -423,7 +423,7 @@ knitr::include_graphics(here::here("figures", "endemic_scenario", "plot.png"))
 #|   (A)** Schematic contrasting random selection of locations with risk-based targeting at a target coverage of 50% of eligible non-household floor area; grey bars indicate locations without AQIs, dark blue bars indicate locations with AQIs installed.
 #|   **(B)** Percentage reduction in annual incidence (y-axis) across increasing coverage (x-axis) for random (grey) versus targeted (blue) implementation, under alternative assumptions about AQI efficacy.
 #|   Bars show the mean; error bars show the minimum–maximum range.
-#|   Incidence reductions use all 25 simulations per scenario; relative and absolute targeting comparisons use the retained simulation pairs.
+#|   Incidence reductions use all 50 simulations per scenario; relative and absolute targeting comparisons use the retained simulation pairs.
 #|   **(C)** Relative added impact of targeted versus random deployment.
 #|   **(D)** Absolute difference in percentage reduction between targeted and random strategies.
 #|   **(E)** As for (B) but for influenza A/B archetype.
