@@ -377,7 +377,7 @@ Similar patterns were observed for the influenza A/B archetype, with targeted de
 In the model, targeting AQI installation to the highest-risk locations enables the same reduction in annualized incidence to be achieved with lower levels of overall coverage.
 For example, for the SARS-CoV-2 archetype at 80% efficacy, a 30% reduction in annualized incidence required approximately 65% coverage under random allocation and 50% coverage under targeted allocation (@fig-targeting, panel B).
 For the influenza A/B archetype at 80% efficacy, annualized incidence fell by `r format_result(targeting_value("flu", 0.8, 0.2), scale = 100)`% at 20% coverage with targeted allocation and by `r format_result(targeting_value("flu", 0.8, 0.4, "random"), scale = 100)`% at 40% coverage with random allocation.
-A 50% reduction in infection incidence required approximately 40% targeted coverage versus approximately 60% random coverage (@fig-targeting, panel E).
+Linear interpolation between simulated coverage levels suggested that a 50% reduction in annualized incidence required approximately 35% coverage under targeted allocation and 55% under random allocation (@fig-targeting, panel E).
 These results indicate that, if the highest-risk locations can be accurately identified, targeting them can reduce the coverage required for equivalent population-level impact and substantially improve the efficiency of AQI deployment.
 
 **Risk-based targeting provided the greatest relative benefit at low coverage levels.**
