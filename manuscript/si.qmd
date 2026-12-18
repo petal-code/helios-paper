@@ -225,6 +225,16 @@ We considered assumed efficacy values of 20%, 40%, 60%, 80%, and 100%.
 These values are a modelling assumption, and not derived based on the measured performance of particular IAQ technologies.
 We applied AQIs across schools, workplaces and leisure settings, excluding households as they are unlikely to have AQIs installed.
 
+As described in the main text, $E_s$ can be interpreted as the product of the proportion of transmission in a location occurring via the long-range airborne route ($f$) and the reduction in that airborne transmission achieved by the intervention ($e$).
+If an AQI reduces airborne transmission by a proportion $e$ and leaves the remaining transmission unchanged, the force of infection in that location becomes
+
+$$
+\lambda^{\text{AQI}}_{i, j, s}(t) = (1 - f) \times \lambda_{i, j, s}(t) + (1 - e) \times f \times \lambda_{i, j, s}(t) = (1 - f \times e) \times \lambda_{i, j, s}(t),
+$$
+such that $E_s = f \times e$.
+For example, an efficacy of 40% corresponds to an intervention that removes all airborne transmission in a location where 40% of transmission is airborne, and to an intervention that removes 80% of airborne transmission in a location where half of transmission is airborne.
+This interpretation assumes that the airborne proportion is the same across schools, workplaces and leisure venues.
+
 Coverage was defined as the target proportion of combined school, workplace and leisure floor area receiving AQI installation, with households excluded.
 Modelled floor area was calculated as location occupancy multiplied by the setting-specific floor area per person.
 Because whole locations received AQIs, achieved coverage could slightly exceed the nominal target.
