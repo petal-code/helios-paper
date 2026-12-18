@@ -347,6 +347,7 @@ panel_b <- ggplot(
     y = "% Reduction (vs baseline)",
     fill = "Deployment Type"
   ) +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   theme_minimal(base_size = 13) +
   theme(
     legend.position = "bottom",
@@ -548,6 +549,7 @@ panel_e <- ggplot(
     y = "% Reduction (vs baseline)",
     fill = "Deployment Type"
   ) +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   theme_minimal(base_size = 13) +
   theme(
     legend.position = "bottom",
@@ -666,7 +668,7 @@ panel_g <- ggplot(
   ) +
   theme_minimal(base_size = 13) +
   theme(
-    legend.position = "botom",
+    legend.position = "bottom",
     axis.text = element_text(size = 11.5),
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
