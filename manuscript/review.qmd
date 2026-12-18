@@ -227,9 +227,13 @@ There are actually several models available on this:
 
 **Response**
 
-*Response to be added.*
+Thank you for sharing these studies.
+We agree that the statement regarding lacking a coherent framework was overstated, and has been adjusted.
+We have summarized and cited studies using mechanistic modelling to study indoor airborne infection risk, including the five papers mentioned above, in the Background and Discussion sections.
 
-**Charlie**: We should add these all into the Background, cite them and highlight them but also what's missing from them (i.e. the gap our work fills).
+> Line X: “This framework has been applied in a variety of studies, including using measured CO$_2$ concentrations to estimate the infection risk in a room [@rudnick2003risk], studying emission and clearance of pathogens indoors through ventilation and air disinfection [@nicas2005toward], comparing Wells–Riley to dose–response methods using measured pathogen counts [@szeto2010review], and incorporating imperfect room-mixing and stochasticity [@noakes2009mathematical; @edwards2024the].
+> More recently, the CARA tool developed at CERN estimated the risk of SARS-CoV-2 transmission in a single room, taking into account the impact of ventilation, filtration, masking and vaccination [@henriques2022modelling], with a followup study separating short and long range airborne transmission to capture the contributions from each [@henriques2025an].
+> These studies establish methods for estimating infection risk within a room/building, but do not track the spread throughout a population.”
 
 ::: {.callout-note collapse="true" title="Comment 12"}
 - A sample size of 25 seems relatively low.
@@ -331,9 +335,17 @@ This prior work needs to be highlighted in the introduction, and the novelty of 
 
 **Response**
 
-*Response to be added.*
+Thank you for this comment.
+We have added a paragraph to the Background introducing the Wells–Riley framework and applications of the framework, including the studies recommended by Reviewer 1:
 
-**Charlie**: I think that we should address this and add in some of the key references; we can also highlight the addition of some of the papers that Reviewer 1 recommended.
+> Line X: “Many studies build off the Wells–Riley framework, which estimates the probability that a room occupant becomes infected based on the rate at which infectious particles are emitted into the air, the duration of exposure, and the rate at which they are removed from the room [@wellsAirborne; @riley1978airborne].”
+
+We also have added a new paragraph describing studies that combine population-level models with Wells–Riley to study epidemic dynamics, and how our work differs from them, as well as a paragraph in the discussion section that highlights the novelty of our framework compared to previous studies.
+
+> Line X: “Our work extends this literature in a few ways.
+> We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
+> Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
+> We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 The implementation of locations within settings is currently not explained in the main paper or the supplement.
@@ -593,10 +605,20 @@ I suggest that the most closely related previous approaches are discussed and th
 
 **Response**
 
-*Response to be added.*
+Thank you for your feedback and highlighting these studies.
+We agree that we need to better contextualize our work and include prior studies, as well as be more specific about what is novel about our work.
+We have now added a new paragraph to the background section that describes the VAPOR model as well as the 2016 Gao et al. study, noting where our model differs from these previous models.
 
-**Charlie**: Similar vibe to reviewer 1 I think we can address this by saying thank you for the feedback and we completely agree that we need to better contextualise and note prior work.
-And then add text in the Introduction (a new paragraph) addressing this, that cites both these papers and the ones that Reviewer 1 recommended.
+> Line X: “Gao et al. combined an indoor contact network for a synthetic Hong Kong population with an SEIR model and the Wells–Riley equation, and found that improving ventilation in classrooms, offices and homes could be an effective intervention to limit transmission [@gao2016building].
+> More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that outbreaks beginning in poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights].
+> […]
+> However, they have primarily been focused on outbreaks of a novel pathogen in an immunologically naive population, rather than pathogens that have established endemicity driven by waning immunity and reinfection.
+> Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of eligible floor area covered, and how interventions are allocated across locations.”
+
+We also added a paragraph to the discussion section that compares our framework to these studies, and how our work extends analysis done in previous studies.
+We also cite VAPOR's findings on poorly ventilated environments where we discuss targeting:
+
+> Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights], …”
 
 ::: {.callout-note collapse="true" title="Comment 2"}
 The work would benefit from a much clearer explanation of precisely how information from the indoor-air model enters the individual-based epidemiological model.
