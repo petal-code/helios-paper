@@ -234,7 +234,7 @@ Gao et al. combined an indoor contact network for a synthetic Hong Kong populati
 More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that outbreaks beginning in poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights].
 These studies collectively help establish the connection between ventilation and population level transmission.
 However, they have primarily been focused on outbreaks of a novel pathogen in an immunologically naive population, rather than pathogens that have established endemicity driven by waning immunity and reinfection.
-Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of locations covered, and how interventions are allocated across locations.
+Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of eligible floor area covered, and how interventions are allocated across locations.
 
 As a result, the potential public-health impact of IAQ interventions under varying epidemiological conditions remains poorly characterized.
 Characterizing this will be crucial in supporting rigorous, quantitative cost–benefit analyses, as well as in targeting these interventions across the diverse setting types and locations in which they could be deployed.
