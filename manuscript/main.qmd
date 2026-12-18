@@ -423,7 +423,7 @@ knitr::include_graphics(here::here("figures", "endemic_scenario", "plot.png"))
 #|   (A)** Schematic contrasting random selection of locations with risk-based targeting at a target coverage of 50% of eligible non-household floor area; grey bars indicate locations without AQIs, dark blue bars indicate locations with AQIs installed.
 #|   **(B)** Percentage reduction in annual incidence (y-axis) across increasing coverage (x-axis) for random (grey) versus targeted (blue) implementation, under alternative assumptions about AQI efficacy.
 #|   Bars show the mean; error bars show the 5th–95th percentiles across simulations.
-#|   Incidence reductions use all 50 simulations per scenario; relative and absolute targeting comparisons use the retained simulation pairs.
+#|   Relative and absolute differences between targeted and random deployment were calculated using matched simulation pairs.
 #|   **(C)** Relative added impact of targeted versus random deployment.
 #|   **(D)** Absolute difference in percentage reduction between targeted and random strategies.
 #|   **(E)** As for (B) but for influenza A/B archetype.
