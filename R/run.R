@@ -44,10 +44,11 @@ assign_simulations <- function(
   simulation_group_index <- rep(1:n_nodes, times = sims_per_node)
 }
 
-run_simulation_hipercow <- function(
+run_simulation <- function(
   parameters,
   file_save = FALSE,
-  directory = NULL
+  directory = NULL,
+  paired_seed = FALSE
 ) {
   # Terminate operation if no directory provided:
   if (is.null(directory)) {
@@ -55,6 +56,10 @@ run_simulation_hipercow <- function(
   }
 
   # Run the simulation:
+  if (paired_seed) {
+    # Helios seeds base R internally. Its leisure process also uses dqrng.
+    dqrng::dqset.seed(parameters$seed)
+  }
   s <- helios::run_simulation(parameters_list = parameters)
 
   # Append the simulation identifier to the simulation outputs:
