@@ -489,7 +489,7 @@ Our study supports the findings of these previous studies, with our results demo
 Our work extends this literature in a few ways.
 We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
 Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
-We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.
+We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs. [Adam: Unsure that the part about contact tracing is accurate?]
 
 In our endemic simulations, reductions in infection incidence scale with both coverage and assumed efficacy of AQIs, with larger absolute and relative effects for the influenza A/B archetype modeled than for the SARS-CoV-2 archetype.
 Near the epidemic threshold of $R\ =\ 1$, standard epidemic theory implies strongly non-linear behaviour, with small proportional reductions in transmission translating into disproportionately large changes in equilibrium incidence and prevalence when the pathogen reproduction number is closer to this threshold [@rohani2011modeling; @kermack1927a].
