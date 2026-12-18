@@ -134,7 +134,12 @@ files <- c(
 )
 
 if (length(files) == 0L) {
-  stop("No archived simulation outputs found in ", dir_sim, " or ", dir_sim_random)
+  stop(
+    "No archived simulation outputs found in ",
+    dir_sim,
+    " or ",
+    dir_sim_random
+  )
 }
 
 read_simulation <- function(filepath) {
@@ -153,7 +158,15 @@ read_simulation <- function(filepath) {
       coverage_type = sim$parameters$far_uvc_joint_coverage_type,
       iteration = sim$parameters$iteration
     ) |>
-    group_by(year, filename, archetype, coverage, efficacy, coverage_type, iteration) |>
+    group_by(
+      year,
+      filename,
+      archetype,
+      coverage,
+      efficacy,
+      coverage_type,
+      iteration
+    ) |>
     summarise(
       annualized_incidence = sum(E_new, na.rm = TRUE) / N,
       .groups = "drop"
@@ -171,7 +184,15 @@ metrics <- all_sims |>
     )
   ) |>
   filter(!is.na(window)) |>
-  group_by(filename, archetype, coverage, efficacy, coverage_type, iteration, window) |>
+  group_by(
+    filename,
+    archetype,
+    coverage,
+    efficacy,
+    coverage_type,
+    iteration,
+    window
+  ) |>
   summarise(
     mean_annualized_incidence = mean(annualized_incidence, na.rm = TRUE),
     .groups = "drop"

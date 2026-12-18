@@ -44,7 +44,11 @@ out_dir_fig3 <- "figures/endemic_targeting/outputs/"
 # Open the output folders, stopping if either already holds outputs so that batches are not mixed:
 for (d in c(out_dir_fig2, out_dir_fig3)) {
   if (length(list.files(d, pattern = "\\.rds$")) > 0) {
-    stop("Outputs already present in ", d, ". Move or delete them before running this script.")
+    stop(
+      "Outputs already present in ",
+      d,
+      ". Move or delete them before running this script."
+    )
   }
   dir.create(
     d,
@@ -66,20 +70,33 @@ fig3 <- readRDS(
 expected_days <- 365 * 40
 expected_uvc_timestep <- 365 * 20 * 2
 for (p in c(fig2, fig3)) {
-  if (p$simulation_time != expected_days || p$dt != 0.5 ||
-      p$far_uvc_joint_timestep != expected_uvc_timestep) {
+  if (
+    p$simulation_time != expected_days ||
+      p$dt != 0.5 ||
+      p$far_uvc_joint_timestep != expected_uvc_timestep
+  ) {
     stop(
       "Parameter lists are not set up for 40-year runs (found simulation_time = ",
-      p$simulation_time, ", far_uvc_joint_timestep = ", p$far_uvc_joint_timestep,
+      p$simulation_time,
+      ", far_uvc_joint_timestep = ",
+      p$far_uvc_joint_timestep,
       "). Rerun both generate_data.R scripts."
     )
   }
 }
-message("Checked: all runs are 40 years with UV-C switched on at the start of year 21")
+message(
+  "Checked: all runs are 40 years with UV-C switched on at the start of year 21"
+)
 
 # Check that every Figure 3 random run has a matching Figure 2 run before dropping it:
 run_key <- function(p) {
-  paste(p$archetype_label, round(p$coverage, 10), round(p$efficacy, 10), p$iteration, p$seed)
+  paste(
+    p$archetype_label,
+    round(p$coverage, 10),
+    round(p$efficacy, 10),
+    p$iteration,
+    p$seed
+  )
 }
 fig3_random <- vapply(fig3, function(p) p$coverage_type == "random", logical(1))
 fig2_keys <- vapply(fig2, run_key, character(1))
@@ -91,11 +108,17 @@ if (!all(fig3_random_keys %in% fig2_keys)) {
 # Combine the runs, recording the output directory for each:
 jobs <- c(
   lapply(fig2, function(p) list(parameters = p, directory = out_dir_fig2)),
-  lapply(fig3[!fig3_random], function(p) list(parameters = p, directory = out_dir_fig3))
+  lapply(fig3[!fig3_random], function(p) {
+    list(parameters = p, directory = out_dir_fig3)
+  })
 )
 message(
-  length(jobs), " simulations to run: ", length(fig2), " for Figure 2 and ",
-  sum(!fig3_random), " targeted runs for Figure 3"
+  length(jobs),
+  " simulations to run: ",
+  length(fig2),
+  " for Figure 2 and ",
+  sum(!fig3_random),
+  " targeted runs for Figure 3"
 )
 
 # Recreate the R session's temporary folder if it is missing (makeCluster() writes to it, and
@@ -122,5 +145,17 @@ parallel::stopCluster(cl)
 # Check that every simulation saved an output:
 n_fig2 <- length(list.files(out_dir_fig2, pattern = "\\.rds$"))
 n_fig3 <- length(list.files(out_dir_fig3, pattern = "\\.rds$"))
-message(n_fig2, " of ", length(fig2), " Figure 2 outputs saved in ", out_dir_fig2)
-message(n_fig3, " of ", sum(!fig3_random), " Figure 3 targeted outputs saved in ", out_dir_fig3)
+message(
+  n_fig2,
+  " of ",
+  length(fig2),
+  " Figure 2 outputs saved in ",
+  out_dir_fig2
+)
+message(
+  n_fig3,
+  " of ",
+  sum(!fig3_random),
+  " Figure 3 targeted outputs saved in ",
+  out_dir_fig3
+)
