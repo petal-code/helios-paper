@@ -349,6 +349,9 @@ Given substantial heterogeneity between different AQIs in terms of changes to eA
 $${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right).$$
 
 With this formulation, we then carried out a suite of sensitivity analyses varying AQI efficacy, coverage level (i.e. the target proportion of combined eligible non-household floor area receiving AQI installation), and allocation strategy (randomly distributed across locations vs. targeted to highest-risk eligible locations).
+Given that the AQI interventions we consider in this study reduce airborne transmission, ${E}_{j,s}$ can be interpreted as the product of the proportion of transmission that occurs through long-range airborne transmission that can be averted with AQIs $f$ and the reduction in airborne transmission the intervention achieves $e$, such that $E_{j,s} = f \times e$.
+The range of efficacies explored therefore also spans a range of assumptions about the proportion of transmission occurring via the long-range airborne route (see Supplementary Information).
+
 AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
 Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target.
 We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.
@@ -537,7 +540,9 @@ Time-use data, such as the American Time Use Survey [@hamermesh2005data], or mob
 
 We also do not explicitly differentiate shorter-range, droplet-mediated transmission (more closely determined by the specific interpersonal contacts made within a location or particular room) from longer-range aerosol inhalation, which depends more on room airflows and ventilation [@wang2021airborne].
 Recent work suggests that short-range exposure can substantially exceed long-range exposure in some settings [@henriques2025an], and that respiratory virus transmission pathways could interact with each other [@ijaz2025dynamics].
-Instead, we represent AQI effects via fixed efficacies that implicitly combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification.
+Instead, we represent AQI effects via fixed efficacies that combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification (see Methods).
+The range of efficacies we explore can also be interpreted as varying assumptions regarding the proportion of transmission occurring through the long-range airborne route.
+Our interpretation assumes the same airborne proportion across setting types, though in practice, this proportion is likely to vary between settings, for example with varying duration of close-range interactions, which we do not capture here.
 The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that relative contribution may vary across pathogens and contexts.
 Infectious influenza virus has been detected in fine exhaled aerosols from symptomatic cases [@yan2018infectious] and infectious SARS-CoV-2 aerosols have been shown to be emitted by COVID-19 patients [@hawks2021infectious].
 For RSV however, aerosol spread has been demonstrated experimentally but remains less well characterized than droplet and contact routes [@kulkarni2016evidence].
