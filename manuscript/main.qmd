@@ -347,6 +347,7 @@ For both pathogen archetypes, we carried out a suite of simulations assuming bot
 
 We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations.
 Each scenario was replicated 50 times to account for stochastic variation between model runs.
+<!-- TODO: Explain how shared random seeds pair replicates across intervention scenarios and how we use those pairs to compare outcomes. -->
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
 Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
 The period spanning years 11-20 served as the baseline, and years 31-40 as the post-intervention phase for purposes of evaluation.
