@@ -269,6 +269,20 @@ Hence $E_{j,s} = f \times e$.
 For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
 This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.
 
+The reduction in airborne transmission achieved by an intervention, $e$, can also be related to the additional equivalent air changes per hour (eACH) it delivers, whether through ventilation, filtration or air disinfection.
+Within the Wells–Riley framework described above, the value of $e$ produced by a given increase in eACH depends on the baseline air change rate of the location (@fig-ach-efficacy), and the resulting efficacy is $E_s = f \times e$.
+
+```{r}
+#| label: fig-ach-efficacy
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Reduction in airborne transmission as a function of the additional equivalent air changes per hour (eACH) delivered by an intervention.**
+#|   Curves show the proportional reduction in the Wells–Riley probability of infection at different baseline air change rates, using school floor area per person and dwell time (Section @sec-within).
+knitr::include_graphics(here::here("figures", "ach_efficacy", "plot.png"))
+```
+
 Coverage was defined as the target proportion of combined school, workplace and leisure floor area receiving AQI installation, with households excluded.
 Modelled floor area was calculated as location occupancy multiplied by the setting-specific floor area per person.
 Because whole locations received AQIs, achieved coverage could slightly exceed the nominal target.
