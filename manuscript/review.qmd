@@ -183,7 +183,21 @@ Could the authors comment on the sensitivity of the results to these assumptions
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this concern.
+We agree that both parameters are pathogen-specific, and that we have used a single value of each across both archetypes.
+Our aim in this study is to characterise the potential impact of air quality interventions for broad pathogen archetypes rather than to generate precise estimates for particular viruses, and the measurements currently available do not pin either parameter down precisely for either pathogen.
+
+We have added a section to the Supplementary Information setting out how these parameters enter the model.
+The Wells–Riley calculation is used only to parameterise variation in riskiness between locations of the same setting type: for each setting, the ratio of the infection probabilities at the lowest and highest reported ventilation rates defines the riskiness ratio $R_s$, which is fixed before the simulation begins.
+Because we only use the ratio in the model, the infection probability per inhaled virion $r$ scales both probabilities equally and almost entirely cancels.
+Varying it over three orders of magnitude changes $R_s$ by less than 1%, so a single value has very little effect on our results.
+
+The decay rate $k_{\mathrm{D}}$, however, does not cancel, as it is added to the ventilation rate of each location before the probabilities are calculated, and the two locations differ in ventilation.
+The value we use is derived from SARS-CoV-2, though it falls within the range measured for SARS-CoV-2 aerosols and within the wider, humidity-dependent range reported for influenza A, and these ranges overlap substantially.
+We have added a figure to the Supplementary Information showing how the riskiness ratios vary with the decay rate, and have noted this in the Discussion:
+
+> Line X: “Relatedly, because we model broad pathogen archetypes rather than specific viruses, the same decay rate and per-virion infectivity were applied to both.
+> The per-virion infectivity cancels from the riskiness ratio, and the decay rate lies within the range measured for both pathogens, though a materially higher decay rate would compress between-location variation in risk (see Supplementary Information).”
 
 **Charlie**: Not entirely clear how to rebut this tbh.
 Pretty fair point from them.

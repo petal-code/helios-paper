@@ -230,6 +230,25 @@ Holding the other exposure parameters fixed, the minimum and maximum ACH gave th
 The ratio of these probabilities (upper divided by lower) defined the setting-specific riskiness ratio $R_s$, ranging from 2.5-fold (households) to 6.35-fold (workplaces).
 For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that places approximately 80% of the probability mass of the truncated lognormal distribution within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail, identified through numerical optimization.
 
+The parameters $k_{\mathrm{D}}$ and $r$ are pathogen-specific, but a single value of each was used for both archetypes.
+Because only the ratio of infection probabilities enters the model, $r$ very nearly cancels: varying it over three orders of magnitude changes $R_s$ by less than 1%.
+The decay rate does not cancel (@fig-decay-sensitivity).
+The value used, $0.64\,\mathrm{h}^{-1}$, is derived from SARS-CoV-2 and lies both within the range measured for SARS-CoV-2 aerosols, $0.24$ to $1.39\,\mathrm{h}^{-1}$ [@smither2020experimental], and within the humidity-dependent range reported for influenza A, roughly $0$ to $2\,\mathrm{h}^{-1}$ [@yang2011dynamics].
+These ranges overlap substantially, so a single value is a reasonable approximation for both archetypes, though a materially higher decay rate would compress the between-location spread in riskiness.
+
+```{r}
+#| label: fig-decay-sensitivity
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Setting-specific riskiness ratio $R_s$ as a function of the pathogen decay rate $k_{\mathrm{D}}$.**
+#|   Ratios are computed from the transient airborne concentration evaluated at each setting's dwell time (Section @sec-within).
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout.
+#|   Horizontal bars show measured decay rates for each pathogen, and the shaded band their overlap; the lower bound for influenza A falls below the plotted range.
+knitr::include_graphics(here::here("figures", "decay_sensitivity", "plot.png"))
+```
+
 ## Intervention model {#sec-intervention}
 
 We modelled the effect of an air quality intervention (AQI) at location $j$ in setting $s$ as a proportional reduction $E_{j,s}$ in the force of infection (Equation @eq-foisetting)
