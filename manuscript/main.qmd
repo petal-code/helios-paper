@@ -271,10 +271,11 @@ knitr::include_graphics(here::here("figures", "model_schematic", "plot.png"))
 ## Population structure and data sources
 
 We simulated a population of individuals stratified into three age groups: children, adults, and elderly (@fig-population, panel A).
-Household sizes (@fig-population, panel E) and age composition were sampled from a 2010 San Francisco-based synthetic population produced by RTI International [@rineer2025a].
+Household sizes (@fig-population, panel E) and age composition were sampled from a 2010 San Francisco-based synthetic population produced by RTI International [@wheaton2014us].
 School enrollment sizes (@fig-population, panel G) were sampled from U.S. National Center for Education Statistics 2019–2020 data [@deBrey2023Digest].
-Workplace sizes (@fig-population, panel I) were sampled from a truncated offset power law distribution estimated previously from US-based data [@ferguson2005strategies].
-In the absence of detailed data and information on visit frequency and duration to other settings, we aggregated all other visits into a “leisure” category, with setting capacity (@fig-population, panel C) and visit frequency (@fig-population, panel B) sampled from empirically motivated negative binomial and Poisson distributions respectively.
+Workplace sizes (@fig-population, panel I) were sampled from a truncated offset power law distribution estimated previously from US-based data [@Fergusonetal2006].
+In the absence of detailed data and information on visit frequency and duration to other settings, we aggregated all other visits into a “leisure” category, with setting capacity (@fig-population, panel C) and visit frequency (@fig-population, panel B) sampled from assumed negative binomial (mean 50) and Poisson (mean three visits per week) distributions, respectively.
+Model parameters and their sources are listed in @tbl-model.
 
 ## Overview of individual-based modelling framework
 
@@ -320,6 +321,7 @@ We set between-setting transmission rate ratios based on estimates from prior wo
 $${\beta }_{\mathrm{household}}:[{\beta }_{\mathrm{school}}\text{ or } {\beta }_{\mathrm{workplace}}]:{\beta }_{\mathrm{leisure}}:{\beta }_{\mathrm{community}}=30\%:30\%:30\%:10\%,$$
 
 with ${\beta }_{\mathrm{school}}$ or ${\beta }_{\mathrm{workplace}}$ depending on the age-class an individual belongs to, and with the sum of ${\beta }_{s}$ values scaled to achieve overall levels of transmission consistent with reproduction number estimates for the specific pathogen archetypes modeled (see below).
+The household and school or workplace shares are informed by these prior estimates, whereas the division of the remainder between leisure venues and the community is a modelling assumption.
 Households, workplaces, schools and leisure settings are explicitly represented within the modelling framework; “community” transmission is used to represent residual infection risk occurring in locations or contexts outside these settings.
 
 We simulated the model in discrete time steps of $\Delta t = 0.5$ days.
@@ -347,9 +349,10 @@ For this concentration, the probability of infection for a susceptible individua
 $$P_i(\tau)=1-\exp\left({-rBC_{\mathrm{ss}}\tau}\right),$$
 
 with breathing rate $B=0.45{m}^{3}{h}^{-1}$ and infection probability per virion $r=1.37\times {10}^{-2}$  [@blatchley2023quantitative; @killingley2022safety].
-For each explicitly represented setting type, we evaluated the Wells–Riley infection probability across the ACH range reported in @corsi22006ozone, using dwell times of 12 hours in households, 8 hours in schools and workplaces, and 2.5 hours at leisure venues.
+For each explicitly represented setting type, we evaluated the Wells–Riley infection probability across the ACH range reported by Corsi [@corsi22006ozone] (see Supplementary Information), using assumed dwell times of 12 hours in households, 8 hours in schools and workplaces, and 2.5 hours at leisure venues.
+We adjusted the steady-state concentration for the build-up of virus over the dwell time, which matters only for leisure venues (see Supplementary Information).
 These dwell times are used only to parameterise between-location risk heterogeneity and do not specify individual visit durations in the population simulation.
-Holding the other exposure parameters fixed, the minimum and maximum ACH gave the upper and lower infection-probability bounds, respectively.
+Holding the other exposure parameters fixed, the lower and upper ends of the ACH range gave the upper and lower infection-probability bounds, respectively.
 The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.
 This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
 Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.
@@ -375,7 +378,7 @@ Natural history parameters for each archetype, with supporting references, are g
 For both pathogen archetypes, we carried out a suite of simulations assuming both endemic transmission (i.e. in which transmission is recurring and individuals are routinely reinfected due to declining immunity levels, and which matches the current dynamics of SARS-CoV-2 and influenza A/B); and an alternative set of “epidemic” scenarios in which a novel pathogen with properties similar to those of influenza A/B or SARS-CoV-2 emerges into the population.
 
 We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations.
-Each scenario was replicated 50 times to account for stochastic variation between model runs.
+Each scenario was replicated 50 times to account for stochastic variation between model runs (@tbl-simulation).
 <!-- TODO: Explain how shared random seeds pair replicates across intervention scenarios and how we use those pairs to compare outcomes. -->
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
 Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
