@@ -34,7 +34,10 @@ crossref:
   sec-prefix: ""
   eq-prefix: ""
   tbl-prefix: ""
-editor: source
+editor:
+  mode: source
+  markdown:
+    wrap: sentence
 ---
 
 ```{r}

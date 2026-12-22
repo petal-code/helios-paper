@@ -30,7 +30,10 @@ format:
 execute:
   eval: false
   enabled: true
-editor: source
+editor:
+  mode: source
+  markdown:
+    wrap: sentence
 ---
 
 ```{r}
