@@ -1,13 +1,8 @@
 suppressPackageStartupMessages({
   library(helios)
-  library(dplyr)
-  library(tibble)
-  library(tidyr)
   library(tidyverse)
-  library(ggplot2)
   library(viridis)
   library(cowplot)
-  library(purrr)
   library(here)
   library(individual)
   library(patchwork)
