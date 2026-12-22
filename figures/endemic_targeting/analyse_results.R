@@ -125,11 +125,21 @@ panel_a <- ggplot(
 panel_a
 
 # Targeting results
-dir_sim <- here::here("figures", "endemic_targeting", "2026-06-04_tom_figure_3")
-files <- list.files(path = dir_sim, pattern = "\\.rds$", full.names = TRUE)
+# Random runs are identical to the matching Figure 2 runs, so they are read from the Figure 2 outputs
+dir_sim <- here::here("figures", "endemic_targeting", "outputs")
+dir_sim_random <- here::here("figures", "endemic_scenario", "outputs")
+files <- c(
+  list.files(path = dir_sim, pattern = "\\.rds$", full.names = TRUE),
+  list.files(path = dir_sim_random, pattern = "\\.rds$", full.names = TRUE)
+)
 
 if (length(files) == 0L) {
-  stop("No archived simulation outputs found in ", dir_sim)
+  stop(
+    "No archived simulation outputs found in ",
+    dir_sim,
+    " or ",
+    dir_sim_random
+  )
 }
 
 read_simulation <- function(filepath) {
@@ -145,9 +155,18 @@ read_simulation <- function(filepath) {
       archetype = sim$parameters$archetype_label,
       coverage = round(sim$parameters$coverage, 10),
       efficacy = round(sim$parameters$efficacy, 10),
-      coverage_type = sim$parameters$far_uvc_joint_coverage_type
+      coverage_type = sim$parameters$far_uvc_joint_coverage_type,
+      iteration = sim$parameters$iteration
     ) |>
-    group_by(year, filename, archetype, coverage, efficacy, coverage_type) |>
+    group_by(
+      year,
+      filename,
+      archetype,
+      coverage,
+      efficacy,
+      coverage_type,
+      iteration
+    ) |>
     summarise(
       annualized_incidence = sum(E_new, na.rm = TRUE) / N,
       .groups = "drop"
@@ -159,13 +178,21 @@ all_sims <- map_dfr(files, read_simulation)
 metrics <- all_sims |>
   mutate(
     window = case_when(
-      year %in% 5:7 ~ "baseline",
-      year %in% 15:17 ~ "post",
+      year %in% 11:20 ~ "baseline", # Years 1-10 are burn-in
+      year %in% 31:40 ~ "post", # Intervention starts in year 21; years 21-30 are the transition
       TRUE ~ NA_character_
     )
   ) |>
   filter(!is.na(window)) |>
-  group_by(filename, archetype, coverage, efficacy, coverage_type, window) |>
+  group_by(
+    filename,
+    archetype,
+    coverage,
+    efficacy,
+    coverage_type,
+    iteration,
+    window
+  ) |>
   summarise(
     mean_annualized_incidence = mean(annualized_incidence, na.rm = TRUE),
     .groups = "drop"
@@ -175,7 +202,9 @@ metrics <- metrics |>
   mutate(
     efficacy = round(efficacy, 1),
     coverage = round(coverage, 1)
-  )
+  ) |>
+  # Keep only the Figure 3 settings (the Figure 2 folder also contains 100% coverage and efficacy)
+  filter(coverage <= 0.8, efficacy <= 0.8)
 
 # % reduction per run
 reductions <- metrics |>
@@ -190,12 +219,10 @@ reductions <- metrics |>
       mean_annualized_incidence_baseline
   )
 
-# Pairing targeted and random indv runs
+# Pairing targeted and random runs from the same iteration (which share a seed)
 reductions_paired <- reductions |>
-  group_by(archetype, coverage, efficacy, coverage_type) |>
-  mutate(run_id = row_number()) |>
   pivot_wider(
-    id_cols = c(archetype, coverage, efficacy, run_id),
+    id_cols = c(archetype, coverage, efficacy, iteration),
     names_from = coverage_type,
     values_from = pct_reduction_incidence
   ) |>
@@ -204,11 +231,6 @@ reductions_paired <- reductions |>
     diff_inc = targeted_riskiness - random,
     ratio_inc = targeted_riskiness / pmax(random, 1e-9),
     rel_extra_impact = (targeted_riskiness - random) / pmax(random, 1e-9)
-  ) |>
-  filter(
-    random > 0.01,
-    rel_extra_impact > -50,
-    rel_extra_impact < 1
   )
 
 
@@ -266,8 +288,8 @@ panel_b_summary <- reductions |>
   group_by(efficacy, coverage, coverage_type) |>
   summarise(
     mean_reduction = mean(pct_reduction_incidence, na.rm = TRUE),
-    low = min(pct_reduction_incidence, na.rm = TRUE),
-    hi = max(pct_reduction_incidence, na.rm = TRUE),
+    low = quantile(pct_reduction_incidence, 0.05, na.rm = TRUE),
+    hi = quantile(pct_reduction_incidence, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -325,6 +347,7 @@ panel_b <- ggplot(
     y = "% Reduction (vs baseline)",
     fill = "Deployment Type"
   ) +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   theme_minimal(base_size = 13) +
   theme(
     legend.position = "bottom",
@@ -349,8 +372,8 @@ panel_c_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_rel_impact = mean(rel_extra_impact, na.rm = TRUE),
-    low = min(rel_extra_impact, na.rm = TRUE),
-    high = max(rel_extra_impact, na.rm = TRUE),
+    low = quantile(rel_extra_impact, 0.05, na.rm = TRUE),
+    high = quantile(rel_extra_impact, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -411,8 +434,8 @@ panel_d_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_diff = mean(diff_inc, na.rm = TRUE),
-    low = min(diff_inc, na.rm = TRUE),
-    high = max(diff_inc, na.rm = TRUE),
+    low = quantile(diff_inc, 0.05, na.rm = TRUE),
+    high = quantile(diff_inc, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -467,8 +490,8 @@ panel_e_summary <- reductions |>
   group_by(efficacy, coverage, coverage_type) |>
   summarise(
     mean_reduction = mean(pct_reduction_incidence, na.rm = TRUE),
-    low = min(pct_reduction_incidence, na.rm = TRUE),
-    hi = max(pct_reduction_incidence, na.rm = TRUE),
+    low = quantile(pct_reduction_incidence, 0.05, na.rm = TRUE),
+    hi = quantile(pct_reduction_incidence, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -526,6 +549,7 @@ panel_e <- ggplot(
     y = "% Reduction (vs baseline)",
     fill = "Deployment Type"
   ) +
+  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   theme_minimal(base_size = 13) +
   theme(
     legend.position = "bottom",
@@ -548,8 +572,8 @@ panel_f_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_rel_impact = mean(rel_extra_impact, na.rm = TRUE),
-    low = min(rel_extra_impact, na.rm = TRUE),
-    high = max(rel_extra_impact, na.rm = TRUE),
+    low = quantile(rel_extra_impact, 0.05, na.rm = TRUE),
+    high = quantile(rel_extra_impact, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -608,8 +632,8 @@ panel_g_summary <- reductions_paired |>
   group_by(coverage, efficacy) |>
   summarise(
     mean_diff = mean(diff_inc, na.rm = TRUE),
-    low = min(diff_inc, na.rm = TRUE),
-    high = max(diff_inc, na.rm = TRUE),
+    low = quantile(diff_inc, 0.05, na.rm = TRUE),
+    high = quantile(diff_inc, 0.95, na.rm = TRUE),
     .groups = "drop"
   ) |>
   mutate(
@@ -644,7 +668,7 @@ panel_g <- ggplot(
   ) +
   theme_minimal(base_size = 13) +
   theme(
-    legend.position = "botom",
+    legend.position = "bottom",
     axis.text = element_text(size = 11.5),
     panel.grid.minor = element_blank(),
     panel.grid.major.x = element_blank(),
@@ -654,10 +678,14 @@ panel_g <- ggplot(
 panel_g
 
 
+# Extra space at the top of each labelled panel, so the panel letter does not overlap the y-axis
+# title:
+tag_space <- theme(plot.margin = margin(t = 22, r = 5.5, b = 5.5, l = 5.5))
+
 # SC2 plot
 right_col <- plot_grid(
-  panel_c,
-  panel_d,
+  panel_c + tag_space,
+  panel_d + tag_space,
   ncol = 1,
   labels = c("C", "D"),
   label_size = 14,
@@ -666,7 +694,7 @@ right_col <- plot_grid(
 )
 
 combined_sc2_plot <- plot_grid(
-  panel_b,
+  panel_b + tag_space,
   right_col,
   ncol = 2,
   labels = c("B", ""),
@@ -678,8 +706,8 @@ combined_sc2_plot
 
 # Flu plot
 right_col <- plot_grid(
-  panel_f,
-  panel_g,
+  panel_f + tag_space,
+  panel_g + tag_space,
   ncol = 1,
   labels = c("F", "G"),
   label_size = 14,
@@ -688,7 +716,7 @@ right_col <- plot_grid(
 )
 
 combined_flu_plot <- plot_grid(
-  panel_e,
+  panel_e + tag_space,
   right_col,
   ncol = 2,
   labels = c("E", ""),
@@ -715,7 +743,7 @@ ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
   width = 12,
-  height = 14,
+  height = 16,
   units = "in",
   dpi = 600
 )

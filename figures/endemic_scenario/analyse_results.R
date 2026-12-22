@@ -1,6 +1,6 @@
 source(here::here("packages.R"))
 
-dir_sim <- here::here("figures", "endemic_scenario", "2026-06-04_tom_figure_2")
+dir_sim <- here::here("figures", "endemic_scenario", "outputs")
 
 files <- list.files(
   path = dir_sim,
@@ -20,12 +20,12 @@ read_simulation <- function(filepath) {
   simulation_file$simulation$result |>
     mutate(
       days = timestep * dt,
-      year = floor(days / 365),
+      year = floor(days / 365) + 1, # Year 1 is the first year simulated
       filename = basename(filepath),
       archetype = simulation_file$parameters$archetype_label,
       coverage = round(simulation_file$parameters$coverage, 10),
       efficacy = round(simulation_file$parameters$efficacy, 10),
-      active_infected = E_count + I_mild_count + I_hosp_count,
+      active_infected = E_count + I_count,
       prevalence = (active_infected / pop_size) * 100
     ) |>
     group_by(year, filename, archetype, coverage, efficacy) |>
@@ -43,8 +43,8 @@ all_sims <- purrr::map_dfr(files, read_simulation)
 metrics <- all_sims |>
   mutate(
     window = case_when(
-      year %in% 5:7 ~ "baseline",
-      year %in% 15:17 ~ "post"
+      year %in% 11:20 ~ "baseline", # Years 1-10 are burn-in
+      year %in% 31:40 ~ "post" # Intervention starts in year 21; years 21-30 are the transition
     )
   ) |>
   filter(!is.na(window)) |>
@@ -73,14 +73,14 @@ reductions_summary <- reductions |>
   group_by(archetype, coverage, efficacy) |>
   summarise(
     mean_incidence_reduction = mean(incidence_reduction, na.rm = TRUE),
-    low_incidence = min(incidence_reduction, na.rm = TRUE),
-    hi_incidence = max(incidence_reduction, na.rm = TRUE),
+    low_incidence = quantile(incidence_reduction, 0.05, na.rm = TRUE),
+    hi_incidence = quantile(incidence_reduction, 0.95, na.rm = TRUE),
     mean_active_reduction = mean(active_infected_reduction, na.rm = TRUE),
-    low_active = min(active_infected_reduction, na.rm = TRUE),
-    hi_active = max(active_infected_reduction, na.rm = TRUE),
+    low_active = quantile(active_infected_reduction, 0.05, na.rm = TRUE),
+    hi_active = quantile(active_infected_reduction, 0.95, na.rm = TRUE),
     mean_prevalence_reduction = mean(prevalence_reduction, na.rm = TRUE),
-    low_prev = min(prevalence_reduction, na.rm = TRUE),
-    hi_prev = max(prevalence_reduction, na.rm = TRUE),
+    low_prev = quantile(prevalence_reduction, 0.05, na.rm = TRUE),
+    hi_prev = quantile(prevalence_reduction, 0.95, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -169,8 +169,8 @@ post_active_sc2 <- metrics |>
   group_by(archetype, coverage, efficacy) |>
   summarise(
     mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = min(mean_prevalence, na.rm = TRUE),
-    hi = max(mean_prevalence, na.rm = TRUE),
+    low = quantile(mean_prevalence, 0.05, na.rm = TRUE),
+    hi = quantile(mean_prevalence, 0.95, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -295,8 +295,8 @@ post_active_flu <- metrics |>
   group_by(archetype, coverage, efficacy) |>
   summarise(
     mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = min(mean_prevalence, na.rm = TRUE),
-    hi = max(mean_prevalence, na.rm = TRUE),
+    low = quantile(mean_prevalence, 0.05, na.rm = TRUE),
+    hi = quantile(mean_prevalence, 0.95, na.rm = TRUE),
     .groups = "drop"
   )
 

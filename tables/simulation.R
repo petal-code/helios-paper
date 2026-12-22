@@ -13,7 +13,7 @@ table_data <- data.frame(
     "0%, 20%, 40%, 60%, 80%, 100%",
     "Random; Risk-targeted",
     "Endemic; epidemic",
-    "25"
+    "50"
   ),
   check.names = FALSE,
   stringsAsFactors = FALSE

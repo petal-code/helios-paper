@@ -1,27 +1,27 @@
 table_data <- data.frame(
   "Parameter" = c(
     "Approximate basic reproduction number (${R}_{0}$)",
-    "Mean incubation period (days)",
+    "Mean latent period (days)",
     "Mean infectious period (days)",
     "Mean duration of immunity (days)"
   ),
   "SARS-CoV-2" = c(
     "2.5",
-    "2",
-    "4",
+    "3.5",
+    "5.5",
     "365"
   ),
   "Influenza A/B" = c(
     "1.5",
-    "1",
-    "2",
+    "2.5",
+    "3.5",
     "365"
   ),
   "Source(s)" = c(
     "[@liu2020the; @biggerstaff2014estimates]",
-    "Model assumption",
-    "Model assumption",
-    "Model assumption"
+    "Supported by [@tuite2010estimated; @zhao2021estimating; @li2020substantial]",
+    "Supported by [@tuite2010estimated; @cauchemez2004a; @hakki2022onset; @wu2023duration; @killingley2022safety]",
+    "Model assumption; see [@ranjeva2019agespecific; @wraith2022homotypic; @cohen2021asymptomatic; @bobrovitz2023protective]"
   ),
   check.names = FALSE,
   stringsAsFactors = FALSE

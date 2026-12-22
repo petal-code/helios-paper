@@ -34,7 +34,19 @@ crossref:
   sec-prefix: ""
   eq-prefix: ""
   tbl-prefix: ""
+editor: source
 ---
+
+```{r}
+#| include: false
+here::i_am("manuscript/si.qmd")
+
+source(here::here("R", "performance.R"))
+
+minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
+seconds <- function(...) sprintf("%.0f", performance_value(...))
+gigabytes <- function(...) sprintf("%.1f", performance_value(...) / 1024)
+```
 
 ```{=latex}
 \clearpage
@@ -129,12 +141,29 @@ Particular leisure venues visited each day were drawn without replacement from t
 ## Disease states {#sec-disease-states}
 
 We used an individual-based implementation of an SEIR compartmental model with susceptible (S), exposed (E), infectious (I), and recovered (R) disease states.
-Discrete timesteps with a step size of $\Delta t = 0.5$ days were used in the model.
-At each timestep $t$, individuals transition between states stochastically.
-A susceptible individual transitions to exposed with probability $1 - \exp({-\lambda_i(t)\, \Delta t})$, exposed individuals become infectious with probability $1 - \exp({-\frac{1}{\sigma}\, \Delta t})$, and infectious individuals recover with probability $1 - \exp({-\frac{\Delta t}{\delta}})$.
-In the endemic model, recovered individuals return to the susceptible state with probability $1 - \exp({-\frac{\Delta t}{\omega}})$.
-The term $\lambda_{i}(t)$ is the total force of infection experienced by an individual $i$ at time $t$.
-The terms $\sigma$, $\delta$, and $\omega$ are the mean residence times in the exposed, infectious, and recovered states respectively.
+Discrete timesteps with a step size of $\Delta t = 0.5$ days were used in the model, though the framework can also be run with other timesteps that divide evenly into one day.
+All changes of state occurring in a given timestep take effect at the end of that timestep.
+
+At each timestep $t$, a susceptible individual $i$ transitions to exposed with probability $1 - \exp({-\lambda_i(t)\, \Delta t})$, sampled as an independent Bernoulli trial for each susceptible individual.
+The term $\lambda_{i}(t)$ is the total force of infection experienced by an individual $i$ at time $t$ (Section @sec-foi).
+In endemic scenarios, a constant external force of infection of $1/N$ per day was also applied to all susceptible individuals, representing infection acquired from outside the simulated population.
+
+Progression through the remaining states was determined by durations drawn for each individual on entering a state.
+The durations of the exposed and infectious states (in days) for individual $i$ were sampled as
+
+$$
+\begin{aligned}
+T^{E}_{i} &= 1 + X_{i}, \quad X_{i} \sim \mathrm{Gamma}(\mathrm{shape} = 2,\; \mathrm{mean} = \sigma), \\
+T^{I}_{i} &= 1 + Y_{i}, \quad Y_{i} \sim \mathrm{Gamma}(\mathrm{shape} = 2,\; \mathrm{mean} = \delta),
+\end{aligned}
+$$
+where $\sigma$ and $\delta$ are pathogen-specific (Table @tbl-archetype-params), and the added day sets a minimum duration for each state designed to prevent biologically implausible immediate or near-immediate transitions.
+In endemic scenarios, the duration of immunity was drawn from an exponential distribution with mean $\omega = 365$ days, after which recovered individuals returned to the susceptible state.
+In epidemic scenarios, recovered individuals remained immune for the rest of the simulation.
+All durations were rounded to the nearest timestep.
+
+Because sampled durations are counted from the timestep after an individual enters a state, each state is occupied for one timestep longer than the duration drawn.
+Together with the added day, this gives mean times in the exposed and infectious states of $\sigma + 1.5$ and $\delta + 1.5$ days, respectively: 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
 
 ## Force of infection {#sec-foi}
 
@@ -215,15 +244,30 @@ For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that
 
 ## Intervention model {#sec-intervention}
 
-We modelled the impact of air quality interventions (AQIs) as a multiplicative reduction to the force of infection (Equation @eq-foisetting) such that
+We modelled the effect of an air quality intervention (AQI) at location $j$ in setting $s$ as a proportional reduction $E_{j,s}$ in the force of infection (Equation @eq-foisetting)
 
 $$
-\lambda^{\text{AQI}}_{i, j, s}(t) = (1 - E_{s}) \times \lambda_{i, j, s}(t),
+\lambda^{\mathrm{AQI}}_{i,j,s}(t) = (1 - E_{j,s}) \times \lambda_{i,j,s}(t).
 $$
-where $E_{s}$ is applied uniformly to all locations within setting $s$ that receive an AQI.
-We considered assumed efficacy values of 20%, 40%, 60%, 80%, and 100%.
-These values are a modelling assumption, and not derived based on the measured performance of particular IAQ technologies.
-We applied AQIs across schools, workplaces and leisure settings, excluding households as they are unlikely to have AQIs installed.
+
+Within each setting, we assumed the same efficacy at all locations that received an AQI.
+We considered five efficacy values (20%, 40%, 60%, 80%, and 100%) as hypothetical scenarios, independent of the measured performance of any specific technology.
+We focused on AQIs in shared non-residential spaces, including schools, workplaces and leisure venues.
+
+Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
+If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
+
+$$
+\begin{aligned}
+\lambda^{\mathrm{AQI}}_{i,j,s}(t)
+&= [(1-f) + (1-e)f] \times \lambda_{i,j,s}(t) \\
+&= (1 - f \times e) \times \lambda_{i,j,s}(t).
+\end{aligned}
+$$
+
+Hence $E_{j,s} = f \times e$.
+For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
+This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.
 
 Coverage was defined as the target proportion of combined school, workplace and leisure floor area receiving AQI installation, with households excluded.
 Modelled floor area was calculated as location occupancy multiplied by the setting-specific floor area per person.
@@ -240,8 +284,8 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 
 | Parameter | Influenza A/B | SARS-CoV-2 |
 |:---|:---:|:---:|
-| mean exposed duration | 1 | 2 |
-| mean infectious duration | 2 | 4 |
+| $\sigma$, gamma mean for exposed duration (days)\* | 1 | 2 |
+| $\delta$, gamma mean for infectious duration (days)\* | 2 | 4 |
 | $\beta_{\text{household}}$ | 0.207 | 0.24 |
 | $\beta_{\text{school}}$ | 0.207 | 0.24 |
 | $\beta_{\text{workplace}}$ | 0.207 | 0.24 |
@@ -250,15 +294,66 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 
   : Pathogen parameters required to generate epidemic final sizes for pathogens with $R_{0}$ values equivalent to those of influenza A/B and SARS-CoV-2. {#tbl-archetype-params}
 
+```{=latex}
+\begingroup
+\footnotesize
+\setstretch{1.1}
+```
+
+`\noindent`{=latex}\* The mean time spent in each state is 1.5 days longer than the gamma mean shown: one day is added to each sampled duration, and each state is occupied for one further 0.5-day timestep (Section @sec-disease-states).
+The resulting mean latent and infectious periods are 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
+
+```{=latex}
+\par
+\endgroup
+```
+
+Natural history parameters for each archetype, with supporting references, are given in Table @tbl-natural-history.
+The latent and infectious periods in this table are the mean times spent in the exposed and infectious states (Section @sec-disease-states), rather than the gamma means $\sigma$ and $\delta$ in Table @tbl-archetype-params.
+
+```{=latex}
+\begingroup
+\footnotesize
+\setstretch{1.1}
+\renewcommand{\arraystretch}{1.4}
+```
+
+| Parameter | Archetype | Value used | Published estimates | Notes |
+|:---|:---|:---:|:---|:---|
+| Latent period | Influenza A/B | 2.5 | 2.62 [@tuite2010estimated] | Rounded. Estimate is for A(H1N1)pdm09. |
+| Latent period | SARS-CoV-2 | 3.5 | 3.3 [@zhao2021estimating]; 3.7 [@li2020substantial] | Estimates are for the ancestral strain of the virus. |
+| Infectious period | Influenza A/B | 3.5 | 3.4 [@tuite2010estimated]; 3.8 [@cauchemez2004a] | Both inferred from transmission models. |
+| Infectious period | SARS-CoV-2 | 5.5 | 5 (median) [@hakki2022onset]; 5.2 [@wu2023duration]; 6.5 (median) [@killingley2022safety] | All based on culturable virus: pre-Alpha, Alpha and Delta [@hakki2022onset]; Omicron [@wu2023duration]; pre-Alpha human challenge, nasal samples [@killingley2022safety]. |
+| Generation time^a^ | Influenza A/B | 4.5 | 4–5 [@tuite2010estimated] | Estimate is a serial interval for A(H1N1)pdm09, measured between onset of infectiousness in a case and in a person they infect. |
+| Generation time^a^ | SARS-CoV-2 | 7 | 4.7 and 5.5 [@hart2022generation]; 6.5 and 7.1 [@manica2022estimation]; 6.8 [@manica2022intrinsic]; 9.7 [@sender2022the] | Intrinsic (or unmitigated [@sender2022the]) estimates only, as the model has no isolation. Omicron [@manica2022intrinsic]; Delta and Alpha, respectively [@hart2022generation; @manica2022estimation]; ancestral [@sender2022the]. |
+| Duration of immunity against reinfection^b^ | Influenza A/B | 365 | Protection falls to half of its peak after 3.5–7 years [@ranjeva2019agespecific]; lasts 1–2 years [@wraith2022homotypic]; 17% of infected people reinfected in the same season [@cohen2021asymptomatic] | Strain-agnostic simplification. The first two estimates are for the same subtype or lineage; the third is for any type, subtype or lineage. |
+| Duration of immunity against reinfection^b^ | SARS-CoV-2 | 365 | 25% protection against reinfection remaining at 12 months [@bobrovitz2023protective] | Estimate is for Omicron. An exponential duration with mean 365 days leaves 37% protected at 12 months. |
+| $R_0$ | Influenza A/B | 1.5 | 1.46 (median) [@biggerstaff2014estimates] | Rounded. Median reproduction number for the 2009 A(H1N1) pandemic, combining basic and effective estimates. |
+| $R_0$ | SARS-CoV-2 | 2.5 | 2.79 (median) [@liu2020the] | Our value is slightly lower. Early estimates for ancestral virus. |
+
+  : Natural history parameters for the two pathogen archetypes.
+  These are broad archetypes of transmission reflective of influenza A/B and SARS-CoV-2, and are not intended to be an exact match to either virus, or to any one strain or variant.
+  Values are shown alongside selected published estimates, which are not an exhaustive summary of the literature.
+  Durations are means in days unless stated otherwise. {#tbl-natural-history tbl-colwidths="[14,15,8,31,32]"}
+
+`\noindent`{=latex}^a^ Not set directly; implied by the latent and infectious periods.\
+^b^ Exponentially distributed; applies to endemic scenarios only.
+Epidemic scenarios assume no waning.
+
+```{=latex}
+\par
+\endgroup
+```
+
 # Model outputs
 
 To quantify the impact of AQIs on disease transmission, we summarised each model run using a set of epidemiological metrics.
 
 ## Endemic scenarios
 
-For endemic scenarios, we simulated 20 years of transmission dynamics.
-The first four years served as a burn-in, with years 5-7 used as the baseline period without interventions.
-AQIs were implemented at the beginning of year 11, with outcomes assessed during years 15-17.
+For endemic scenarios, we simulated 40 years of transmission dynamics.
+The first ten years served as a burn-in, with years 11-20 used as the baseline period without interventions.
+AQIs were implemented at the beginning of year 21, with outcomes assessed during years 31-40.
 We considered two output metrics: the annualized disease incidence and active infection prevalence.
 
 Annual incidence is the proportion of the population newly infected over one year,
@@ -298,7 +393,35 @@ $$ {#eq-peak-incidence}
 
 # Computational information
 
-Simulations were performed on Imperial College London's Department for Infectious Disease Epidemiology (DIDE) high-performance computing cluster using the `hipercow` package [@hipercow].
+Simulations were performed on a multi-core workstation with a 2.3 GHz Intel Xeon processor.
+Each simulation runs on a single core, so the scenarios and stochastic replicates that make up an analysis can be run in parallel.
+
+## Computational performance {#sec-performance}
+
+We measured the run time of the version of `helios` used in this study (v1.0; <https://github.com/petal-code/helios/tree/helios-v1.0>) across a range of population sizes and simulated durations.
+Simulations used the settings of our endemic analyses for the SARS-CoV-2 archetype, with AQIs installed at 40% coverage and 60% efficacy from the start of the simulation.
+We varied the population from 10,000 to 300,000 individuals whilst simulating one year, and varied the duration from 1 to 40 years for the population of 50,000 used in our main analyses.
+For each combination we ran three stochastic replicates, and report the median time taken to run a complete simulation.
+Timings were obtained on a four-core virtual machine with a 2.3 GHz Intel Xeon processor, with each simulation using a single core and up to three running at once.
+
+A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took `r minutes("total_seconds_median", years = 40)` minutes.
+Run time increased approximately linearly with the duration simulated, from `r seconds("total_seconds_median")` seconds for one year to `r minutes("total_seconds_median", years = 10)` minutes for 10 years and `r minutes("total_seconds_median", years = 20)` minutes for 20 years (@fig-performance, panel B).
+It increased faster than linearly with population size: simulating one year took `r seconds("total_seconds_median", human_population = 10000)` seconds for 10,000 individuals, `r seconds("total_seconds_median", human_population = 100000)` seconds for 100,000 and `r minutes("total_seconds_median", human_population = 300000)` minutes for 300,000 (@fig-performance, panel A).
+Peak memory use also grew faster than linearly, from `r gigabytes("peak_memory_mb_median")` GB for 50,000 individuals to `r gigabytes("peak_memory_mb_median", human_population = 300000)` GB for 300,000.
+
+```{r}
+#| label: fig-performance
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Run time of `helios` by population size and duration simulated.**
+#|   **(A)** Time taken to simulate one year for populations of 10,000 to 300,000 individuals.
+#|   **(B)** Time taken to simulate 1, 2, 5, 10, 20 and 40 years for a population of 50,000 individuals.
+#|   Points show individual stochastic replicates (three per combination) and lines join their medians.
+#|   The vertical axes differ between panels.
+knitr::include_graphics(here::here("figures", "computational_performance", "plot.png"))
+```
 
 # References {.unnumbered .unlisted}
 

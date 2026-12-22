@@ -1,5 +1,7 @@
 ---
 title: "Response to reviewers"
+bibliography: bibliography.bib
+suppress-bibliography: true
 toc-depth: 2
 format:
   pdf:
@@ -17,7 +19,39 @@ format:
     toc: true
   docx:
     toc: true
+editor: source
 ---
+
+```{r}
+#| include: false
+here::i_am("manuscript/review.qmd")
+
+sample_size_dir <- here::here("scripts", "sample_size")
+precision <- readr::read_csv(
+  file.path(sample_size_dir, "sample-size-epidemic.csv"),
+  show_col_types = FALSE
+)
+
+max_mcse <- function(replicates) {
+  values <- precision$mcse_percentage_points[precision$n == replicates]
+  stopifnot(length(values) == 4, all(is.finite(values)))
+  sprintf("%.2f", max(values))
+}
+
+source(here::here("R", "performance.R"))
+
+minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
+seconds <- function(...) sprintf("%.0f", performance_value(...))
+speed_up <- function(...) {
+  performance_value("total_seconds_median", ..., version = "previous") /
+    performance_value("total_seconds_median", ...)
+}
+
+# Core-hours for all endemic simulations: 2,500 with random and 1,600 with targeted allocation
+endemic_runs <- 2500 + 1600
+endemic_core_hours <- endemic_runs *
+  performance_value("total_seconds_median", years = 40) / 3600
+```
 
 {{< pagebreak >}}
 
@@ -135,9 +169,17 @@ But this could influence the estimated incidence and intervention effects, parti
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this concern.
+We agree that air quality interventions are unlikely to impact short-range transmission to the same degree as long-range transmission, which influences the estimated effects.
+We have clarified in the Methods that the efficacy parameter can be interpreted as the product of the proportion of transmission occurring via the long-range airborne route and the reduction in that transmission achieved by the intervention:
 
-**Charlie**: I think we should agree with them and add more text to the Discussion to reflect this.
+> Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
+
+We have revised the Discussion to explain how prolonged close-proximity interactions could affect our estimates of AQI impact.
+
+> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+> This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
+> We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
 ::: {.callout-note collapse="true" title="Comment 6"}
 - The minimum and maximum ACH values used to derive the Wells–Riley risk ratios are taken from a single reference.
@@ -227,9 +269,13 @@ There are actually several models available on this:
 
 **Response**
 
-*Response to be added.*
+Thank you for sharing these studies.
+We agree that the statement regarding lacking a coherent framework was overstated, and has been adjusted.
+We have summarized and cited studies using mechanistic modelling to study indoor airborne infection risk, including the five papers mentioned above, in the Background and Discussion sections.
 
-**Charlie**: We should add these all into the Background, cite them and highlight them but also what's missing from them (i.e. the gap our work fills).
+> Line X: “This framework has been applied in a variety of studies, including using measured CO$_2$ concentrations to estimate the infection risk in a room [@rudnick2003risk], studying emission and clearance of pathogens indoors through ventilation and air disinfection [@nicas2005toward], comparing Wells–Riley to dose–response methods using measured pathogen counts [@szeto2010review], and incorporating imperfect room-mixing and stochasticity [@noakes2009mathematical; @edwards2024the].
+> More recently, the CARA tool developed at CERN estimated the risk of SARS-CoV-2 transmission in a single room, taking into account the impact of ventilation, filtration, masking and vaccination [@henriques2022modelling], with a followup study separating short and long range airborne transmission to capture the contributions from each [@henriques2025an].
+> These studies establish methods for estimating infection risk within a room/building, but do not track the spread throughout a population.”
 
 ::: {.callout-note collapse="true" title="Comment 12"}
 - A sample size of 25 seems relatively low.
@@ -239,10 +285,28 @@ Was there a sensitivity assessment made say with 10 or 100x larger ?
 
 **Response**
 
-*Response to be added.*
+We increased the number of stochastic replicates per scenario from 25 to 50.
+To assess the gain in precision, we used bootstrap resampling to compare batches of up to 100 replicates in a representative epidemic scenario for each pathogen archetype (@fig-replicate-sensitivity).
+Across the two pathogen archetypes and two outcomes, the largest Monte Carlo standard error of the estimated mean percentage reduction fell from `r max_mcse(25)` percentage points at 25 replicates to `r max_mcse(50)` at 50 and `r max_mcse(100)` at 100.
+We chose 50 replicates to balance precision against computational cost.
+The 5th and 95th percentiles remained less precisely estimated than the means.
 
-**Charlie**: I think we can just do a set of runs with 10, 25, 50 and 100 and show that the mean and error bars are pretty similar from 25 onwards, or something like that.
-Basically some very small analysis to show it's not a big issue.
+```{r}
+#| label: fig-replicate-sensitivity
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   Monte Carlo precision of estimated reductions in final epidemic size and peak daily incidence as the number of replicates increases.
+#|   For each pathogen archetype (influenza-like and SARS-CoV-2-like), we paired 100 intervention runs (random allocation, 40% coverage, 60% efficacy) with 100 no-intervention runs by iteration.
+#|   For each pair, we expressed the difference between baseline and intervention outcomes as a percentage of baseline.
+#|   At each batch size (10, 25, 50 or 100 pairs), we drew 1,000 bootstrap samples with replacement from the 100 paired reductions.
+#|   Within each sample, we calculated the 5th percentile, mean and 95th percentile of the reductions (columns).
+#|   We estimated the Monte Carlo standard error of each mean as its standard deviation across bootstrap samples.
+#|   Points show the median of each statistic across bootstrap samples.
+#|   Bars show its central 90% sampling interval (5th to 95th percentiles across samples).
+#|   Dashed lines show each statistic calculated from all 100 pairs.
+knitr::include_graphics(file.path(sample_size_dir, "sample-size-epidemic.png"))
+```
 
 ::: {.callout-note collapse="true" title="Comment 13"}
 - The definition of "high-risk settings" (i.e. list of locations) should be stated explicitly in the main manuscript .
@@ -315,12 +379,37 @@ I suggest, at a minimum, considering sensitivity analysis exploring the impact o
 
 **Response**
 
-*Response to be added.*
+Thank you for this comment.
+We agree that the relative contribution of short- and long-range airborne transmission is a key source of uncertainty in our analysis and may vary across settings [@henriques2025an].
+We also agree that AQIs are unlikely to substantially reduce close-range transmission.
+If an AQI prevents all long-range transmission and leaves short-range transmission unchanged, its overall efficacy equals the proportion of transmission occurring at long range.
+Under this assumption, our existing results for AQI efficacies of 20%–100% correspond directly to the sensitivity analysis the reviewer suggests.
+We have clarified this interpretation in the Methods.
 
-**Charlie**: We should do this part –\> *"I suggest, at a minimum, considering sensitivity analysis exploring the impact of results varying the transmission proportion attributed to close contact vs airborne transmission."*
-We can basically say we agree with them and highlight it as a source of deep uncertainty in the model, but also note that estimates of the comparative amount of long range/short range or close contact transmission are very uncertain.
-And from there, we can add some more text to the Discussion and then also add a sensitivity analysis where we model efficacy assuming only X% of transmission is targetable (e.g. set efficacy to 50% in the model and just call that "100% efficacy but only 50% of transmission is targetable).
-And just show that we get proportional reduction etc.
+> Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
+
+The Intervention model section of the Supplementary Information gives the derivation and a numerical example.
+
+> “Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
+> If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
+>
+> $$
+> \begin{aligned}
+> \lambda^{\mathrm{AQI}}_{i,j,s}(t)
+> &= [(1-f) + (1-e)f] \times \lambda_{i,j,s}(t) \\
+> &= (1 - f \times e) \times \lambda_{i,j,s}(t).
+> \end{aligned}
+> $$
+>
+> Hence $E_{j,s} = f \times e$.
+> For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
+> This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.”
+
+We have also clarified in the Discussion how this interpretation depends on the assumption that the proportion of long-range airborne transmission is constant across setting types.
+
+> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+> This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
+> We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
 ## Major comments
 
@@ -331,9 +420,17 @@ This prior work needs to be highlighted in the introduction, and the novelty of 
 
 **Response**
 
-*Response to be added.*
+Thank you for this comment.
+We have added a paragraph to the Background introducing the Wells–Riley framework and applications of the framework, including the studies recommended by Reviewer 1:
 
-**Charlie**: I think that we should address this and add in some of the key references; we can also highlight the addition of some of the papers that Reviewer 1 recommended.
+> Line X: “Many studies build off the Wells–Riley framework, which estimates the probability that a room occupant becomes infected based on the rate at which infectious particles are emitted into the air, the duration of exposure, and the rate at which they are removed from the room [@wellsAirborne; @riley1978airborne].”
+
+We also have added a new paragraph describing studies that combine population-level models with Wells–Riley to study epidemic dynamics, and how our work differs from them, as well as a paragraph in the discussion section that highlights the novelty of our framework compared to previous studies.
+
+> Line X: “Our work extends this literature in a few ways.
+> We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
+> Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
+> We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 The implementation of locations within settings is currently not explained in the main paper or the supplement.
@@ -388,10 +485,23 @@ In the subsection “Disease and AQI scenario modelling”, pathogen archetype n
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this point.
+We agree that the natural history features of the pathogen archetypes should be appropriately referenced.
+We have added supporting references for these features to Table 1, and have added a table to the “Pathogen archetypes” section of the Supplementary Information.
+The new table lists the value used for each parameter alongside selected published estimates, with notes on what each study measured.
+We refer to both in the subsection “Disease and AQI scenario modelling”:
 
-**Charlie**: Agreed yes this needs to be referenced.
-Think if we can't find them probably our best bet to find some supporting literature and cite them, and if they're really far off (suspect this isn't the case), we might have to reparameterise and rerun.
+> Line X: “Natural history parameters for each archetype, with supporting references, are given in Table 1 and the Supplementary Information.”
+
+We have also added references for the assumed mean duration of immunity in the same subsection:
+
+> Line X: “The assumed duration of immunity is a simplification, as protection against reinfection varies by virus strain and time since infection [@ranjeva2019agespecific; @wraith2022homotypic; @cohen2021asymptomatic; @bobrovitz2023protective].”
+
+Our aim is to represent broad archetypes of transmission that are reflective of influenza A/B and SARS-CoV-2, rather than to match either virus precisely.
+The values we use are broadly supported by the estimates listed, though these vary between studies, particularly for the generation time and duration of immunity.
+
+The mean latent and infectious periods now given in the manuscript also differ from those in the original submission, which did not correspond to the mean durations in the simulations.
+Please see our response to Reviewer 3 Comment 7 for further details.
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 The authors model targeted allocation to the highest-risk eligible locations - but this need to be explained - in particular, how were the ‘highest-risk eligible locations’ determined?
@@ -413,9 +523,23 @@ I would strongly consider reframing the introduction to focus on pathogens consi
 
 **Response**
 
-*Response to be added.*
+Thank you for this suggestion.
+We agree that the opening paragraph did not reflect the pathogens we go on to analyse.
+We have rewritten the first paragraph of the Background so that it leads with influenza and COVID-19, describing first the recurring burden these diseases cause and then the pandemic risk posed by influenza viruses and coronaviruses.
 
-**Charlie**: Yes, agreed and that's fair enough, we should address this and change the text and associated focus.
+> Line X: “Influenza and COVID-19 are two prominent examples.
+> Seasonal influenza causes around a billion cases annually, including 3–5 million severe cases and an estimated 290,000–650,000 respiratory deaths [@whoInfluenza], with considerable associated healthcare costs in older adults [@langer2024the].
+> COVID-19 is now an established [@who2023statement] and increasingly endemic disease; in the United States alone, it was estimated to have caused approximately 879,000 hospitalisations and 101,000 deaths between October 2023 and September 2024 [@koumans2026estimated].”
+
+> Line X: “In addition to this endemic burden, influenza viruses and coronaviruses also pose a pandemic risk.
+> Influenza A viruses have caused four pandemics since 1918 [@saundershastings2016reviewing], with estimated deaths ranging from fewer than 300,000 in 2009 [@dawood2012estimated] to between approximately 17 and 50 million in 1918–20 [@spreeuwenberg2018reassessing; @johnson2002updating].
+> COVID-19, which followed the emergence of SARS and MERS earlier this century [@sanchez2022strategy], was associated with an estimated 14.8 million excess deaths in 2020 and 2021 alone [@msemburi2023who], whilst the school and business closures used to control its spread carried substantial educational and economic costs [@oecd2020learning; @haw2022optimizing; @rothwell2024global].”
+
+We have kept a mention of other respiratory viruses, including RSV, seasonal human coronaviruses and rhinoviruses, because they contribute to the overall burden of respiratory infection, but have condensed this to a single sentence.
+
+We have also revised the final paragraph of the Background to connect these two aspects of burden to the endemic and epidemic scenarios we simulate.
+
+> Line X: “Using pathogen archetypes with properties similar to SARS-CoV-2 and influenza A/B, we simulate indoor air interventions of varying efficacy, coverage and allocation strategy (random, or targeted to the highest-risk locations) under both endemic scenarios, in which waning immunity permits repeated reinfection, and epidemic scenarios, in which a novel pathogen with similar properties emerges, and estimate their effects on infection incidence, epidemic trajectories and final epidemic size.”
 
 ::: {.callout-note collapse="true" title="Comment 9"}
 An all-too-common error made in many modelling papers is to present an assumption as if it were a result, and the authors should temper their language in the results and throughout.
@@ -425,7 +549,8 @@ Because of this, instead of writing “AQI installation can achieve substantial 
 
 **Response**
 
-We have revised wording throughout the abstract, Results and Discussion to distinguish the assumed local reduction in force of infection from its projected population-level consequences. In particular, we now explicitly describe efficacy as an assumed reduction in force of infection in the abstract, use “projected impact” and related terminology in results headings and figure captions, and qualify broader statements about potential real-world benefits.
+We have revised wording throughout the abstract, Results and Discussion to distinguish the assumed local reduction in force of infection from its projected population-level consequences.
+In particular, we now explicitly describe efficacy as an assumed reduction in force of infection in the abstract, use “projected impact” and related terminology in results headings and figure captions, and qualify broader statements about potential real-world benefits.
 
 The abstract now introduces the quantitative results as:
 
@@ -514,9 +639,8 @@ Supplementary plots showing how mean values change with # of simulations may be 
 
 **Response**
 
-*Response to be added.*
-
-**Charlie**: Seem my comment above and agree with this reviewer - this is the sensitivity analysis I'm proposing.
+Based on our sensitivity analysis, we increased the number of stochastic replicates per scenario from 25 to 50 to improve the precision of our estimates.
+Please see our response to Reviewer 1 Comment 12 for further details.
 
 ::: {.callout-note collapse="true" title="Comment 15"}
 Methods: “For endemic scenarios we computed…”, also say what you compute for epidemic scenarios.
@@ -593,10 +717,20 @@ I suggest that the most closely related previous approaches are discussed and th
 
 **Response**
 
-*Response to be added.*
+Thank you for your feedback and highlighting these studies.
+We agree that we need to better contextualize our work and include prior studies, as well as be more specific about what is novel about our work.
+We have now added a new paragraph to the background section that describes the VAPOR model as well as the 2016 Gao et al. study, noting where our model differs from these previous models.
 
-**Charlie**: Similar vibe to reviewer 1 I think we can address this by saying thank you for the feedback and we completely agree that we need to better contextualise and note prior work.
-And then add text in the Introduction (a new paragraph) addressing this, that cites both these papers and the ones that Reviewer 1 recommended.
+> Line X: “Gao et al. combined an indoor contact network for a synthetic Hong Kong population with an SEIR model and the Wells–Riley equation, and found that improving ventilation in classrooms, offices and homes could be an effective intervention to limit transmission [@gao2016building].
+> More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that outbreaks beginning in poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights].
+> […]
+> However, they have primarily been focused on outbreaks of a novel pathogen in an immunologically naive population, rather than pathogens that have established endemicity driven by waning immunity and reinfection.
+> Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of eligible floor area covered, and how interventions are allocated across locations.”
+
+We also added a paragraph to the discussion section that compares our framework to these studies, and how our work extends analysis done in previous studies.
+We also cite VAPOR's findings on poorly ventilated environments where we discuss targeting:
+
+> Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights], …”
 
 ::: {.callout-note collapse="true" title="Comment 2"}
 The work would benefit from a much clearer explanation of precisely how information from the indoor-air model enters the individual-based epidemiological model.
@@ -703,10 +837,64 @@ Given the 20-year endemic simulations, multiple intervention combinations and 25
 
 **Response**
 
-*Response to be added.*
+Thank you for flagging this.
+We agree that this information is important for judging whether the framework would be practical for others to use, and that we should have reported it.
 
-**Charlie**: Unclear how to address this, maybe just add it in?
-Unclear.
+Our previous implementation was slow, and we were concerned that this would limit its usability, particularly for long endemic simulations repeated across many intervention scenarios.
+As part of this revision, we have therefore rewritten the part of the model that calculates each individual's force of infection, which accounted for most of the run time.
+This previously looped over every household, school, workplace and leisure venue at each timestep, and now calculates the force of infection for all locations of a given setting type in a single step.
+For a population of 50,000, the size used in our main analyses, this reduced the time taken to simulate one year from `r minutes("total_seconds_median", version = "previous")` minutes to `r seconds("total_seconds_median")` seconds, an approximately `r sprintf("%.0f", speed_up())`-fold speed-up (@tbl-speed-up).
+The gain was larger for longer simulations: simulating five years took `r minutes("total_seconds_median", years = 5, version = "previous")` minutes previously (a single run) and now takes `r minutes("total_seconds_median", years = 5)` minutes, a `r sprintf("%.0f", speed_up(years = 5))`-fold speed-up.
+
+```{r}
+#| label: tbl-speed-up
+#| echo: false
+#| tbl-cap: >
+#|   Time taken to simulate one year with the previous and revised implementations of `helios`, on a single core of a 2.3 GHz Intel Xeon processor.
+#|   Values are medians across three stochastic replicates.
+populations <- c(10000, 25000, 50000, 100000)
+column <- function(f) vapply(populations, f, character(1))
+one_decimal <- function(...) {
+  sprintf("%.1f", performance_value("total_seconds_median", ...))
+}
+knitr::kable(
+  data.frame(
+    format(populations, big.mark = ",", scientific = FALSE, trim = TRUE),
+    column(\(n) one_decimal(n, version = "previous")),
+    column(\(n) one_decimal(n)),
+    column(\(n) sprintf("%.0f-fold", speed_up(n)))
+  ),
+  col.names = c(
+    "Population size",
+    "Previous (seconds)",
+    "Revised (seconds)",
+    "Speed-up"
+  ),
+  align = "r"
+)
+```
+
+With the revised implementation, a typical endemic simulation (40 years in a population of 50,000) takes approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor.
+Our revised endemic analyses comprise `r format(endemic_runs, big.mark = ",")` simulations of this length, with 50 stochastic replicates per scenario, which corresponds to approximately `r format(signif(endemic_core_hours, 2), big.mark = ",")` core-hours.
+As each simulation runs on a single core, these can be run in parallel, and we ran them on a multi-core workstation with a 2.3 GHz Intel Xeon processor.
+
+We have added a section on computational performance to the Supplementary Information, including a new figure (reproduced below as @fig-performance-review) showing how run time scales with population size and the duration simulated.
+Run time increased approximately linearly with the duration simulated, and super-linearly with population size.
+We have also updated the Supplementary Information to state the hardware on which the simulations were run.
+
+```{r}
+#| label: fig-performance-review
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   Run time of the revised implementation of `helios` by (A) population size, when simulating one year, and (B) duration simulated, for a population of 50,000.
+#|   Points show individual stochastic replicates (three per combination) and lines join their medians.
+knitr::include_graphics(here::here("figures", "computational_performance", "plot.png"))
+```
+
+In the Methods, we have added the following where we introduce the `helios` package:
+
+> Line X: “A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor (see Supplementary Information for further information).”
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 The model is described as stochastic and individual based, with individuals progressing through susceptible, exposed, infectious and recovered states.
@@ -717,11 +905,21 @@ Sufficient information in the manuscript itself would improve reproducibility.
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this point.
+We agree that the manuscript itself should state the simulation time step and how infection and disease progression are sampled, without readers needing to consult the package documentation.
+We have added the following to the Methods, in the subsection “Transmission dynamics and calculation of individual force of infection”:
 
-**Charlie**: We should add this technical detail in.
-Each individual's time in each state is drawn from a distribution, the mean of which we give (they're gammas, typically).
-In general, we should beef up the methods/SI to address this.
+> Line X: “We simulated the model in discrete time steps of $\Delta t = 0.5$ days.
+> At each time step, each susceptible individual became infected with probability $1-\exp\left({-\lambda_i(t)\Delta t}\right)$, sampled as an independent Bernoulli trial.
+> The time each individual spent in the exposed and infectious states was sampled using gamma distributions, with the associated pathogen-specific mean durations given in Table 1.
+> In endemic scenarios, the duration of immunity was exponentially distributed, after which individuals returned to the susceptible state.
+> Full details of the distributions used are provided in the Supplementary Information.”
+
+We have also revised the “Disease states” section of the Supplementary Information to describe these steps in more detail, including the equations used to sample the time spent in each state.
+In making these changes, we corrected the previous Supplementary text, which described progression out of the exposed and infectious states as occurring with a fixed probability at each time step.
+We also identified that the mean incubation and infectious periods given in the original manuscript did not correspond to the mean durations in the simulations, and have corrected these values in the Methods and Table 1.
+We now refer to the “latent period” rather than the “incubation period”, as the exposed state in our model ends with the onset of infectiousness.
+These corrections change only how the model is described; the simulations and results are unaffected.
 
 ::: {.callout-note collapse="true" title="Comment 8"}
 The stronger proportional effect of interventions on the influenza-like pathogen is interesting and the explanation in terms of its reproduction number being closer to the epidemic threshold is convincing.
@@ -795,7 +993,8 @@ We have updated the values and clarified the calculations, as described below.
 The revised values come directly from the Figure 2 analysis.
 We calculate the percentage reduction from baseline within each simulation, then average these reductions, rounding only at the end.
 
-_Verification: Rounding the influenza incidence reduction to a whole percentage reproduces the original 17.0%. Calculations to obtain the original prevalence reductions of 6.8% and 18.8% remain undetermined._
+_Verification: Rounding the influenza incidence reduction to a whole percentage reproduces the original 17.0%.
+Calculations to obtain the original prevalence reductions of 6.8% and 18.8% remain undetermined._
 
 2. **Updating the upper end of the range.**
 The largest incidence reduction across the 25 simulations is 29.7%.
@@ -807,7 +1006,8 @@ _Verification: Rounding the maximum reduction of 29.6557% to a whole percentage 
 We divide the mean reduction for influenza A/B by the mean reduction for SARS-CoV-2 at each of the nine coverage–efficacy combinations listed in the table.
 We then report the smallest and largest ratios.
 
-_Verification: Rounding the incidence reductions to whole percentages before dividing reproduces the original 1.9–2.8 range. A calculation to obtain the prevalence range of 2.0–2.3 remains undetermined._
+_Verification: Rounding the incidence reductions to whole percentages before dividing reproduces the original 1.9–2.8 range.
+A calculation to obtain the prevalence range of 2.0–2.3 remains undetermined._
 
 ### Updated endemic results, Figure 3
 
@@ -829,27 +1029,31 @@ Both the random and targeted estimates now come directly from the Figure 3 analy
 The original SARS-CoV-2 random estimate matched Figure 2.
 These analyses represent the same intervention scenario and should give similar results.
 
-_Verification: The Figure 2 analysis reproduces the original SARS-CoV-2 estimate of 7.2% and range of 5.0%–9.2%. Averaging baseline and post-intervention incidence before calculating the reduction reproduces the original influenza estimate of 17.0% using Figure 3 data._
+_Verification: The Figure 2 analysis reproduces the original SARS-CoV-2 estimate of 7.2% and range of 5.0%–9.2%.
+Averaging baseline and post-intervention incidence before calculating the reduction reproduces the original influenza estimate of 17.0% using Figure 3 data._
 
 2. **Reporting the full range.**
 The Figure 3 plotting code used percentile intervals, which were not consistent with the original text.
 We have changed the error bars and accompanying text to use the minimum and maximum instead.
 This changes the targeted incidence ranges without changing their means.
 
-_Verification: The 5th–95th percentiles reproduce the original targeted incidence intervals of 9.2%–13.2% for SARS-CoV-2 and 21.8%–34.0% for influenza A/B. Calculations to obtain the original relative-extra-impact intervals remain undetermined._
+_Verification: The 5th–95th percentiles reproduce the original targeted incidence intervals of 9.2%–13.2% for SARS-CoV-2 and 21.8%–34.0% for influenza A/B.
+Calculations to obtain the original relative-extra-impact intervals remain undetermined._
 
 3. **Recalculating relative gains from the mean reductions.**
 We subtract the random mean reduction from the targeted mean reduction, then divide by the random mean reduction.
 Using the Figure 3 estimates and rounding only at the end gives relative gains of 48.9% for SARS-CoV-2 and 70.6% for influenza A/B.
 
-_Verification: Calculating relative gains from the rounded values reproduces both originals: (10.8 - 7.2) / 7.2 gives 50%, and (28.9 - 16.9) / 16.9 gives 71.0%. The influenza calculation uses 16.9%, rather than the 17.0% printed in the original text._
+_Verification: Calculating relative gains from the rounded values reproduces both originals: (10.8 - 7.2) / 7.2 gives 50%, and (28.9 - 16.9) / 16.9 gives 71.0%.
+The influenza calculation uses 16.9%, rather than the 17.0% printed in the original text._
 
 4. **Updating the summaries of simulation pairs.**
 These results calculate relative extra impact separately for each retained pair, then report its mean and range.
 The revised values use 60% efficacy at both coverage levels.
 We have also changed the high-coverage sentence from “at 80% coverage” to “at 80% coverage and 60% efficacy” to make the efficacy assumption explicit.
 
-_Verification: The original relative-extra-impact intervals remain unexplained. The high-coverage central estimates can be reproduced by comparing mean reductions and swapping pathogen labels, as described in cause 5._
+_Verification: The original relative-extra-impact intervals remain unexplained.
+The high-coverage central estimates can be reproduced by comparing mean reductions and swapping pathogen labels, as described in cause 5._
 
 5. **Possible swapped pathogen labels.**
 At 80% coverage and 60% efficacy, comparing the targeted and random mean reductions gives 18.8% for SARS-CoV-2 and 19.7% for influenza A/B.
