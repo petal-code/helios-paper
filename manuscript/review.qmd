@@ -139,10 +139,11 @@ Thank you for raising this concern. We agree that air quality interventions are 
 
 > Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
 
-We also included sentences in the Discussion section to note that the proportion of transmission occurring at short range is likely to vary between settings.
+We have revised the Discussion to explain how prolonged close-proximity interactions could affect our estimates of AQI impact.
 
-> Line X: “The range of efficacies we explore can also be interpreted as varying assumptions regarding the proportion of transmission occurring through the long-range airborne route.
-> Our interpretation assumes the same airborne proportion across setting types, though in practice, this proportion is likely to vary between settings, for example with varying duration of close-range interactions, which we do not capture here.”
+> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+> This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
+> We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
 **Charlie**: I think we should agree with them and add more text to the Discussion to reflect this.
 
@@ -330,9 +331,11 @@ Thank you for this comment. We agree that the relative contribution of close-ran
 
 > Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
 
-We have also noted in the Discussion that this assumes the same airborne proportion across setting types:
+We have also clarified in the Discussion how this interpretation depends on the assumption that the proportion of long-range airborne transmission is constant across setting types.
 
-> Line X: “Our interpretation assumes the same airborne proportion across setting types, though in practice, this proportion is likely to vary between settings, for example with varying duration of close-range interactions, which we do not capture here.”
+> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+> This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
+> We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
 **Charlie**: We should do this part –\> *"I suggest, at a minimum, considering sensitivity analysis exploring the impact of results varying the transmission proportion attributed to close contact vs airborne transmission."*
 We can basically say we agree with them and highlight it as a source of deep uncertainty in the model, but also note that estimates of the comparative amount of long range/short range or close contact transmission are very uncertain.

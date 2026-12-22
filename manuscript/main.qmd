@@ -537,12 +537,14 @@ For example, children are represented as a single age group, and we do not disti
 Future extensions could represent individual rooms and distinguish more age groups.
 Time-use data, such as the American Time Use Survey [@hamermesh2005data], or mobility network data could inform schedules and dwell times, allowing a more realistic representation of non-household transmission opportunities.
 
-We also do not explicitly differentiate shorter-range, droplet-mediated transmission (more closely determined by the specific interpersonal contacts made within a location or particular room) from longer-range aerosol inhalation, which depends more on room airflows and ventilation [@wang2021airborne].
+We also do not explicitly differentiate short-range airborne transmission, which depends more on close interpersonal contact, from long-range airborne transmission, which depends more on room airflows and ventilation [@wang2021airborne].
 Recent work suggests that short-range exposure can substantially exceed long-range exposure in some settings [@henriques2025an], and that respiratory virus transmission pathways could interact with each other [@ijaz2025dynamics].
 Instead, we represent AQI effects via fixed efficacies that combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification (see Methods).
-The range of efficacies we explore can also be interpreted as varying assumptions regarding the proportion of transmission occurring through the long-range airborne route.
-Our interpretation assumes the same airborne proportion across setting types, though in practice, this proportion is likely to vary between settings, for example with varying duration of close-range interactions, which we do not capture here.
-The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that relative contribution may vary across pathogens and contexts.
+If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
+We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.
+
+The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that their relative contributions may vary across pathogens and contexts.
 Infectious influenza virus has been detected in fine exhaled aerosols from symptomatic cases [@yan2018infectious] and infectious SARS-CoV-2 aerosols have been shown to be emitted by COVID-19 patients [@hawks2021infectious].
 For RSV however, aerosol spread has been demonstrated experimentally but remains less well characterized than droplet and contact routes [@kulkarni2016evidence].
 Better resolving these distinct mechanisms and integrating them into the same framework would be a valuable direction for future work.
