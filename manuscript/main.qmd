@@ -89,6 +89,8 @@ format_result <- function(value, digits = 1, scale = 1) {
   formatC(scale * value, format = "f", digits = digits)
 }
 
+source(here::here("R", "performance.R"))
+
 # Ratios compare the same coverage/efficacy grid for both archetypes.
 endemic_ratio_range <- function(statistic) {
   endemic_summary |>
@@ -292,6 +294,7 @@ This connects observed variation in ventilation to differences in transmission r
 We represent interventions as assumed proportional reductions in location-specific force of infection to compare efficacy, coverage, and allocation strategies; the efficacy achievable with specific ventilation, filtration, or disinfection must be established separately.
 This framework (described in further detail below) is implemented in R as an open-source package [@helios], built using the *individual* R package; package documentation, vignettes, and source code are publicly available.
 Further model details are provided below, but see [https://mrc-ide.github.io/helios/](https://mrc-ide.github.io/helios/) for full details.
+A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r format_result(performance_value("total_seconds_median", years = 40) / 60)` minutes on a single core of a 2.3 GHz Intel Xeon processor, with run time increasing approximately linearly with the duration simulated and faster than linearly with population size (see Supplementary Information).
 
 ## Transmission dynamics and calculation of individual force of infection
 

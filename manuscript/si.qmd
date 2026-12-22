@@ -36,6 +36,17 @@ crossref:
   tbl-prefix: ""
 ---
 
+```{r}
+#| include: false
+here::i_am("manuscript/si.qmd")
+
+source(here::here("R", "performance.R"))
+
+minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
+seconds <- function(...) sprintf("%.0f", performance_value(...))
+gigabytes <- function(...) sprintf("%.1f", performance_value(...) / 1024)
+```
+
 ```{=latex}
 \clearpage
 \renewcommand{\contentsname}{Contents}
@@ -298,7 +309,36 @@ $$ {#eq-peak-incidence}
 
 # Computational information
 
-Simulations were performed on Imperial College London's Department for Infectious Disease Epidemiology (DIDE) high-performance computing cluster using the `hipercow` package [@hipercow].
+The endemic simulations were performed on a multi-core workstation with a 2.3 GHz Intel Xeon processor.
+The epidemic simulations were performed on Imperial College London's Department for Infectious Disease Epidemiology (DIDE) high-performance computing cluster using the `hipercow` package [@hipercow]. [Adam: Does this still hold for the epidemic reruns in PR 121?]
+Each simulation runs on a single core, so the scenarios and stochastic replicates that make up an analysis can be run in parallel.
+
+## Computational performance {#sec-performance}
+
+We measured the run time of the version of `helios` used in this study (v1.0; <https://github.com/petal-code/helios/tree/helios-v1.0>) across a range of population sizes and simulated durations.
+Simulations used the settings of our endemic analyses for the SARS-CoV-2 archetype, with AQIs installed at 40% coverage and 60% efficacy from the start of the simulation.
+We varied the population from 10,000 to 300,000 individuals whilst simulating one year, and varied the duration from 1 to 40 years for the population of 50,000 used in our main analyses.
+For each combination we ran three stochastic replicates, and report the median time taken to run a complete simulation.
+Timings were obtained on a four-core virtual machine with a 2.3 GHz Intel Xeon processor, with each simulation using a single core and up to three running at once.
+
+A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took `r minutes("total_seconds_median", years = 40)` minutes.
+Run time increased approximately linearly with the duration simulated, from `r seconds("total_seconds_median")` seconds for one year to `r minutes("total_seconds_median", years = 10)` minutes for 10 years and `r minutes("total_seconds_median", years = 20)` minutes for 20 years (@fig-performance, panel B).
+It increased faster than linearly with population size: simulating one year took `r seconds("total_seconds_median", human_population = 10000)` seconds for 10,000 individuals, `r seconds("total_seconds_median", human_population = 100000)` seconds for 100,000 and `r minutes("total_seconds_median", human_population = 300000)` minutes for 300,000 (@fig-performance, panel A).
+Peak memory use also grew faster than linearly, from `r gigabytes("peak_memory_mb_median")` GB for 50,000 individuals to `r gigabytes("peak_memory_mb_median", human_population = 300000)` GB for 300,000, and is likely to become the limiting factor for populations approaching one million.
+
+```{r}
+#| label: fig-performance
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Run time of `helios` by population size and duration simulated.**
+#|   **(A)** Time taken to simulate one year for populations of 10,000 to 300,000 individuals.
+#|   **(B)** Time taken to simulate 1, 2, 5, 10, 20 and 40 years for a population of 50,000 individuals.
+#|   Points show individual stochastic replicates (three per combination) and lines join their medians.
+#|   The vertical axes differ between panels.
+knitr::include_graphics(here::here("figures", "computational_performance", "plot.png"))
+```
 
 # References {.unnumbered .unlisted}
 

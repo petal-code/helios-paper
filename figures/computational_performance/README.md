@@ -18,10 +18,12 @@ remotes::install_github("petal-code/helios@helios-v1.0", lib = file.path(library
 Installing `helios@6d9f1f3` may replace `individual` with the branch it asks for, which differs from
 v0.1.19 only in compiler fixes. Reinstall v0.1.19 afterwards so that both versions use the same one.
 
-Then run `generate_data.R` (about an hour, with up to three simulations at once and a peak of around
-10 GB of memory) followed by `analyse_results.R`.
+Then run `generate_data.R` (about an hour on four cores, running up to three simulations at once, of
+which the largest needs around 6 GB of memory) followed by `analyse_results.R`. The scripts need
+Linux, as they read peak memory use from `/proc`.
 
 - `case.R`: times one simulation in a fresh R process
+- `R/performance.R` (in the root of the repository): reads the results into the manuscript
 - `timings.csv`: one row per simulation
 - `results_summary.csv`: medians and ranges across the three replicates, read by the manuscript
 - `plot.png`: the figure in the Supplementary Information
