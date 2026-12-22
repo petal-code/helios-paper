@@ -104,13 +104,13 @@ A background force of infection term applies to all individuals regardless of th
 
 All children were assumed to attend school.
 School assignments were fixed throughout the duration of the simulation.
-To inform the distribution of school sizes, we used national-level US school data for 2019-2020 from the National Center for Education Statistics, available from @deBrey2023Digest.
+To inform the distribution of school sizes, we used national-level US school data for 2019-2020 from the National Center for Education Statistics, available from de Brey et al. [@deBrey2023Digest].
 We sampled with replacement from this list of school sizes.
 All schools categorised as prekindergarten, elementary, middle, or secondary and high were included.
 School sizes were provided in ranges (e.g. "500 to 599"), so we used the midpoint (e.g. 550).
 We modified the final sample such that the sum of the total school sizes equalled the population size of children.
 
-Some adults were also assumed to attend schools as staff, with each school having a fixed staff-to-student ratio of 1:20.
+Some adults were also assumed to attend schools as staff, with each school having an assumed fixed staff-to-student ratio of 1:20.
 Adults assigned as staff in a school were not assigned a workplace location (Section @sec-workplaces).
 
 ### Workplaces {#sec-workplaces}
@@ -122,7 +122,7 @@ $$
 \mathbb{P}(n > m) = \frac{\left( \dfrac{1+N/a}{\,1+m/a\,}\right)^{c}-1}{(1+N/a)^{c}-1}, \quad \text{for } m \le N.
 $$ {#eq-workplace-size}
 
- This equation was based on that of @Fergusonetal2006, which in turn is based on data from the United States [@BLS2003QCEWSize].
+ This equation was based on that of Ferguson et al. [@Fergusonetal2006], which in turn is based on data from the United States [@BLS2003QCEWSize].
 We used the parameters $a = 5.36$ and $c = 1.34$, and truncated draws at $10\%$ of the total adult population.
 We modified the final sample such that the sum of all workplace sizes equalled the eligible workforce size.
 Adults were randomly assigned to each of these workplaces and assumed to visit the same workplace each day.
@@ -131,11 +131,11 @@ Adults were randomly assigned to each of these workplaces and assumed to visit t
 
 All individuals are eligible to attend leisure venues.
 The maximum occupancy sizes of the leisure venues were sampled from a truncated negative binomial distribution.
-The negative binomial parameters were mean 50 and overdispersion 2, with all samples greater than $10\%$ of the total population truncated.
+In the absence of suitable data, we assumed a mean of 50 and overdispersion of 2, with all samples greater than $10\%$ of the total population truncated.
 We modified the final sample such that the sum of all leisure venue capacities equalled the population size.
 
 Individuals were assigned to visit different leisure venues each day (or sometimes not to visit any leisure venues on a given day).
-The number of leisure venues visited by each individual per week was sampled from a Poisson distribution with rate 3.
+The number of leisure venues visited by each individual per week was sampled from a Poisson distribution with an assumed rate of 3.
 The samples were truncated at seven, corresponding to a daily leisure visit.
 Particular leisure venues visited each day were drawn without replacement from the list of all leisure venues, with probability proportional to venue capacity.
 
@@ -191,19 +191,20 @@ where $\beta_s$ is the transmissibility of a location with riskiness multiplier 
 ### Variation in risk between settings {#sec-between}
 
 We set $\beta_s$ using a 3:3:3:1 ratio of setting-specific transmissibility parameters $\beta_{\text{household}}:[\beta_{\text{school}} \text { or } \beta_{\text{workplace}}]:\beta_{\text{leisure}}:\beta_{\text{community}}$.
-These parameters are based on data on the proportion of transmission that occurs within each setting [@Fergusonetal2006; @bi2021insights; @ferretti2024digital].
+These ratios are informed by prior estimates of the proportion of transmission that occurs within each setting [@Fergusonetal2006; @bi2021insights; @ferretti2024digital], with the split between leisure venues and the community assumed.
 We set the sum over $\beta_s$ based on the particular pathogen in order to achieve a given effective reproduction number (Section @sec-archetypes).
 
 ### Variation in risk within settings {#sec-within}
 
-    Setting    $\sigma_{\log,s}$   Riskiness ratio $R_{s}$
-  ----------- ------------------ -------------------------
-    School          0.3544                 4.75
-   Workplace        0.5072                 6.35
-   Household        0.0871                  2.5
-    Leisure         0.4278                  5.5
+| Setting | ACH range ($\mathrm{h}^{-1}$) | Source of ACH range | Riskiness ratio $R_{s}$ | $\sigma_{\log,s}$ |
+|:---|:---:|:---|:---:|:---:|
+| School | 0.10--2.90 | Range across 20 classrooms [@shendell2004evidence] | 4.75 | 0.3544 |
+| Workplace | 0.22--4.84 | 10th--90th percentile, 100 office buildings [@persily2004analysis] | 6.35 | 0.5072 |
+| Household | 0.21--1.48 | 10th--90th percentile, 2,844 homes [@murray1995residential] | 2.5 | 0.0871 |
+| Leisure | 0.22--4.84 | Assumed the same as workplaces | 5.5 | 0.4278 |
 
-  : Setting-specific riskiness distribution parameters {#tbl-riskiness}
+  : Setting-specific ventilation ranges and riskiness distribution parameters.
+  All ventilation ranges are US estimates, as compiled by Corsi [@corsi22006ozone]. {#tbl-riskiness tbl-colwidths="[13,17,38,18,14]"}
 
 To capture heterogeneity in transmission risk between locations of the same setting type, each location $j$ of setting type $s$ was assigned a fixed riskiness multiplier $\gamma_{j,s}$.
 The multipliers were drawn from a truncated lognormal distribution
@@ -231,16 +232,20 @@ C_{\mathrm{ss}} &= \frac{I\pi}{\alpha\nu}, \\
 \end{aligned}
 $$
 where $\nu = ND_sH$ is room volume ($N$ maximum occupants; floor area per person $D_s$; room height $H = 2.5\mathrm{m}$), $Q$ is volumetric airflow ($Q/\nu$ gives ACH), $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$ is the viral decay rate, $I = 1$ is the number of infectors, and $\pi = 27\,\mathrm{h}^{-1}$ is the infectious-unit emission rate [@blatchley2023quantitative].
-Floor area per person was parameterised as: $D_{\text{household}} = 20$, $D_{\text{school}} = 3.33$, $D_{\text{workplace}} = 10$, $D_{\text{leisure}} = 2$, taken from @ASHRAE (Table 6.1) for non-household settings and assumed for households.
+Floor area per person was parameterised as: $D_{\text{household}} = 20$, $D_{\text{school}} = 3.33$, $D_{\text{workplace}} = 10$, $D_{\text{leisure}} = 2$, based on ASHRAE Standard 62.1 (Table 6.1) [@ASHRAE].
 The probability of infection after dwell time $\tau$ is
 
 $$
 P_i(\tau) = 1 - \exp({-r B C_{\mathrm{ss}} \tau}),
 $$
 where $B = 0.45\,\mathrm{m}^{3}\mathrm{h}^{-1}$ is the breathing rate and $r = 1.37 \times 10^{-2}$ is the probability of infection per infective virion inhaled [@killingley2022safety; @blatchley2023quantitative].
-We evaluated $P_i$ at the minimum and maximum ACH for each setting type [@corsi22006ozone], using dwell times of $12\,\mathrm{h}$ (households), $8\,\mathrm{h}$ (schools and workplaces), and $2.5\,\mathrm{h}$ (leisure).
-Holding the other exposure parameters fixed, the minimum and maximum ACH gave the upper and lower infection-probability bounds, respectively.
+We evaluated $P_i$ at the lower and upper ends of the ACH range for each setting type (Table @tbl-riskiness), using assumed dwell times of $12\,\mathrm{h}$ (households), $8\,\mathrm{h}$ (schools and workplaces), and $2.5\,\mathrm{h}$ (leisure).
+In doing so, we multiplied $C_{\mathrm{ss}}$ by $1 - \exp(-\alpha\tau)$, the build-up reached by the end of the dwell time, and applied this concentration throughout.
+This is an approximation: averaging over the dwell time from initially clean air would give lower riskiness ratios (4.1 for schools, 5.6 for workplaces, 2.3 for households and 4.1 for leisure venues), whereas assuming steady state throughout would give a higher ratio for leisure venues (6.4) and similar ratios elsewhere.
+Holding the other exposure parameters fixed, the lower and upper ends of the ACH range gave the upper and lower infection-probability bounds, respectively.
 The ratio of these probabilities (upper divided by lower) defined the setting-specific riskiness ratio $R_s$, ranging from 2.5-fold (households) to 6.35-fold (workplaces).
+Room height, floor area per person, breathing rate, $\pi$ and $r$ scale both probabilities by similar amounts, so they have little effect on $R_s$ except at very low occupancy.
+The riskiness ratios are therefore determined mainly by the ACH range and $k_{\mathrm{D}}$, and additionally by the dwell time for leisure venues.
 For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that places approximately 80% of the probability mass of the truncated lognormal distribution within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail, identified through numerical optimization.
 
 #### Sensitivity to pathogen-specific parameters
