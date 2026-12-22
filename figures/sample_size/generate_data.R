@@ -40,36 +40,23 @@ parameter_lists <- purrr::pmap(
   config = config
 )
 
-slug <- ids::adjective_animal()
-time <- format(Sys.time(), "%Y%m%d_%H%M%S")
-name1 <- paste("simulation_settings", slug, time, sep = "-")
-name2 <- paste("parameter_lists", slug, time, sep = "-")
+outputs <- here::here("figures", "sample_size", "outputs")
+batch <- format(Sys.time(), "%Y%m%d_%H%M%S")
+output_dir <- file.path(outputs, batch)
+if (!dir.create(output_dir, recursive = TRUE)) {
+  stop("Could not create output directory: ", output_dir)
+}
 
-data_dir <- here::here("scripts", "sample_size")
-dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
-
-saveRDS(
-  simulation_settings,
-  file.path(data_dir, paste0(name1, ".rds"))
-)
-
-saveRDS(
-  parameter_lists,
-  file.path(data_dir, paste0(name2, ".rds"))
-)
-
-# Run all parameter lists and save each result
-output_dir <- file.path(data_dir, paste("outputs", slug, time, sep = "-"))
-dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
+saveRDS(simulation_settings, file.path(output_dir, "simulation_settings.rds"))
+saveRDS(parameter_lists, file.path(output_dir, "parameter_lists.rds"))
 
 purrr::walk(
   parameter_lists,
-  \(parameters) {
-    run_simulation(
-      parameters,
-      file_save = TRUE,
-      directory = paste0(output_dir, "/")
-    )
-  },
+  run_simulation,
+  file_save = TRUE,
+  directory = paste0(output_dir, "/"),
   .progress = "Running simulations"
 )
+
+# Only switch the analysis to this batch once all simulations have finished.
+writeLines(batch, file.path(outputs, "latest.txt"))

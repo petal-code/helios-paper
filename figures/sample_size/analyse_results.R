@@ -1,12 +1,13 @@
 source(here::here("packages.R"))
 
-data_dir <- here::here("scripts", "sample_size")
-
-run_dir <- file.path(data_dir, "size-sensitivity-runs")
-settings <- readRDS(file.path(
-  data_dir,
-  "simulation_settings-kneedeep_killdeer-20261029_125740.rds"
-))
+data_dir <- here::here("figures", "sample_size")
+outputs <- file.path(data_dir, "outputs")
+latest <- file.path(outputs, "latest.txt")
+if (!file.exists(latest)) {
+  stop("Run figures/sample_size/generate_data.R first.")
+}
+run_dir <- file.path(outputs, readLines(latest, n = 1))
+settings <- readRDS(file.path(run_dir, "simulation_settings.rds"))
 
 read_metrics <- function(file) {
   run <- readRDS(file)
