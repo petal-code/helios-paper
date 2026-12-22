@@ -103,7 +103,7 @@ readr::write_csv(
 )
 
 x_percent_scale <- scale_x_continuous(
-  labels = scales::label_number(scale = 100, accuracy = 1),
+  labels = scales::label_percent(accuracy = 1),
   limits = c(0.2, 1.0),
   breaks = c(0.2, 0.4, 0.6, 0.8, 1.0)
 )
@@ -146,8 +146,8 @@ panelA <- ggplot(
   scale_color_manual(values = efficacy_colours$sars_cov_2) +
   theme_results() +
   labs(
-    x = "Coverage (%)",
-    y = "Annual incidence\nreduction (%)",
+    x = "Coverage",
+    y = "Annual incidence\nreduction",
     colour = "Efficacy"
   )
 
@@ -193,8 +193,8 @@ panelB <- ggplot(
   scale_color_manual(values = efficacy_colours$sars_cov_2) +
   theme_results() +
   labs(
-    x = "Coverage (%)",
-    y = "Active infection\nprevalence (%)",
+    x = "Coverage",
+    y = "Active infection\nprevalence",
     colour = "Efficacy"
   )
 
@@ -224,7 +224,6 @@ panelC <- ggplot(
 ) +
   geom_tile() +
   coord_fixed(ratio = 1) +
-  scale_x_discrete(labels = \(x) sub("%", "", x)) +
   ggplot2::scale_fill_viridis_c(
     option = "mako",
     direction = -1,
@@ -235,9 +234,9 @@ panelC <- ggplot(
   theme_results() +
   theme(panel.grid = element_blank(), legend.key.width = unit(16, "pt")) +
   labs(
-    x = "Coverage (%)",
+    x = "Coverage",
     y = "Efficacy",
-    fill = "Annual incidence\nreduction (%)"
+    fill = "Annual incidence\nreduction"
   )
 
 # Panel D & E (flu lines)
@@ -275,8 +274,8 @@ panelD <- ggplot(
   scale_color_manual(values = efficacy_colours$flu) +
   theme_results() +
   labs(
-    x = "Coverage (%)",
-    y = "Annual incidence\nreduction (%)",
+    x = "Coverage",
+    y = "Annual incidence\nreduction",
     colour = "Efficacy"
   )
 
@@ -322,8 +321,8 @@ panelE <- ggplot(
   scale_color_manual(values = efficacy_colours$flu) +
   theme_results() +
   labs(
-    x = "Coverage (%)",
-    y = "Active infection\nprevalence (%)",
+    x = "Coverage",
+    y = "Active infection\nprevalence",
     colour = "Efficacy"
   )
 
@@ -352,7 +351,6 @@ panelF <- ggplot(
 ) +
   geom_tile() +
   coord_fixed(ratio = 1) +
-  scale_x_discrete(labels = \(x) sub("%", "", x)) +
   ggplot2::scale_fill_viridis_c(
     option = "magma",
     direction = -1,
@@ -363,9 +361,9 @@ panelF <- ggplot(
   theme_results() +
   theme(panel.grid = element_blank(), legend.key.width = unit(16, "pt")) +
   labs(
-    x = "Coverage (%)",
+    x = "Coverage",
     y = "Efficacy",
-    fill = "Annual incidence\nreduction (%)"
+    fill = "Annual incidence\nreduction"
   )
 
 # Grid assembly

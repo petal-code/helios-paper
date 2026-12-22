@@ -101,16 +101,16 @@ update_labels <- function(df) {
         coverage_type == "targeted_riskiness" ~ "Targeted",
       ),
       metric_label = case_when(
-        metric == "epidemic_final_size" ~ "Final % of\npopulation infected",
+        metric == "epidemic_final_size" ~ "Final epidemic\nsize",
         metric == "time_to_peak_infections" ~ "Time to peak infections",
         metric == "peak_daily_incidence" ~
           "Peak daily incidence\nper 1,000 population"
       ),
       metric_reduction_label = case_when(
         metric == "epidemic_final_size" ~
-          "Final size\nreduction (%)",
+          "Final size\nreduction",
         metric == "peak_daily_incidence" ~
-          "Peak incidence\nreduction (%)",
+          "Peak incidence\nreduction",
         TRUE ~ metric_label
       ),
       archetype_label = case_when(
@@ -169,9 +169,9 @@ pointrange_plot_metric <- function(metric, archetype) {
     ggh4x::facet_nested(
       . ~ coverage_type
     ) +
-    scale_x_discrete(labels = \(x) sub("%", "", x)) +
+    scale_x_discrete(breaks = c("0%", "20%", "60%", "100%")) +
     labs(
-      x = "Coverage (%)",
+      x = "Coverage",
       col = "Efficacy",
       y = df$metric_label[1]
     ) +
@@ -192,9 +192,9 @@ heatmap_plot_metric <- function(metric, archetype) {
     ggh4x::facet_nested(
       . ~ coverage_type
     ) +
-    scale_x_discrete(labels = \(x) sub("%", "", x)) +
+    scale_x_discrete(breaks = c("0%", "20%", "60%", "100%")) +
     labs(
-      x = "Coverage (%)",
+      x = "Coverage",
       y = "Efficacy",
       fill = df$metric_reduction_label[1]
     ) +

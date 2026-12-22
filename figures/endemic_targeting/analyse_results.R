@@ -348,7 +348,7 @@ panel_b <- ggplot(
   ) +
   labs(
     x = "Coverage",
-    y = "Annual incidence reduction (%)",
+    y = "Annual incidence reduction",
     fill = NULL
   ) +
   guides(fill = guide_legend(order = 1)) +
@@ -402,7 +402,7 @@ panel_c <- ggplot(
   ) +
   labs(
     x = "Coverage",
-    y = "Relative increase\nin impact (%)",
+    y = "Relative increase\nin impact",
   ) +
   figure_theme
 
@@ -514,7 +514,7 @@ panel_e <- ggplot(
   ) +
   labs(
     x = "Coverage",
-    y = "Annual incidence reduction (%)",
+    y = "Annual incidence reduction",
     fill = NULL
   ) +
   guides(fill = guide_legend(order = 1)) +
@@ -566,7 +566,7 @@ panel_f <- ggplot(
   ) +
   labs(
     x = "Coverage",
-    y = "Relative increase\nin impact (%)",
+    y = "Relative increase\nin impact",
   ) +
   figure_theme
 
