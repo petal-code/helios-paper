@@ -61,11 +61,7 @@ endemic_core_hours <- endemic_runs *
 **Reviewer comment**
 
 ::: {.callout-note collapse="true" title="General comments"}
-This paper addresses an important public-health issue, especially for reducing the burden of respiratory pathogen infections.
-I highlight the attempt to bridge airborne transmission modelling with population-level epidemiological dynamics incorporating population demographics, heterogeneous social settings and social mixing patterns, extending beyond purely mechanistic room-level models.
-The scope is clear, although I have a few comments on the paper's structure and methods.
-A special mention to the fact that the code is released as open source.
-This is important for scientific research to build upon the work of others.
+This paper addresses an important public-health issue, especially for reducing the burden of respiratory pathogen infections. I highlight the attempt to bridge airborne transmission modelling with population-level epidemiological dynamics incorporating population demographics, heterogeneous social settings and social mixing patterns, extending beyond purely mechanistic room-level models. The scope is clear, although I have a few comments on the paper's structure and methods. A special mention to the fact that the code is released as open source. This is important for scientific research to build upon the work of others.
 :::
 
 **Response**
@@ -75,18 +71,14 @@ Thank you for your thoughtful review and constructive feedback.
 ## Main comments
 
 ::: {.callout-note collapse="true" title="Comment 1"}
-Firstly, the methods lacks some clarity and structure.
-I would suggest a graphical abstract and/or a high-level flowchart of the modelling framework / algorithm, namely describing the key outcome metrics used in the results which are missing in the methods (even if they are introduced in SI): annual incidence, active infection prevalence, etc.
-In addition, it is necessary to reconstruct parts of the modelling workflow for reproducibility.
+Firstly, the methods lacks some clarity and structure. I would suggest a graphical abstract and/or a high-level flowchart of the modelling framework / algorithm, namely describing the key outcome metrics used in the results which are missing in the methods (even if they are introduced in SI): annual incidence, active infection prevalence, etc. In addition, it is necessary to reconstruct parts of the modelling workflow for reproducibility.
 :::
 
 **Response**
 
-We have revised the Methods to clarify the modelling workflow and the connection between the indoor-air calculations and population transmission.
-In the subsection “Transmission dynamics and calculation of individual force of infection”, we distinguish setting-specific transmission from location-specific heterogeneity:
+We have revised the Methods to clarify the modelling workflow and the connection between the indoor-air calculations and population transmission. In the subsection “Transmission dynamics and calculation of individual force of infection”, we distinguish setting-specific transmission from location-specific heterogeneity:
 
-> Line X: “The setting-specific transmissibility $\beta_s$ was parameterised to reflect empirical estimates of how influenza and SARS-CoV-2 transmission is apportioned between setting types.
-> The location-specific multiplier $\gamma_{j,s}$ captures heterogeneity in transmission risk between locations of the same setting type, informed by variation in ventilation rates and occupancy density.”
+> Line X: “The setting-specific transmissibility $\beta_s$ was parameterised to reflect empirical estimates of how influenza and SARS-CoV-2 transmission is apportioned between setting types. The location-specific multiplier $\gamma_{j,s}$ captures heterogeneity in transmission risk between locations of the same setting type, informed by variation in ventilation rates and occupancy density.”
 
 In the subsection “Indoor air quality motivated variation in riskiness between locations”, we clarify how the resulting multipliers enter the population simulation:
 
@@ -95,6 +87,7 @@ In the subsection “Indoor air quality motivated variation in riskiness between
 *Draft response: the flowchart, endpoint definitions, and reproduction workflow remain to be addressed.*
 
 <!-- Charlie: Your suggested Draft response sounds good Adam. -->
+
 <!-- Adam: Need to clarify what Charlie means by this. -->
 
 ::: {.callout-note collapse="true" title="Comment 2"}
@@ -103,28 +96,22 @@ The results/discussion sections should also showcase and discuss the logN distri
 
 **Response**
 
-We have expanded [Figure 1](`r here::here("figures", "model_schematic", "plot.png")`) to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
-Each riskiness distribution is displayed alongside the corresponding setting-size distribution, with a dashed line marking the median multiplier of one.
+We have expanded [Figure 1](%60r%20here::here(%22figures%22,%20%22model_schematic%22,%20%22plot.png%22)%60) to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers. Each riskiness distribution is displayed alongside the corresponding setting-size distribution, with a dashed line marking the median multiplier of one.
 
 *Draft response: the sensitivity analysis and additional Discussion text remain to be addressed.*
 
 **Charlie**: I think let's:
 
-- Add the logN distributions to Figure 1 as an additional panel(s)- it'll get a bit busy, but I think helpful to show that've addressed the "showcase" part of the comment.
+-   Add the logN distributions to Figure 1 as an additional panel(s)- it'll get a bit busy, but I think helpful to show that've addressed the "showcase" part of the comment.
 
-- Add a sensitivity analysis to the SI where we vary the assumed amount of riskiness variation within setting-types and compare targeted vs random allocation under those different assumptions.
-  E.g. do three scenarios i.e. i) current riskiness variation; ii) reduced riskiness variation and iii) no riskiness variation (i.e. uniform riskiness) and show the differences between targeted and random in each case.
+-   Add a sensitivity analysis to the SI where we vary the assumed amount of riskiness variation within setting-types and compare targeted vs random allocation under those different assumptions. E.g. do three scenarios i.e. i) current riskiness variation; ii) reduced riskiness variation and iii) no riskiness variation (i.e. uniform riskiness) and show the differences between targeted and random in each case.
 
-- Add a few sentences to the Discussion highlighting i) that including explicit consideration of variation in riskiness due to variation in ACH is a core innovation of the modelling framework; but that ii) current paramterisation is based on very limited data; and iii) in general this data isn't routinely available but it would be exceptionally helpful if it was.
+-   Add a few sentences to the Discussion highlighting i) that including explicit consideration of variation in riskiness due to variation in ACH is a core innovation of the modelling framework; but that ii) current paramterisation is based on very limited data; and iii) in general this data isn't routinely available but it would be exceptionally helpful if it was.
 
 ::: {.callout-note collapse="true" title="Comment 3"}
-The approach based on the FOI is appropriate, although being the main independent variable for causality, having a more detailed way to determine the AQIs would be welcomed, as opposed to a percentage-based efficacy and coverage.
-Because the initial parameterisation is based on a dose-response framework (Wells-Riley), it would be more mechanistically consistent for AQIs to modify inhaled dose (or eACH) rather than directly imposing a percentage reduction in the FOI.
-With the Poisson nature of P(t), the outcome could be different.
-Moreover, I would encourage the authors to see if it is possible to try to include a more realistic approach to the impact of AQIs, even in the realm of steady-state concentrations.
+The approach based on the FOI is appropriate, although being the main independent variable for causality, having a more detailed way to determine the AQIs would be welcomed, as opposed to a percentage-based efficacy and coverage. Because the initial parameterisation is based on a dose-response framework (Wells-Riley), it would be more mechanistically consistent for AQIs to modify inhaled dose (or eACH) rather than directly imposing a percentage reduction in the FOI. With the Poisson nature of P(t), the outcome could be different. Moreover, I would encourage the authors to see if it is possible to try to include a more realistic approach to the impact of AQIs, even in the realm of steady-state concentrations.
 
-- AQI efficacy is imposed as a predefined reduction in FOI rather than derived from specific changes in ventilation, filtration or UVC disinfection.
-Not specifying the AQI technologies is not only impacting the cost, it might also impact the dynamics of the model?
+-   AQI efficacy is imposed as a predefined reduction in FOI rather than derived from specific changes in ventilation, filtration or UVC disinfection. Not specifying the AQI technologies is not only impacting the cost, it might also impact the dynamics of the model?
 :::
 
 **Response**
@@ -133,15 +120,12 @@ Not specifying the AQI technologies is not only impacting the cost, it might als
 
 **Charlie**: Slightly more challenging to rebuttal this, as it's a fair point and something we have addressed in subsequent work - I suggest we agree with them and add extensive text to the Discussion acknowledging this both as a limitation and a source of future work.
 
-My suggestion would be us to say that we appreciate this feedback, flag these as very valid criticisms, and say that we agree that this represents an important avenue for future extension to the model (which is ongoing).
-However, we can also note the challenges surrounding parameterisation of this, especially given the paucity of ACH data that is currently available and the other related challenges around calibrating the model given this lack of data (i.e. we'll say here all the reasons that make it challenging to do this, and use that as an excuse for not doing that here).
-We'll then say we agree this is important for the future though, and also a key limitation of this framework and so have added text to the Discussion reflect this (and we can add a new para to the Discussion for this).
+My suggestion would be us to say that we appreciate this feedback, flag these as very valid criticisms, and say that we agree that this represents an important avenue for future extension to the model (which is ongoing). However, we can also note the challenges surrounding parameterisation of this, especially given the paucity of ACH data that is currently available and the other related challenges around calibrating the model given this lack of data (i.e. we'll say here all the reasons that make it challenging to do this, and use that as an excuse for not doing that here). We'll then say we agree this is important for the future though, and also a key limitation of this framework and so have added text to the Discussion reflect this (and we can add a new para to the Discussion for this).
 
 ::: {.callout-note collapse="true" title="Comment 4"}
-The Wells–Riley equation and the steady-state C(t) is only used to define the limits of ACH to create the logN distributions, not dynamically coupled to the infection events.
-The abstract mentions modelling "within-location airborne dynamics" although it is acknowledged as a limitation in the discussion - I would not include in the abstract if it is not used.
+The Wells–Riley equation and the steady-state C(t) is only used to define the limits of ACH to create the logN distributions, not dynamically coupled to the infection events. The abstract mentions modelling "within-location airborne dynamics" although it is acknowledged as a limitation in the discussion - I would not include in the abstract if it is not used.
 
-- The IBM is used to parameterise between-location heterogeneity rather than being dynamically coupled to individual exposure and infection events.
+-   The IBM is used to parameterise between-location heterogeneity rather than being dynamically coupled to individual exposure and infection events.
 :::
 
 **Response**
@@ -159,30 +143,23 @@ In the methods subsection "Indoor air quality motivated variation in riskiness b
 ## Assumptions and limitations
 
 ::: {.callout-note collapse="true" title="Comment 5"}
-There are several assumptions and limitations that could be acknowledged and reviewed (if authors deem necessary).
-I list a few:
+There are several assumptions and limitations that could be acknowledged and reviewed (if authors deem necessary). I list a few:
 
-- The authors acknowledge the model does not explicitly distinguish short-range airborne exposure from longer-range well-mixed room exposure.
-But this could influence the estimated incidence and intervention effects, particularly in schools, workplaces and leisure settings where repeated or prolonged close-proximity interactions may occur?
+-   The authors acknowledge the model does not explicitly distinguish short-range airborne exposure from longer-range well-mixed room exposure. But this could influence the estimated incidence and intervention effects, particularly in schools, workplaces and leisure settings where repeated or prolonged close-proximity interactions may occur?
 :::
 
 **Response**
 
-Thank you for raising this concern.
-We agree that air quality interventions are unlikely to impact short-range transmission to the same degree as long-range transmission, which influences the estimated effects.
-We have clarified in the Methods that the efficacy parameter can be interpreted as the product of the proportion of transmission occurring via the long-range airborne route and the reduction in that transmission achieved by the intervention:
+Thank you for raising this concern. We agree that air quality interventions are unlikely to impact short-range transmission to the same degree as long-range transmission, which influences the estimated effects. We have clarified in the Methods that the efficacy parameter can be interpreted as the product of the proportion of transmission occurring via the long-range airborne route and the reduction in that transmission achieved by the intervention:
 
 > Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
 
 We have revised the Discussion to explain how prolonged close-proximity interactions could affect our estimates of AQI impact.
 
-> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
-> This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
-> We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
+> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route. This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions. We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
 ::: {.callout-note collapse="true" title="Comment 6"}
-- The minimum and maximum ACH values used to derive the Wells–Riley risk ratios are taken from a single reference.
-Could the authors comment on the sensitivity of the results to these assumptions?
+-   The minimum and maximum ACH values used to derive the Wells–Riley risk ratios are taken from a single reference. Could the authors comment on the sensitivity of the results to these assumptions?
 :::
 
 **Response**
@@ -192,19 +169,16 @@ Could the authors comment on the sensitivity of the results to these assumptions
 **Charlie**: We should agree that that's a fair point and another limitation - we can then reference the sensitivity analysis that I suggested above in this comment as well.
 
 ::: {.callout-note collapse="true" title="Comment 7"}
-- The values used for the Wells–Riley probability of infection (k, r) are pathogen-specific but the same values are used for Influenza and SARS-CoV-2.
+-   The values used for the Wells–Riley probability of infection (k, r) are pathogen-specific but the same values are used for Influenza and SARS-CoV-2.
 :::
 
 **Response**
 
 *Response to be added.*
 
-**Charlie**: Not entirely clear how to rebut this tbh.
-Pretty fair point from them.
-I'd potentially be inclined to re-run with pathogen specific parameters if it's not much of a faff.
-If it is, then options could be:
+**Charlie**: Not entirely clear how to rebut this tbh. Pretty fair point from them. I'd potentially be inclined to re-run with pathogen specific parameters if it's not much of a faff. If it is, then options could be:
 
-i) Claiming (rightly) that they are pathogen specific but very hard to identify and that our aim here is to provide a general sense (for pathogen "archetypes", not the actual pathogens) what the impact of indoor air quality interventions could be, rather than precise numbers; and then say we recognise this is a very important point however, and so have added a bunch of text in the Discussion to reflect this as a key limitation.
+i)  Claiming (rightly) that they are pathogen specific but very hard to identify and that our aim here is to provide a general sense (for pathogen "archetypes", not the actual pathogens) what the impact of indoor air quality interventions could be, rather than precise numbers; and then say we recognise this is a very important point however, and so have added a bunch of text in the Discussion to reflect this as a key limitation.
 
 ii) OR we run a sensitivity analysis where we vary either r or k (or both) as a heatmap and show (I suspect) it doesn't make a huge difference (because we're assuming fixed efficacy) in the results, and stick that in the SI.
 
@@ -213,41 +187,27 @@ ii) OR we run a sensitivity analysis where we vary either r or k (or both) as a 
 ::: {.callout-note collapse="true" title="Comment 8"}
 A few additional points:
 
-- Suggestion: In the manuscript either you describe the pathogens as influenza-like and coronavirus-like archetypes or Influenza A/B and SARS-CoV-2 type pathogens
+-   Suggestion: In the manuscript either you describe the pathogens as influenza-like and coronavirus-like archetypes or Influenza A/B and SARS-CoV-2 type pathogens
 :::
 
 **Response**
 
-Thank you for this suggestion.
-We have revised the manuscript to specify that the two modelled pathogen archetypes approximate influenza A/B and SARS-CoV-2.
-We introduce this distinction explicitly and thereafter use “influenza A/B” and “SARS-CoV-2” as shorthand for the corresponding archetypes.
+Thank you for this suggestion. We have revised the manuscript to specify that the two modelled pathogen archetypes approximate influenza A/B and SARS-CoV-2. We introduce this distinction explicitly and thereafter use “influenza A/B” and “SARS-CoV-2” as shorthand for the corresponding archetypes.
 
 > Line X: “Using pathogen archetypes approximating SARS-CoV-2 and influenza A/B (hereafter referred to as SARS-CoV-2 and influenza A/B) as case studies, we simulate a range of indoor-air interventions...”
 
 ::: {.callout-note collapse="true" title="Comment 9"}
-- Would be interesting to discuss how results might differ under target scenarios based on expected transmission burden or expected preventable infections per unit floor area per setting.
+-   Would be interesting to discuss how results might differ under target scenarios based on expected transmission burden or expected preventable infections per unit floor area per setting.
 :::
 
 **Response**
 
-Thank you for this suggestion.
-We agree that this would be an interesting direction for future work.
-We have revised the targeting discussion to more directly discuss alternative strategies.
+Thank you for this suggestion. We agree that this would be an interesting direction for future work. We have revised the targeting discussion to more directly discuss alternative strategies.
 
-> Line X: “Targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
-In this work, we used ventilation as a proxy for risk.
-This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
-Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
-However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
-Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
-For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
-These strategies would require estimates of transmission burden at individual locations, or proxies for it.
-The exact location in which infection occurs is not typically observed and is difficult to identify via traditional contact-tracing based methods, especially in the context of asymptomatic or pre-symptomatic transmission (as for COVID-19 [@he2020temporal; @johansson2021sarscov]) and constraints on the resourcing of contact tracing infrastructure [@lash2021covid].
-Previous work has highlighted the promise of digital contact tracing as a way to provide time-stamped proximity records that strengthen case–context linkage when recall is incomplete and exposure windows span multiple venues [@kendall2023epidemiological].
-Similarly, previous work has highlighted that aggregated mobile network data can quantify venue-level person-time and crowding from anonymized device movements to estimate setting-specific exposure and risk [@chang2021mobility].”
+> Line X: “Targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult. In this work, we used ventilation as a proxy for risk. This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location. Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk]. However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor]. Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area. For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections. These strategies would require estimates of transmission burden at individual locations, or proxies for it. The exact location in which infection occurs is not typically observed and is difficult to identify via traditional contact-tracing based methods, especially in the context of asymptomatic or pre-symptomatic transmission (as for COVID-19 [@he2020temporal; @johansson2021sarscov]) and constraints on the resourcing of contact tracing infrastructure [@lash2021covid]. Previous work has highlighted the promise of digital contact tracing as a way to provide time-stamped proximity records that strengthen case–context linkage when recall is incomplete and exposure windows span multiple venues [@kendall2023epidemiological]. Similarly, previous work has highlighted that aggregated mobile network data can quantify venue-level person-time and crowding from anonymized device movements to estimate setting-specific exposure and risk [@chang2021mobility].”
 
 ::: {.callout-note collapse="true" title="Comment 10"}
-- Add additional references to justify the assumptions / inputs chosen - a few are lacking citations in the methods
+-   Add additional references to justify the assumptions / inputs chosen - a few are lacking citations in the methods
 :::
 
 **Response**
@@ -257,38 +217,27 @@ Similarly, previous work has highlighted that aggregated mobile network data can
 **Charlie**: This is vague but let's find a couple of examples of this and just address them to show we're taking this seriously (if there are any, this is fair comment).
 
 ::: {.callout-note collapse="true" title="Comment 11"}
-- In the background it is said that "…we lack a coherent framework to quantify the impact of IAQ interventions in airborne transmission dynamics".
-There are actually several models available on this:
-  - https://www.tandfonline.com/doi/full/10.1080/15459620590918466
-  - http://dx.doi.org/10.1098/rsif.2009.0305.focus
-  - https://royalsocietypublishing.org/rsfs/article/12/2/20210076/121714/Modelling-airborne-transmission-of-SARS-CoV-2
-  - https://royalsocietypublishing.org/rsif/article/22/223/20240740/90689/An-integrated-airborne-transmission-risk
-  - https://doi.org/10.1017/ash.2025.10147
+-   In the background it is said that "…we lack a coherent framework to quantify the impact of IAQ interventions in airborne transmission dynamics". There are actually several models available on this:
+    -   https://www.tandfonline.com/doi/full/10.1080/15459620590918466
+    -   http://dx.doi.org/10.1098/rsif.2009.0305.focus
+    -   https://royalsocietypublishing.org/rsfs/article/12/2/20210076/121714/Modelling-airborne-transmission-of-SARS-CoV-2
+    -   https://royalsocietypublishing.org/rsif/article/22/223/20240740/90689/An-integrated-airborne-transmission-risk
+    -   https://doi.org/10.1017/ash.2025.10147
 :::
 
 **Response**
 
-Thank you for sharing these studies.
-We agree that the statement regarding lacking a coherent framework was overstated, and has been adjusted.
-We have summarized and cited studies using mechanistic modelling to study indoor airborne infection risk, including the five papers mentioned above, in the Background and Discussion sections.
+Thank you for sharing these studies. We agree that the statement regarding lacking a coherent framework was overstated, and has been adjusted. We have summarized and cited studies using mechanistic modelling to study indoor airborne infection risk, including the five papers mentioned above, in the Background and Discussion sections.
 
-> Line X: “This framework has been applied in a variety of studies, including using measured CO$_2$ concentrations to estimate the infection risk in a room [@rudnick2003risk], studying emission and clearance of pathogens indoors through ventilation and air disinfection [@nicas2005toward], comparing Wells–Riley to dose–response methods using measured pathogen counts [@szeto2010review], and incorporating imperfect room-mixing and stochasticity [@noakes2009mathematical; @edwards2024the].
-> More recently, the CARA tool developed at CERN estimated the risk of SARS-CoV-2 transmission in a single room, taking into account the impact of ventilation, filtration, masking and vaccination [@henriques2022modelling], with a followup study separating short and long range airborne transmission to capture the contributions from each [@henriques2025an].
-> These studies establish methods for estimating infection risk within a room/building, but do not track the spread throughout a population.”
+> Line X: “This framework has been applied in a variety of studies, including using measured CO$_2$ concentrations to estimate the infection risk in a room [@rudnick2003risk], studying emission and clearance of pathogens indoors through ventilation and air disinfection [@nicas2005toward], comparing Wells–Riley to dose–response methods using measured pathogen counts [@szeto2010review], and incorporating imperfect room-mixing and stochasticity [@noakes2009mathematical; @edwards2024the]. More recently, the CARA tool developed at CERN estimated the risk of SARS-CoV-2 transmission in a single room, taking into account the impact of ventilation, filtration, masking and vaccination [@henriques2022modelling], with a followup study separating short and long range airborne transmission to capture the contributions from each [@henriques2025an]. These studies establish methods for estimating infection risk within a room/building, but do not track the spread throughout a population.”
 
 ::: {.callout-note collapse="true" title="Comment 12"}
-- A sample size of 25 seems relatively low.
-Any reason for it not being larger ?
-Was there a sensitivity assessment made say with 10 or 100x larger ?
+-   A sample size of 25 seems relatively low. Any reason for it not being larger ? Was there a sensitivity assessment made say with 10 or 100x larger ?
 :::
 
 **Response**
 
-We increased the number of stochastic replicates per scenario from 25 to 50.
-To assess the gain in precision, we used bootstrap resampling to compare batches of up to 100 replicates in a representative epidemic scenario for each pathogen archetype (@fig-replicate-sensitivity).
-Across the two pathogen archetypes and two outcomes, the largest Monte Carlo standard error of the estimated mean percentage reduction fell from `r max_mcse(25)` percentage points at 25 replicates to `r max_mcse(50)` at 50 and `r max_mcse(100)` at 100.
-We chose 50 replicates to balance precision against computational cost.
-The 5th and 95th percentiles remained less precisely estimated than the means.
+We increased the number of stochastic replicates per scenario from 25 to 50. To assess the gain in precision, we used bootstrap resampling to compare batches of up to 100 replicates in a representative epidemic scenario for each pathogen archetype (@fig-replicate-sensitivity). Across the two pathogen archetypes and two outcomes, the largest Monte Carlo standard error of the estimated mean percentage reduction fell from `r max_mcse(25)` percentage points at 25 replicates to `r max_mcse(50)` at 50 and `r max_mcse(100)` at 100. We chose 50 replicates to balance precision against computational cost. The 5th and 95th percentiles remained less precisely estimated than the means.
 
 ```{r}
 #| label: fig-replicate-sensitivity
@@ -307,17 +256,14 @@ knitr::include_graphics(file.path(sample_size_dir, "sample-size-epidemic.png"))
 ```
 
 ::: {.callout-note collapse="true" title="Comment 13"}
-- The definition of "high-risk settings" (i.e. list of locations) should be stated explicitly in the main manuscript .
+-   The definition of "high-risk settings" (i.e. list of locations) should be stated explicitly in the main manuscript .
 :::
 
 **Response**
 
-We have added an explicit definition of highest-risk locations to the Methods subsection “Modelling the impact of air quality interventions”.
-We have also changed the wording to consistently refer to highest-risk locations (rather than settings).
+We have added an explicit definition of highest-risk locations to the Methods subsection “Modelling the impact of air quality interventions”. We have also changed the wording to consistently refer to highest-risk locations (rather than settings).
 
-> Line X: “AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
-> Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target.
-> We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.”
+> Line X: “AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded. Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target. We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.”
 
 {{< pagebreak >}}
 
@@ -328,17 +274,11 @@ We have also changed the wording to consistently refer to highest-risk locations
 **Reviewer comment**
 
 ::: {.callout-note collapse="true" title="General comments"}
-The authors present a modelling analysis of the potential impact of air quality interventions (AQIs) on the SARS-CoV-2-like and flu-like pathogens, in both epidemic and endemic settings.
-Rather than a conceptually new approach, the authors combine two established paradigms (individual-based and setting-based epidemiological modelling as in Ferguson et al combined with Wells-Riley modelling of airborne transmission in enclosed spaces.
+The authors present a modelling analysis of the potential impact of air quality interventions (AQIs) on the SARS-CoV-2-like and flu-like pathogens, in both epidemic and endemic settings. Rather than a conceptually new approach, the authors combine two established paradigms (individual-based and setting-based epidemiological modelling as in Ferguson et al combined with Wells-Riley modelling of airborne transmission in enclosed spaces.
 
-The subject tackled by the authors is of particular importance, because AQI measures, if effective, avoid many of the downsides other NPIs entail (e.g. school closures).
-My comments should not be interpreted as doubting the potential value of this work.
-Indeed, I have asked the below questions precisely because I think the work could be extremely valuable.
+The subject tackled by the authors is of particular importance, because AQI measures, if effective, avoid many of the downsides other NPIs entail (e.g. school closures). My comments should not be interpreted as doubting the potential value of this work. Indeed, I have asked the below questions precisely because I think the work could be extremely valuable.
 
-I provide my comments below, in three categories: principal, major, and minor.
-The two principal comments are fundamental, and if they cannot be addressed I would struggle to recommend this article to be accepted.
-The major comments are substantive comments which should be addressed or rebutted appropriately.
-The minor comments are suggested edits or changes which I believe would help the manuscript, but which the authors may choose to not incorporate if they see fit.
+I provide my comments below, in three categories: principal, major, and minor. The two principal comments are fundamental, and if they cannot be addressed I would struggle to recommend this article to be accepted. The major comments are substantive comments which should be addressed or rebutted appropriately. The minor comments are suggested edits or changes which I believe would help the manuscript, but which the authors may choose to not incorporate if they see fit.
 :::
 
 **Response**
@@ -348,48 +288,32 @@ Thank you for your thoughtful review and constructive feedback.
 ## Principal comments
 
 ::: {.callout-note collapse="true" title="Comment 1"}
-This is (hopefully) a methodological reporting issue, but the connection between the air quality aspect of the model and the force of infection in the individual-based model is not clearly explained in the main paper.
-In particular, lambda (equation at top of page 11 of combined pdf) should depend upon P(t) (equation at bottom of page 11 of combined pdf), but P(t) and its constituent parameters appear nowhere in the lambda formulation, and it is unclear what effect air quality interventions have on P(t).
-Can the authors ensure that this is explained in full in the main text, as it is fundamental to the interpretation of the work.
+This is (hopefully) a methodological reporting issue, but the connection between the air quality aspect of the model and the force of infection in the individual-based model is not clearly explained in the main paper. In particular, lambda (equation at top of page 11 of combined pdf) should depend upon P(t) (equation at bottom of page 11 of combined pdf), but P(t) and its constituent parameters appear nowhere in the lambda formulation, and it is unclear what effect air quality interventions have on P(t). Can the authors ensure that this is explained in full in the main text, as it is fundamental to the interpretation of the work.
 :::
 
 **Response**
 
 We have revised the Methods to clarify how the Wells–Riley calculations inform location-specific transmission risk and how this enters the population model.
 
-> Line X: “The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.
-> This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
-> Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
+> Line X: “The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$. This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information). Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
 
 We have also clarified the distinction between this parameterisation and the assumed intervention effects.
 
 > Line X: “We represent interventions as assumed proportional reductions in location-specific force of infection to compare efficacy, coverage, and allocation strategies; the efficacy achievable with specific ventilation, filtration, or disinfection must be established separately.”
 
 ::: {.callout-note collapse="true" title="Comment 2"}
-This is a conceptual issue.
-The authors present AQI measures as reducing per-capita forces by a constant factor.
-Doing so, they draw no distinction between transmission via close contact and airborne transmission, but this is the exact distinction I would hope this piece of work would address and unify.
-This is a particular issue because, to my knowledge, there is no strong evidence, and some fluid-dynamics evidence to the contrary, that AQI measures would reduce short-range/close-proximity transmission.
-So, if transmission is driven by close contact, then AQI measures may have negligible impact on pathogen transmission.
-Indeed, the authors note this as a limitation in their discussion, but it fundamentally limits this study’s value.
-I suggest, at a minimum, considering sensitivity analysis exploring the impact of results varying the transmission proportion attributed to close contact vs airborne transmission.
+This is a conceptual issue. The authors present AQI measures as reducing per-capita forces by a constant factor. Doing so, they draw no distinction between transmission via close contact and airborne transmission, but this is the exact distinction I would hope this piece of work would address and unify. This is a particular issue because, to my knowledge, there is no strong evidence, and some fluid-dynamics evidence to the contrary, that AQI measures would reduce short-range/close-proximity transmission. So, if transmission is driven by close contact, then AQI measures may have negligible impact on pathogen transmission. Indeed, the authors note this as a limitation in their discussion, but it fundamentally limits this study’s value. I suggest, at a minimum, considering sensitivity analysis exploring the impact of results varying the transmission proportion attributed to close contact vs airborne transmission.
 :::
 
 **Response**
 
-Thank you for this comment.
-We agree that the relative contribution of short- and long-range airborne transmission is a key source of uncertainty in our analysis and may vary across settings [@henriques2025an].
-We also agree that AQIs are unlikely to substantially reduce close-range transmission.
-If an AQI prevents all long-range transmission and leaves short-range transmission unchanged, its overall efficacy equals the proportion of transmission occurring at long range.
-Under this assumption, our existing results for AQI efficacies of 20%–100% correspond directly to the sensitivity analysis the reviewer suggests.
-We have clarified this interpretation in the Methods.
+Thank you for this comment. We agree that the relative contribution of short- and long-range airborne transmission is a key source of uncertainty in our analysis and may vary across settings [@henriques2025an]. We also agree that AQIs are unlikely to substantially reduce close-range transmission. If an AQI prevents all long-range transmission and leaves short-range transmission unchanged, its overall efficacy equals the proportion of transmission occurring at long range. Under this assumption, our existing results for AQI efficacies of 20%–100% correspond directly to the sensitivity analysis the reviewer suggests. We have clarified this interpretation in the Methods.
 
 > Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
 
 The Intervention model section of the Supplementary Information gives the derivation and a numerical example.
 
-> “Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
-> If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
+> “Suppose a proportion $f$ of transmission occurs via the long-range airborne route. If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
 >
 > $$
 > \begin{aligned}
@@ -399,42 +323,30 @@ The Intervention model section of the Supplementary Information gives the deriva
 > \end{aligned}
 > $$
 >
-> Hence $E_{j,s} = f \times e$.
-> For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
-> This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.”
+> Hence $E_{j,s} = f \times e$. For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%. This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.”
 
 We have also clarified in the Discussion how this interpretation depends on the assumption that the proportion of long-range airborne transmission is constant across setting types.
 
-> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
-> This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
-> We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
+> Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route. This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions. We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
 ## Major comments
 
 ::: {.callout-note collapse="true" title="Comment 3"}
-There has been extensive prior work linking air quality and infection risk - in particular the Wells-Riley model and its derivatives, but this prior work is not mentioned in the introduction and is only touched upon in the discussion.
-This prior work needs to be highlighted in the introduction, and the novelty of the framework presented needs to be commented upon in the discussion.
+There has been extensive prior work linking air quality and infection risk - in particular the Wells-Riley model and its derivatives, but this prior work is not mentioned in the introduction and is only touched upon in the discussion. This prior work needs to be highlighted in the introduction, and the novelty of the framework presented needs to be commented upon in the discussion.
 :::
 
 **Response**
 
-Thank you for this comment.
-We have added a paragraph to the Background introducing the Wells–Riley framework and applications of the framework, including the studies recommended by Reviewer 1:
+Thank you for this comment. We have added a paragraph to the Background introducing the Wells–Riley framework and applications of the framework, including the studies recommended by Reviewer 1:
 
 > Line X: “Many studies build off the Wells–Riley framework, which estimates the probability that a room occupant becomes infected based on the rate at which infectious particles are emitted into the air, the duration of exposure, and the rate at which they are removed from the room [@wellsAirborne; @riley1978airborne].”
 
 We also have added a new paragraph describing studies that combine population-level models with Wells–Riley to study epidemic dynamics, and how our work differs from them, as well as a paragraph in the discussion section that highlights the novelty of our framework compared to previous studies.
 
-> Line X: “Our work extends this literature in a few ways.
-> We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
-> Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
-> We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.”
+> Line X: “Our work extends this literature in a few ways. We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen. Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy. We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
-The implementation of locations within settings is currently not explained in the main paper or the supplement.
-For example, are pupils assumed to spend the whole school day within one classroom?
-This is important for schools but also for other locations, as AQIs are likely to target the classroom, but a substantial proportion of contacts may occur in other settings (e.g. canteens, gym halls).
-How and whether individuals transition between different locations within a setting is not explained.
+The implementation of locations within settings is currently not explained in the main paper or the supplement. For example, are pupils assumed to spend the whole school day within one classroom? This is important for schools but also for other locations, as AQIs are likely to target the classroom, but a substantial proportion of contacts may occur in other settings (e.g. canteens, gym halls). How and whether individuals transition between different locations within a setting is not explained.
 :::
 
 **Response**
@@ -457,25 +369,17 @@ In the discussion, we clarify that the steady-state, well-mixed approximation ap
 
 We also acknowledge the resulting limitations in representing within-location contact structures, including differences between primary and secondary school schedules, as raised in your next comment.
 
-> Line X: “We therefore do not capture the contact structures that arise from realistic daily schedules, differences in dwell times, and repeated encounters within and between rooms.
-> For example, children are represented as a single age group, and we do not distinguish primary school pupils remaining in one classroom from secondary school pupils moving between classrooms and mixing with different classmates.”
+> Line X: “We therefore do not capture the contact structures that arise from realistic daily schedules, differences in dwell times, and repeated encounters within and between rooms. For example, children are represented as a single age group, and we do not distinguish primary school pupils remaining in one classroom from secondary school pupils moving between classrooms and mixing with different classmates.”
 
 ::: {.callout-note collapse="true" title="Comment 5"}
-The categorisation of the population (children, adults, older adults) means the model, by construction, cannot accurately capture school structure simultaneously for both elementary and high school students.
-Elementary school students typically spend their whole day in one class with one classroom, while high school students spend their day in different classrooms with different classmates.
-The authors should consider differentiating between elementary and high school students within and incorporating their different schedules, else highlighting this as a limitation in the study’s discussion.
+The categorisation of the population (children, adults, older adults) means the model, by construction, cannot accurately capture school structure simultaneously for both elementary and high school students. Elementary school students typically spend their whole day in one class with one classroom, while high school students spend their day in different classrooms with different classmates. The authors should consider differentiating between elementary and high school students within and incorporating their different schedules, else highlighting this as a limitation in the study’s discussion.
 :::
 
 **Response**
 
-We agree that primary and secondary schools differ in their contact structures and schedules.
-This reflects a broader limitation of our model: each location is represented as a single unit, without separate rooms or movement between rooms.
-Children are also represented as a single age group.
-We have expanded the discussion section to acknowledge this limitation.
+We agree that primary and secondary schools differ in their contact structures and schedules. This reflects a broader limitation of our model: each location is represented as a single unit, without separate rooms or movement between rooms. Children are also represented as a single age group. We have expanded the discussion section to acknowledge this limitation.
 
-> Line X: “We therefore do not capture the contact structures that arise from realistic daily schedules, differences in dwell times, and repeated encounters within and between rooms.
-> For example, children are represented as a single age group, and we do not distinguish primary school pupils remaining in one classroom from secondary school pupils moving between classrooms and mixing with different classmates.
-> Future extensions could represent individual rooms and distinguish more age groups.”
+> Line X: “We therefore do not capture the contact structures that arise from realistic daily schedules, differences in dwell times, and repeated encounters within and between rooms. For example, children are represented as a single age group, and we do not distinguish primary school pupils remaining in one classroom from secondary school pupils moving between classrooms and mixing with different classmates. Future extensions could represent individual rooms and distinguish more age groups.”
 
 ::: {.callout-note collapse="true" title="Comment 6"}
 In the subsection “Disease and AQI scenario modelling”, pathogen archetype natural history features appear without reference, and need to be appropriately referenced.
@@ -485,8 +389,7 @@ In the subsection “Disease and AQI scenario modelling”, pathogen archetype n
 
 *Response to be added.*
 
-**Charlie**: Agreed yes this needs to be referenced.
-Think if we can't find them probably our best bet to find some supporting literature and cite them, and if they're really far off (suspect this isn't the case), we might have to reparameterise and rerun.
+**Charlie**: Agreed yes this needs to be referenced. Think if we can't find them probably our best bet to find some supporting literature and cite them, and if they're really far off (suspect this isn't the case), we might have to reparameterise and rerun.
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 The authors model targeted allocation to the highest-risk eligible locations - but this need to be explained - in particular, how were the ‘highest-risk eligible locations’ determined?
@@ -494,16 +397,12 @@ The authors model targeted allocation to the highest-risk eligible locations - b
 
 **Response**
 
-We have added an explicit definition of highest-risk locations to the Methods subsection “Modelling the impact of air quality interventions”.
-We have also changed the wording to consistently refer to highest-risk locations (rather than settings).
+We have added an explicit definition of highest-risk locations to the Methods subsection “Modelling the impact of air quality interventions”. We have also changed the wording to consistently refer to highest-risk locations (rather than settings).
 
-> Line X: “AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
-> Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target.
-> We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.”
+> Line X: “AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded. Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target. We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.”
 
 ::: {.callout-note collapse="true" title="Comment 8"}
-There is a disconnect between framing and analysis - first paragraph is all about ‘common’ infections (RSV, rhinovirus, etc) - whereas the presented analysis concerns COVID-19 and flu.
-I would strongly consider reframing the introduction to focus on pathogens considered.
+There is a disconnect between framing and analysis - first paragraph is all about ‘common’ infections (RSV, rhinovirus, etc) - whereas the presented analysis concerns COVID-19 and flu. I would strongly consider reframing the introduction to focus on pathogens considered.
 :::
 
 **Response**
@@ -513,9 +412,7 @@ I would strongly consider reframing the introduction to focus on pathogens consi
 **Charlie**: Yes, agreed and that's fair enough, we should address this and change the text and associated focus.
 
 ::: {.callout-note collapse="true" title="Comment 9"}
-An all-too-common error made in many modelling papers is to present an assumption as if it were a result, and the authors should temper their language in the results and throughout.
-For example, the authors assume AQI measures as reducing per-capita forces of infection by a constant factor (1 - efficacy).
-Because of this, instead of writing “AQI installation can achieve substantial reductions in endemic respiratory virus infection…”, the authors should state e.g. “If AQI installation directly reduces FOI in each setting by a factor (1-X), then installation could achieve substantial reductions in….”
+An all-too-common error made in many modelling papers is to present an assumption as if it were a result, and the authors should temper their language in the results and throughout. For example, the authors assume AQI measures as reducing per-capita forces of infection by a constant factor (1 - efficacy). Because of this, instead of writing “AQI installation can achieve substantial reductions in endemic respiratory virus infection…”, the authors should state e.g. “If AQI installation directly reduces FOI in each setting by a factor (1-X), then installation could achieve substantial reductions in….”
 :::
 
 **Response**
@@ -549,42 +446,32 @@ We have also revised the concluding paragraph to make the conditional nature of 
 > Line X: “Realizing these benefits will depend on real-world effectiveness, implementation quality and coverage across diverse building stocks, sustained operation and maintenance, and alignment with performance-based standards that specify equivalent clean air delivery and infection-risk management modes.”
 
 ::: {.callout-note collapse="true" title="Comment 10"}
-The model github [Individual Based Model for UVC Interventions • helios](https://mrc-ide.github.io/helios/) does not appear directly relevant to this study, focussing specifically on far ultra-violet light emitters rather than generic air quality control measures.
-Vignettes are not up to date with the latest changes to the model, and all model checks failed at the last commit (though this may not be the repo version that this analysis is based on).
-Please ensure the model github is up to date so that I can review this.
+The model github [Individual Based Model for UVC Interventions • helios](https://mrc-ide.github.io/helios/) does not appear directly relevant to this study, focussing specifically on far ultra-violet light emitters rather than generic air quality control measures. Vignettes are not up to date with the latest changes to the model, and all model checks failed at the last commit (though this may not be the repo version that this analysis is based on). Please ensure the model github is up to date so that I can review this.
 :::
 
 **Response**
 
-Thank you for this comment.
-We clarify that `helios` was originally developed to model UVC interventions, but can be applied more generally to IAQ control measures.
-The code specific to this manuscript is available in the repository [`helios-paper`](https://github.com/petal-code/helios-paper).
+Thank you for this comment. We clarify that `helios` was originally developed to model UVC interventions, but can be applied more generally to IAQ control measures. The code specific to this manuscript is available in the repository [`helios-paper`](https://github.com/petal-code/helios-paper).
 
 ::: {.callout-note collapse="true" title="Comment 11"}
-Claude is a co-author in the github repo, but the use of AI tools is not mentioned in the paper.
-Can the authors explain Contributions by artificial intelligence (AI) tools and technologies to the study in a dedicated section of the Methods, as per journal guidelines: https://journals.plos.org/ploscompbiol/s/ethical-publishing-practice
+Claude is a co-author in the github repo, but the use of AI tools is not mentioned in the paper. Can the authors explain Contributions by artificial intelligence (AI) tools and technologies to the study in a dedicated section of the Methods, as per journal guidelines: https://journals.plos.org/ploscompbiol/s/ethical-publishing-practice
 :::
 
 **Response**
 
-Thank you for flagging this omission, we apologise for the oversight.
-We have added a dedicated "Use of AI tools" section to the Acknowledgements section, as described in the journal guidelines.
+Thank you for flagging this omission, we apologise for the oversight. We have added a dedicated "Use of AI tools" section to the Acknowledgements section, as described in the journal guidelines.
 
 ## Minor comments/suggestions
 
 ::: {.callout-note collapse="true" title="Comment 12"}
-Suggestion: What would be the impact of targeting particular settings (e.g. schools)?
-Might be an easier strategy to implement than ‘targeted’ control in the sense considered - and may still be effective.
+Suggestion: What would be the impact of targeting particular settings (e.g. schools)? Might be an easier strategy to implement than ‘targeted’ control in the sense considered - and may still be effective.
 :::
 
 **Response**
 
-We agree that our targeting strategy requires identification of the highest risk locations, which is a limitation.
-Targeting particular settings, such as schools, could be simpler to implement.
-We have added two sentences to the Discussion highlighting this alternative and its evaluation as a direction for future work.
+We agree that our targeting strategy requires identification of the highest risk locations, which is a limitation. Targeting particular settings, such as schools, could be simpler to implement. We have added two sentences to the Discussion highlighting this alternative and its evaluation as a direction for future work.
 
-> Line X: “One practical alternative to identifying the highest-risk individual locations is to prioritise particular setting types, such as schools.
-Comparing the population-level impact and practical feasibility of targeting based on ventilation-informed risk, transmission burden, expected infections prevented per unit floor area, or setting type would be a valuable direction for future work.”
+> Line X: “One practical alternative to identifying the highest-risk individual locations is to prioritise particular setting types, such as schools. Comparing the population-level impact and practical feasibility of targeting based on ventilation-informed risk, transmission burden, expected infections prevented per unit floor area, or setting type would be a valuable direction for future work.”
 
 ::: {.callout-note collapse="true" title="Comment 13"}
 Note on precision - given the archetypal/exploratory nature of this work, the level of precision in figures presented seems inappropriate - consider showing results to the nearest % instead (e.g. 7% instead of 7.2%)
@@ -592,25 +479,19 @@ Note on precision - given the archetypal/exploratory nature of this work, the le
 
 **Response**
 
-We agree that the presentation should avoid implying unwarranted precision.
-We consider one decimal place appropriate for the calculated results, since rounding to whole numbers can obscure differences between scenarios or exaggerate them across rounding boundaries.
-We have therefore standardised the calculated results reported in the manuscript text to one decimal place, including those previously presented to two decimal places.
-This provides a consistent basis for comparison without implying that small differences are substantively meaningful.
+We agree that the presentation should avoid implying unwarranted precision. We consider one decimal place appropriate for the calculated results, since rounding to whole numbers can obscure differences between scenarios or exaggerate them across rounding boundaries. We have therefore standardised the calculated results reported in the manuscript text to one decimal place, including those previously presented to two decimal places. This provides a consistent basis for comparison without implying that small differences are substantively meaningful.
 
 For example, peak daily incidence values previously reported as 7.06 and 6.30 per 1,000 are now reported to one decimal place:
 
 > Line X: “For the influenza A/B archetype at 60% efficacy, the random strategy required 60% coverage to reach an average peak daily incidence of 7.1 per 1,000, while the targeted strategy achieved lower results with only 40% coverage, producing an average peak daily incidence of 6.3 per 1,000”
 
 ::: {.callout-note collapse="true" title="Comment 14"}
-Why is the model only run 25 times?
-How confident are you that this captures stochastic variation appropriately?
-Supplementary plots showing how mean values change with # of simulations may be useful to demonstrate 25 runs is sufficient
+Why is the model only run 25 times? How confident are you that this captures stochastic variation appropriately? Supplementary plots showing how mean values change with \# of simulations may be useful to demonstrate 25 runs is sufficient
 :::
 
 **Response**
 
-Based on our sensitivity analysis, we increased the number of stochastic replicates per scenario from 25 to 50 to improve the precision of our estimates.
-Please see our response to Reviewer 1 Comment 12 for further details.
+Based on our sensitivity analysis, we increased the number of stochastic replicates per scenario from 25 to 50 to improve the precision of our estimates. Please see our response to Reviewer 1 Comment 12 for further details.
 
 ::: {.callout-note collapse="true" title="Comment 15"}
 Methods: “For endemic scenarios we computed…”, also say what you compute for epidemic scenarios.
@@ -618,11 +499,9 @@ Methods: “For endemic scenarios we computed…”, also say what you compute f
 
 **Response**
 
-We have revised this paragraph to clarify the simulation conditions for the endemic and epidemic scenarios, adding details for the latter.
-We have also removed time to peak from the metrics listed in the methods section and two brief references elsewhere in the manuscript, as we do not report this metric numerically.
+We have revised this paragraph to clarify the simulation conditions for the endemic and epidemic scenarios, adding details for the latter. We have also removed time to peak from the metrics listed in the methods section and two brief references elsewhere in the manuscript, as we do not report this metric numerically.
 
-> Line X: “For epidemic scenarios, we computed epidemic final size and peak infection incidence as metrics to assess AQI impact.
-> Epidemic simulations were run for 4 years, with interventions introduced at the start of the simulation.”
+> Line X: “For epidemic scenarios, we computed epidemic final size and peak infection incidence as metrics to assess AQI impact. Epidemic simulations were run for 4 years, with interventions introduced at the start of the simulation.”
 
 ::: {.callout-note collapse="true" title="Comment 16"}
 Discussion: avoid the word significant apart from in the statistical sense.
@@ -657,16 +536,7 @@ We have added line numbers to the revised manuscript and supplementary informati
 **Reviewer comment**
 
 ::: {.callout-note collapse="true" title="General comments"}
-This is an interesting study addressing how improvements in indoor air quality at individual locations may couple into changes in respiratory virus transmission and disease burden at the population scale.
-I found the connection between these two scales particularly interesting.
-The authors develop a stochastic individual-based epidemiological model incorporating households, schools, workplaces and leisure settings, and introduce heterogeneity between locations using ventilation-informed estimates of transmission risk based on the simple Wells–Riley formulation (ODE framework).
-They then use this framework to investigate the effects of interventions under different assumptions about intervention efficacy, coverage and allocation, considering both endemic and epidemic scenarios and two pathogens.
-I think the simple approach to indoor transmission is appropriate for the research question tackled here.
-It allows for fast simulations, allowing IAQ heterogeneity to be incorporated into population-scale simulations over long time periods and across a large number of intervention scenarios.
-The analyses of coverage versus efficacy, and particularly the comparison between random and risk-targeted deployment, are potentially useful for public-health evidenced-based decision making.
-Overall, I found the manuscript clearly written and the modelling framework promising.
-I nevertheless think that several aspects need clarification, particularly concerning the novelty of the multiscale framework, the precise way in which the Wells-Riley model feeds into population-level transmission, and the interpretation of the comparison of interventions.
-I therefore recommend major revision.
+This is an interesting study addressing how improvements in indoor air quality at individual locations may couple into changes in respiratory virus transmission and disease burden at the population scale. I found the connection between these two scales particularly interesting. The authors develop a stochastic individual-based epidemiological model incorporating households, schools, workplaces and leisure settings, and introduce heterogeneity between locations using ventilation-informed estimates of transmission risk based on the simple Wells–Riley formulation (ODE framework). They then use this framework to investigate the effects of interventions under different assumptions about intervention efficacy, coverage and allocation, considering both endemic and epidemic scenarios and two pathogens. I think the simple approach to indoor transmission is appropriate for the research question tackled here. It allows for fast simulations, allowing IAQ heterogeneity to be incorporated into population-scale simulations over long time periods and across a large number of intervention scenarios. The analyses of coverage versus efficacy, and particularly the comparison between random and risk-targeted deployment, are potentially useful for public-health evidenced-based decision making. Overall, I found the manuscript clearly written and the modelling framework promising. I nevertheless think that several aspects need clarification, particularly concerning the novelty of the multiscale framework, the precise way in which the Wells-Riley model feeds into population-level transmission, and the interpretation of the comparison of interventions. I therefore recommend major revision.
 :::
 
 **Response**
@@ -676,76 +546,44 @@ Thank you for your thoughtful review and constructive feedback.
 ## Questions and revisions
 
 ::: {.callout-note collapse="true" title="Comment 1"}
-One of the aspects of this study claimed to be novel is the coupling of indoor airborne-transmission modelling and population-scale epidemic dynamics.
-However, I think the novelty needs to be positioned more carefully relative to previous work.
-For example, Gao et al. (2016), Building Ventilation as an Effective Disease Intervention Strategy in a Dense Indoor Contact Network in an Ideal City (PLOS ONE 11), integrated an indoor contact model for a large urban population with an SEIR model and a Wells–Riley model in order to investigate ventilation as a population-level disease intervention.
-More recent work, such as the Ventilation-Aware Pandemic and Outbreak Risk model (VAPOR; Wilson et al., Epidemics, 2026, 54:100878), has also explicitly connected heterogeneous ventilation conditions with epidemic dynamics and targeted improvements to poorly ventilated environments.
-I do not think these previous studies significantly substract from the novelty of the work; The individual-based structure, explicit location heterogeneity, consideration of both endemic and epidemic transmission, and systematic analysis of intervention efficacy, coverage and targeting are all important and useful.
-However, the statement in the Introduction that a coherent framework linking indoor-air interventions to population-level disease burden has not been developed previously needs refinement.
-I suggest that the most closely related previous approaches are discussed and the present framework is compared to them highlighting the novelty more clearly.
+One of the aspects of this study claimed to be novel is the coupling of indoor airborne-transmission modelling and population-scale epidemic dynamics. However, I think the novelty needs to be positioned more carefully relative to previous work. For example, Gao et al. (2016), Building Ventilation as an Effective Disease Intervention Strategy in a Dense Indoor Contact Network in an Ideal City (PLOS ONE 11), integrated an indoor contact model for a large urban population with an SEIR model and a Wells–Riley model in order to investigate ventilation as a population-level disease intervention. More recent work, such as the Ventilation-Aware Pandemic and Outbreak Risk model (VAPOR; Wilson et al., Epidemics, 2026, 54:100878), has also explicitly connected heterogeneous ventilation conditions with epidemic dynamics and targeted improvements to poorly ventilated environments. I do not think these previous studies significantly substract from the novelty of the work; The individual-based structure, explicit location heterogeneity, consideration of both endemic and epidemic transmission, and systematic analysis of intervention efficacy, coverage and targeting are all important and useful. However, the statement in the Introduction that a coherent framework linking indoor-air interventions to population-level disease burden has not been developed previously needs refinement. I suggest that the most closely related previous approaches are discussed and the present framework is compared to them highlighting the novelty more clearly.
 :::
 
 **Response**
 
-Thank you for your feedback and highlighting these studies.
-We agree that we need to better contextualize our work and include prior studies, as well as be more specific about what is novel about our work.
-We have now added a new paragraph to the background section that describes the VAPOR model as well as the 2016 Gao et al. study, noting where our model differs from these previous models.
+Thank you for your feedback and highlighting these studies. We agree that we need to better contextualize our work and include prior studies, as well as be more specific about what is novel about our work. We have now added a new paragraph to the background section that describes the VAPOR model as well as the 2016 Gao et al. study, noting where our model differs from these previous models.
 
-> Line X: “Gao et al. combined an indoor contact network for a synthetic Hong Kong population with an SEIR model and the Wells–Riley equation, and found that improving ventilation in classrooms, offices and homes could be an effective intervention to limit transmission [@gao2016building].
-> More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that outbreaks beginning in poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights].
-> […]
-> However, they have primarily been focused on outbreaks of a novel pathogen in an immunologically naive population, rather than pathogens that have established endemicity driven by waning immunity and reinfection.
-> Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of eligible floor area covered, and how interventions are allocated across locations.”
+> Line X: “Gao et al. combined an indoor contact network for a synthetic Hong Kong population with an SEIR model and the Wells–Riley equation, and found that improving ventilation in classrooms, offices and homes could be an effective intervention to limit transmission [@gao2016building]. More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that outbreaks beginning in poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights]. \[…\] However, they have primarily been focused on outbreaks of a novel pathogen in an immunologically naive population, rather than pathogens that have established endemicity driven by waning immunity and reinfection. Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of eligible floor area covered, and how interventions are allocated across locations.”
 
-We also added a paragraph to the discussion section that compares our framework to these studies, and how our work extends analysis done in previous studies.
-We also cite VAPOR's findings on poorly ventilated environments where we discuss targeting:
+We also added a paragraph to the discussion section that compares our framework to these studies, and how our work extends analysis done in previous studies. We also cite VAPOR's findings on poorly ventilated environments where we discuss targeting:
 
 > Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights], …”
 
 ::: {.callout-note collapse="true" title="Comment 2"}
-The work would benefit from a much clearer explanation of precisely how information from the indoor-air model enters the individual-based epidemiological model.
-This connection is central to the paper but currently requires some effort to reconstruct.
-As I understand, the setting-specific transmission parameters are parametrised to reproduce the assumed relative contributions of households, schools/workplaces, leisure and community transmission and are subsequently scaled to generate the desired pathogen-specific reproduction number.
-Variation between individual locations within a setting type is then introduced through a multiplier.
-The distribution of the multiplier is informed by variation in infection probabilities obtained using the ventilation/Wells–Riley calculation.
-If this interpretation is correct, it would be useful for the manuscript to distinguish explicitly between:
+The work would benefit from a much clearer explanation of precisely how information from the indoor-air model enters the individual-based epidemiological model. This connection is central to the paper but currently requires some effort to reconstruct. As I understand, the setting-specific transmission parameters are parametrised to reproduce the assumed relative contributions of households, schools/workplaces, leisure and community transmission and are subsequently scaled to generate the desired pathogen-specific reproduction number. Variation between individual locations within a setting type is then introduced through a multiplier. The distribution of the multiplier is informed by variation in infection probabilities obtained using the ventilation/Wells–Riley calculation. If this interpretation is correct, it would be useful for the manuscript to distinguish explicitly between:
 
-- the aspects of transmission that are determined through epidemiological calibration, and
-- the aspects of transmission heterogeneity that are generated from the indoor-air model.
+-   the aspects of transmission that are determined through epidemiological calibration, and
+-   the aspects of transmission heterogeneity that are generated from the indoor-air model.
 
-A schematic showing this information flow could be particularly helpful.
-For example:
-ventilation/ACH → airborne concentration and infection-risk range → distribution of location-specific risk multipliers → individual force of infection → population transmission.
-This would make the multiscale nature of the model much easier to understand and clearer and would also clarify exactly what information the indoor-air component contributes to the population simulations.
+A schematic showing this information flow could be particularly helpful. For example: ventilation/ACH → airborne concentration and infection-risk range → distribution of location-specific risk multipliers → individual force of infection → population transmission. This would make the multiscale nature of the model much easier to understand and clearer and would also clarify exactly what information the indoor-air component contributes to the population simulations.
 :::
 
 **Response**
 
 We have revised the Methods to distinguish epidemiologically parameterised transmission from ventilation-informed heterogeneity between locations.
 
-> Line X: “The setting-specific transmissibility $\beta_s$ was parameterised to reflect empirical estimates of how influenza and SARS-CoV-2 transmission is apportioned between setting types.
-> The location-specific multiplier $\gamma_{j,s}$ captures heterogeneity in transmission risk between locations of the same setting type, informed by variation in ventilation rates and occupancy density.
-> These multipliers were drawn from a truncated lognormal distribution with log-mean zero and log-standard deviation $\sigma_{\log,s}$.”
+> Line X: “The setting-specific transmissibility $\beta_s$ was parameterised to reflect empirical estimates of how influenza and SARS-CoV-2 transmission is apportioned between setting types. The location-specific multiplier $\gamma_{j,s}$ captures heterogeneity in transmission risk between locations of the same setting type, informed by variation in ventilation rates and occupancy density. These multipliers were drawn from a truncated lognormal distribution with log-mean zero and log-standard deviation $\sigma_{\log,s}$.”
 
 The revised text explains more clearly how the indoor-air calculations inform the population model.
 
-> Line X: “The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.
-> This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
-> Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
+> Line X: “The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$. This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information). Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
 
 *Draft response: the suggested schematic remains to be considered.*
 
 **Charlie**: Agreed on both fronts (comment and draft response) Adam.
 
 ::: {.callout-note collapse="true" title="Comment 3"}
-The manuscript motivates air-quality interventions in terms of increased ventilation, filtration and air disinfection, but these different interventions are ultimately represented through a generic multiplicative reduction in the location-specific force of infection,
-I understand and support the motivation for keeping this component generic, particularly for an exploratory population-scale study.
-However, the interpretation of the efficacy parameter (E) should be made particularly clear, because values from 20% to 100% are explored and many of the conclusions depend strongly on this parameter.
-For example, an intervention with “80% efficacy” in the model represents an 80% reduction in the force of infection in that location.
-How does this translated in real-life terms This is not the same as an 80% improvement in ventilation, an 80% increase in clean-air delivery, or necessarily an 80% reduction in airborne pathogen concentration.
-I suggest that this distinction is stated more prominently both in the Methods and when interpreting the results.
-If possible, it would also be useful to provide some context regarding what parts of the explored efficacy range might plausibly correspond to real-world improvements achieved by ventilation, filtration or air-disinfection interventions.
-I am not suggesting that the authors need to model individual technologies; rather, a more detailed interpretation would help readers understand the practical meaning of the parameter sweeps.
+The manuscript motivates air-quality interventions in terms of increased ventilation, filtration and air disinfection, but these different interventions are ultimately represented through a generic multiplicative reduction in the location-specific force of infection, I understand and support the motivation for keeping this component generic, particularly for an exploratory population-scale study. However, the interpretation of the efficacy parameter (E) should be made particularly clear, because values from 20% to 100% are explored and many of the conclusions depend strongly on this parameter. For example, an intervention with “80% efficacy” in the model represents an 80% reduction in the force of infection in that location. How does this translated in real-life terms This is not the same as an 80% improvement in ventilation, an 80% increase in clean-air delivery, or necessarily an 80% reduction in airborne pathogen concentration. I suggest that this distinction is stated more prominently both in the Methods and when interpreting the results. If possible, it would also be useful to provide some context regarding what parts of the explored efficacy range might plausibly correspond to real-world improvements achieved by ventilation, filtration or air-disinfection interventions. I am not suggesting that the authors need to model individual technologies; rather, a more detailed interpretation would help readers understand the practical meaning of the parameter sweeps.
 :::
 
 **Response**
@@ -754,68 +592,49 @@ I am not suggesting that the authors need to model individual technologies; rath
 
 **Charlie**: I think there are three things that we can do here:
 
-i) Add in text to the methods stating the distinction more prominently, as the reviewer requests.
+i)  Add in text to the methods stating the distinction more prominently, as the reviewer requests.
 
-ii) Use the curves that Geetha has previously generated for delta ACH -\> efficacy to give them a sense of what the efficacy range could plausibly refer to.
-Put that graph in the SI, and then reference it in a paragraph in the Discussion where we talk about the limitation of not representing ACH directly - we can say the efficacy ranges explored broadly map onto X-Y ACH, which in turn is consistent with what we see for various interventions etc.
+ii) Use the curves that Geetha has previously generated for delta ACH -\> efficacy to give them a sense of what the efficacy range could plausibly refer to. Put that graph in the SI, and then reference it in a paragraph in the Discussion where we talk about the limitation of not representing ACH directly - we can say the efficacy ranges explored broadly map onto X-Y ACH, which in turn is consistent with what we see for various interventions etc.
 
 iii) (maybe) I think we can also use this comment as an opportunity to also flag that a related point is we don't deal with short/long range transmission distinction - something raised by other reviewers and which we can note we've addressed, and add the text that addresses this point here.
 
 ::: {.callout-note collapse="true" title="Comment 4"}
-Also, the abstract concludes quite strongly that the findings support treating clean indoor air as core public-health infrastructure.
-The Discussion, however, is appropriately more cautious and acknowledges uncertainties in real-world effectiveness, costs, implementation and achievable coverage.
-I suggest that these latter qualifications are reflected more clearly in the abstract, particularly since the intervention efficacies considered here are hypothetical rather than estimates for specific technologies.
+Also, the abstract concludes quite strongly that the findings support treating clean indoor air as core public-health infrastructure. The Discussion, however, is appropriately more cautious and acknowledges uncertainties in real-world effectiveness, costs, implementation and achievable coverage. I suggest that these latter qualifications are reflected more clearly in the abstract, particularly since the intervention efficacies considered here are hypothetical rather than estimates for specific technologies.
 :::
 
 **Response**
 
-We agree that the abstract's conclusions require clearer qualification.
-We have revised the abstract to specify that the intervention efficacies are hypothetical, and softened the concluding statement to acknowledge that the value of IAQ interventions as public-health infrastructure depends on practical and economic considerations.
+We agree that the abstract's conclusions require clearer qualification. We have revised the abstract to specify that the intervention efficacies are hypothetical, and softened the concluding statement to acknowledge that the value of IAQ interventions as public-health infrastructure depends on practical and economic considerations.
 
 > Line X: “We use this modelling approach to evaluate IAQ-improving interventions (air-quality interventions or AQIs) under hypothetical intervention efficacies, using endemic and pandemic pathogen archetypes with properties similar to SARS-CoV-2 and influenza A/B, and evaluate how effects on key epidemiological metrics (such as annualized incidence and epidemic final size) depend on AQI coverage, efficacy and allocation strategy.”
 
-> Line X: “These results highlight the potential for IAQ interventions to reduce respiratory infection burden, particularly through risk-based deployment.
-> Their value as public-health infrastructure will depend on real-world effectiveness, costs, implementation quality, and achievable coverage.”
+> Line X: “These results highlight the potential for IAQ interventions to reduce respiratory infection burden, particularly through risk-based deployment. Their value as public-health infrastructure will depend on real-world effectiveness, costs, implementation quality, and achievable coverage.”
 
 ::: {.callout-note collapse="true" title="Comment 5"}
-The result that risk-targeted deployment outperforms random deployment is interesting (albeit perhaps expected), and particularly the finding that the advantage is greatest when intervention coverage is limited.
-The manuscript also appropriately discusses the practical difficulty of identifying the highest-risk locations and notes that ventilation is only one component of transmission risk.
-I think it would nevertheless help to state explicitly that the risk-targeted scenarios represent an idealised situation in which someone can identify and preferentially intervene in the highest-risk eligible locations.
-In practice, the observable information used for targeting - ventilation measurements, CO₂ levels, occupancy, person-time, etc.- will only imperfectly identify true transmission risk.
-I do not think an additional imperfect-targeting simulation is essential for the present paper, since this limitation is already discussed, but the distinction between ideal risk-based targeting in the model and implementable targeting strategies in practice should be made clear when presenting the quantitative gains from targeting.
+The result that risk-targeted deployment outperforms random deployment is interesting (albeit perhaps expected), and particularly the finding that the advantage is greatest when intervention coverage is limited. The manuscript also appropriately discusses the practical difficulty of identifying the highest-risk locations and notes that ventilation is only one component of transmission risk. I think it would nevertheless help to state explicitly that the risk-targeted scenarios represent an idealised situation in which someone can identify and preferentially intervene in the highest-risk eligible locations. In practice, the observable information used for targeting - ventilation measurements, CO₂ levels, occupancy, person-time, etc.- will only imperfectly identify true transmission risk. I do not think an additional imperfect-targeting simulation is essential for the present paper, since this limitation is already discussed, but the distinction between ideal risk-based targeting in the model and implementable targeting strategies in practice should be made clear when presenting the quantitative gains from targeting.
 :::
 
 **Response**
 
-We agree that the gains from risk-targeted deployment depend on an idealised assumption.
-To highlight this, we have qualified the interpretation in the results section as follows:
+We agree that the gains from risk-targeted deployment depend on an idealised assumption. To highlight this, we have qualified the interpretation in the results section as follows:
 
 > Line X: “These results indicate that, if the highest-risk locations can be accurately identified, targeting them can reduce the coverage required for equivalent population-level impact and substantially improve the efficiency of AQI deployment.”
 
 In the discussion section we retain an explanation that identifying these locations in practice is challenging and that ventilation and other observable proxies capture transmission risk imperfectly.
 
-**Charlie**: I think we should also highlight in the Discussion both the *value* of doing so, and the *viability/plausibility* of doing so.
-Geetha will know some references on indoor air monitoring that I think can be helpful with this.
+**Charlie**: I think we should also highlight in the Discussion both the *value* of doing so, and the *viability/plausibility* of doing so. Geetha will know some references on indoor air monitoring that I think can be helpful with this.
 
 ## Minor comments
 
 ::: {.callout-note collapse="true" title="Comment 6"}
-The manuscript states that simplifications in the representation of indoor space were made partly for computational tractability.
-It would therefore be very useful to report approximate computational performance: for example, the runtime of a typical simulation, the population size used for the main analyses, and the hardware on which the simulations were performed.
-Given the 20-year endemic simulations, multiple intervention combinations and 25 stochastic replicates per scenario, this information would also help readers assess the scalability and practical usefulness of the framework.
+The manuscript states that simplifications in the representation of indoor space were made partly for computational tractability. It would therefore be very useful to report approximate computational performance: for example, the runtime of a typical simulation, the population size used for the main analyses, and the hardware on which the simulations were performed. Given the 20-year endemic simulations, multiple intervention combinations and 25 stochastic replicates per scenario, this information would also help readers assess the scalability and practical usefulness of the framework.
 :::
 
 **Response**
 
-Thank you for flagging this.
-We agree that this information is important for judging whether the framework would be practical for others to use, and that we should have reported it.
+Thank you for flagging this. We agree that this information is important for judging whether the framework would be practical for others to use, and that we should have reported it.
 
-Our previous implementation was slow, and we were concerned that this would limit its usability, particularly for long endemic simulations repeated across many intervention scenarios.
-As part of this revision, we have therefore rewritten the part of the model that calculates each individual's force of infection, which accounted for most of the run time.
-This previously looped over every household, school, workplace and leisure venue at each timestep, and now calculates the force of infection for all locations of a given setting type in a single step.
-For a population of 50,000, the size used in our main analyses, this reduced the time taken to simulate one year from `r minutes("total_seconds_median", version = "previous")` minutes to `r seconds("total_seconds_median")` seconds, an approximately `r sprintf("%.0f", speed_up())`-fold speed-up (@tbl-speed-up).
-The gain was larger for longer simulations: simulating five years took `r minutes("total_seconds_median", years = 5, version = "previous")` minutes previously (a single run) and now takes `r minutes("total_seconds_median", years = 5)` minutes, a `r sprintf("%.0f", speed_up(years = 5))`-fold speed-up.
-The rewrite affects only the speed of the model: for the same random seeds, simulations before and after this change gave identical results.
+Our previous implementation was slow, and we were concerned that this would limit its usability, particularly for long endemic simulations repeated across many intervention scenarios. As part of this revision, we have therefore rewritten the part of the model that calculates each individual's force of infection, which accounted for most of the run time. This previously looped over every household, school, workplace and leisure venue at each timestep, and now calculates the force of infection for all locations of a given setting type in a single step. For a population of 50,000, the size used in our main analyses, this reduced the time taken to simulate one year from `r minutes("total_seconds_median", version = "previous")` minutes to `r seconds("total_seconds_median")` seconds, an approximately `r sprintf("%.0f", speed_up())`-fold speed-up (@tbl-speed-up). The gain was larger for longer simulations: simulating five years took `r minutes("total_seconds_median", years = 5, version = "previous")` minutes previously (a single run) and now takes `r minutes("total_seconds_median", years = 5)` minutes, a `r sprintf("%.0f", speed_up(years = 5))`-fold speed-up. The rewrite affects only the speed of the model: for the same random seeds, simulations before and after this change gave identical results.
 
 ```{r}
 #| label: tbl-speed-up
@@ -845,13 +664,9 @@ knitr::kable(
 )
 ```
 
-With the revised implementation, a typical endemic simulation (40 years in a population of 50,000) takes approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor.
-Our revised endemic analyses comprise `r format(endemic_runs, big.mark = ",")` simulations of this length, with 50 stochastic replicates per scenario, which corresponds to approximately `r format(signif(endemic_core_hours, 2), big.mark = ",")` core-hours.
-As each simulation runs on a single core, these can be run in parallel, and we ran them on a multi-core workstation with a 2.3 GHz Intel Xeon processor.
+With the revised implementation, a typical endemic simulation (40 years in a population of 50,000) takes approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor. Our revised endemic analyses comprise `r format(endemic_runs, big.mark = ",")` simulations of this length, with 50 stochastic replicates per scenario, which corresponds to approximately `r format(signif(endemic_core_hours, 2), big.mark = ",")` core-hours. As each simulation runs on a single core, these can be run in parallel, and we ran them on a multi-core workstation with a 2.3 GHz Intel Xeon processor.
 
-We have added a section on computational performance to the Supplementary Information, including a new figure (reproduced below as @fig-performance-review) showing how run time scales with population size and the duration simulated.
-Run time increased approximately linearly with the duration simulated, and faster than linearly with population size.
-We have also updated the Supplementary Information to state the hardware on which the simulations were run.
+We have added a section on computational performance to the Supplementary Information, including a new figure (reproduced below as @fig-performance-review) showing how run time scales with population size and the duration simulated. Run time increased approximately linearly with the duration simulated, and slightly super-linearly with population size. We have also updated the Supplementary Information to state the hardware on which the simulations were run.
 
 ```{r}
 #| label: fig-performance-review
@@ -868,35 +683,19 @@ In the Methods, we have added the following where we introduce the `helios` pack
 > Line X: “A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor, with run time increasing approximately linearly with the duration simulated and faster than linearly with population size (see Supplementary Information).”
 
 ::: {.callout-note collapse="true" title="Comment 7"}
-The model is described as stochastic and individual based, with individuals progressing through susceptible, exposed, infectious and recovered states.
-The manuscript gives the mean incubation and infectious periods, but I found the precise implementation of the stochastic state transitions less clear.
-It would be useful to state explicitly the simulation time step and how infection events and progression through the disease states are sampled, even if the underlying implementation is described in the package documentation.
-Sufficient information in the manuscript itself would improve reproducibility.
+The model is described as stochastic and individual based, with individuals progressing through susceptible, exposed, infectious and recovered states. The manuscript gives the mean incubation and infectious periods, but I found the precise implementation of the stochastic state transitions less clear. It would be useful to state explicitly the simulation time step and how infection events and progression through the disease states are sampled, even if the underlying implementation is described in the package documentation. Sufficient information in the manuscript itself would improve reproducibility.
 :::
 
 **Response**
 
-Thank you for raising this point.
-We agree that the manuscript itself should state the simulation time step and how infection and disease progression are sampled, without readers needing to consult the package documentation.
-We have added the following to the Methods, in the subsection “Transmission dynamics and calculation of individual force of infection”:
+Thank you for raising this point. We agree that the manuscript itself should state the simulation time step and how infection and disease progression are sampled, without readers needing to consult the package documentation. We have added the following to the Methods, in the subsection “Transmission dynamics and calculation of individual force of infection”:
 
-> Line X: “We simulated the model in discrete time steps of $\Delta t = 0.5$ days.
-> At each time step, each susceptible individual became infected with probability $1-\exp\left({-\lambda_i(t)\Delta t}\right)$, sampled as an independent Bernoulli trial.
-> The time each individual spent in the exposed and infectious states was sampled using gamma distributions, with the associated pathogen-specific mean durations given in Table 1.
-> In endemic scenarios, the duration of immunity was exponentially distributed, after which individuals returned to the susceptible state.
-> Full details of the distributions used are provided in the Supplementary Information.”
+> Line X: “We simulated the model in discrete time steps of $\Delta t = 0.5$ days. At each time step, each susceptible individual became infected with probability $1-\exp\left({-\lambda_i(t)\Delta t}\right)$, sampled as an independent Bernoulli trial. The time each individual spent in the exposed and infectious states was sampled using gamma distributions, with the associated pathogen-specific mean durations given in Table 1. In endemic scenarios, the duration of immunity was exponentially distributed, after which individuals returned to the susceptible state. Full details of the distributions used are provided in the Supplementary Information.”
 
-We have also revised the “Disease states” section of the Supplementary Information to describe these steps in more detail, including the equations used to sample the time spent in each state.
-In making these changes, we corrected the previous Supplementary text, which described progression out of the exposed and infectious states as occurring with a fixed probability at each time step.
-We also identified that the mean incubation and infectious periods given in the original manuscript did not correspond to the mean durations in the simulations, and have corrected these values in the Methods and Table 1.
-We now refer to the “latent period” rather than the “incubation period”, as the exposed state in our model ends with the onset of infectiousness.
-These corrections change only how the model is described; the simulations and results are unaffected.
+We have also revised the “Disease states” section of the Supplementary Information to describe these steps in more detail, including the equations used to sample the time spent in each state. In making these changes, we corrected the previous Supplementary text, which described progression out of the exposed and infectious states as occurring with a fixed probability at each time step. We also identified that the mean incubation and infectious periods given in the original manuscript did not correspond to the mean durations in the simulations, and have corrected these values in the Methods and Table 1. We now refer to the “latent period” rather than the “incubation period”, as the exposed state in our model ends with the onset of infectiousness. These corrections change only how the model is described; the simulations and results are unaffected.
 
 ::: {.callout-note collapse="true" title="Comment 8"}
-The stronger proportional effect of interventions on the influenza-like pathogen is interesting and the explanation in terms of its reproduction number being closer to the epidemic threshold is convincing.
-However, the Results refer to both lower (R_0) and shorter generation time as explanations.
-Since these parameters differ simultaneously between the two pathogens, the simulations do not appear to isolate their individual contributions.
-I suggest slightly qualifying this statement unless separate analyses demonstrate their respective effects.
+The stronger proportional effect of interventions on the influenza-like pathogen is interesting and the explanation in terms of its reproduction number being closer to the epidemic threshold is convincing. However, the Results refer to both lower (R_0) and shorter generation time as explanations. Since these parameters differ simultaneously between the two pathogens, the simulations do not appear to isolate their individual contributions. I suggest slightly qualifying this statement unless separate analyses demonstrate their respective effects.
 :::
 
 **Response**
@@ -906,33 +705,27 @@ We have added a sentence to the discussion:
 > Line X: “As $R_0$ and the generation interval varied simultaneously between our two pathogen archetypes, we did not disentangle their respective contributions to the observed difference in intervention impact.”
 
 ::: {.callout-note collapse="true" title="Comment 9"}
-Coverage is defined in terms of the proportion of eligible non-household floor area receiving an intervention.
-Since readers might otherwise interpret, for example, “20% coverage” as 20% of buildings or 20% of the population, please clarify this definition when first presenting the results (and in figure captions).
+Coverage is defined in terms of the proportion of eligible non-household floor area receiving an intervention. Since readers might otherwise interpret, for example, “20% coverage” as 20% of buildings or 20% of the population, please clarify this definition when first presenting the results (and in figure captions).
 :::
 
 **Response**
 
-Thank you for pointing out this discrepancy.
-We have clarified coverage as proportion of non-household floor area in the results, figure captions, and in the discussion.
+Thank you for pointing out this discrepancy. We have clarified coverage as proportion of non-household floor area in the results, figure captions, and in the discussion.
 
-When first presenting the results, coverage is now explicitly “defined as the target proportion of non-household floor area receiving AQI installation” (Line X).
-The figure captions state:
+When first presenting the results, coverage is now explicitly “defined as the target proportion of non-household floor area receiving AQI installation” (Line X). The figure captions state:
 
 > Line X: “Coverage denotes the target proportion of non-household floor area receiving AQIs.”
 
 The discussion likewise refers to floor-area coverage:
 
-> Line X: “Despite these promising results, an important limitation of the analyses presented here is that sizeable and reliable reductions in disease burden arise most clearly at high coverage (typically >30% of eligible non-household floor area).”
+> Line X: “Despite these promising results, an important limitation of the analyses presented here is that sizeable and reliable reductions in disease burden arise most clearly at high coverage (typically \>30% of eligible non-household floor area).”
 
 ## Overall assessment
 
 **Reviewer comment**
 
 ::: {.callout-note collapse="true" title="Overall assessment"}
-Overall, I found this to be an interesting study with a useful modelling framework.
-In particular, the attempt to propagate differences in indoor-air transmission risk through a stochastic population-scale model provides a promising way to explore questions that cannot readily be addressed by indoor transmission models alone.
-My main requests concern clearer positioning relative to existing multiscale ventilation/epidemic models, a more transparent explanation of how the indoor-air calculations connect to the calibrated population model, and clearer interpretation of the intervention efficacy and associated quantitative conclusions, linking them to real life.
-Addressing these points would, in my view, considerably strengthen the manuscript.
+Overall, I found this to be an interesting study with a useful modelling framework. In particular, the attempt to propagate differences in indoor-air transmission risk through a stochastic population-scale model provides a promising way to explore questions that cannot readily be addressed by indoor transmission models alone. My main requests concern clearer positioning relative to existing multiscale ventilation/epidemic models, a more transparent explanation of how the indoor-air calculations connect to the calibrated population model, and clearer interpretation of the intervention efficacy and associated quantitative conclusions, linking them to real life. Addressing these points would, in my view, considerably strengthen the manuscript.
 :::
 
 **Response**
@@ -945,14 +738,12 @@ Thank you for your thoughtful review and constructive feedback.
 
 ## Numerical results changes
 
-During revision, we moved the manuscript to Quarto so that it reads numerical results directly from the analysis outputs.
-This revealed several differences from the original text.
-We have updated the values and clarified the calculations, as described below.
+During revision, we moved the manuscript to Quarto so that it reads numerical results directly from the analysis outputs. This revealed several differences from the original text. We have updated the values and clarified the calculations, as described below.
 
 ### Updated endemic results, Figure 2
 
 | Result | Coverage | Efficacy | Original | Revised | Cause |
-|:---------|:--|:--|:--|:--|:--|
+|:-------------------|:----------|:----------|:----------|:----------|:----------|
 | Influenza A/B incidence reduction | 20% | 80% | 17.0% | 16.9% | 1 |
 | SARS-CoV-2 prevalence reduction | 20% | 80% | 6.8% | 7.2% | 1 |
 | Influenza A/B prevalence reduction | 20% | 80% | 18.8% | 16.6% | 1 |
@@ -960,28 +751,22 @@ We have updated the values and clarified the calculations, as described below.
 | Ratio of influenza A/B to SARS-CoV-2 incidence reductions | 40%, 60%, 80% | 40%, 60%, 80% | 1.9–2.8 | 1.9–2.7 | 3 |
 | Ratio of influenza A/B to SARS-CoV-2 prevalence reductions | 40%, 60%, 80% | 40%, 60%, 80% | 2.0–2.3 | 1.9–2.7 | 3 |
 
-1. **Updating mean reductions.**
-The revised values come directly from the Figure 2 analysis.
-We calculate the percentage reduction from baseline within each simulation, then average these reductions, rounding only at the end.
+1.  **Updating mean reductions.** The revised values come directly from the Figure 2 analysis. We calculate the percentage reduction from baseline within each simulation, then average these reductions, rounding only at the end.
 
-_Verification: Rounding the influenza incidence reduction to a whole percentage reproduces the original 17.0%. Calculations to obtain the original prevalence reductions of 6.8% and 18.8% remain undetermined._
+*Verification: Rounding the influenza incidence reduction to a whole percentage reproduces the original 17.0%. Calculations to obtain the original prevalence reductions of 6.8% and 18.8% remain undetermined.*
 
-2. **Updating the upper end of the range.**
-The largest incidence reduction across the 25 simulations is 29.7%.
-This replaces the original upper endpoint of 30.0%.
+2.  **Updating the upper end of the range.** The largest incidence reduction across the 25 simulations is 29.7%. This replaces the original upper endpoint of 30.0%.
 
-_Verification: Rounding the maximum reduction of 29.6557% to a whole percentage reproduces the original 30.0%._
+*Verification: Rounding the maximum reduction of 29.6557% to a whole percentage reproduces the original 30.0%.*
 
-3. **Comparing pathogens at matched coverage and efficacy.**
-We divide the mean reduction for influenza A/B by the mean reduction for SARS-CoV-2 at each of the nine coverage–efficacy combinations listed in the table.
-We then report the smallest and largest ratios.
+3.  **Comparing pathogens at matched coverage and efficacy.** We divide the mean reduction for influenza A/B by the mean reduction for SARS-CoV-2 at each of the nine coverage–efficacy combinations listed in the table. We then report the smallest and largest ratios.
 
-_Verification: Rounding the incidence reductions to whole percentages before dividing reproduces the original 1.9–2.8 range. A calculation to obtain the prevalence range of 2.0–2.3 remains undetermined._
+*Verification: Rounding the incidence reductions to whole percentages before dividing reproduces the original 1.9–2.8 range. A calculation to obtain the prevalence range of 2.0–2.3 remains undetermined.*
 
 ### Updated endemic results, Figure 3
 
 | Result | Coverage | Efficacy | Original | Revised | Cause |
-|:-------|:--|:--|:--|:--|:--|
+|:-----------------|:----------|:----------|:----------|:----------|:----------|
 | SARS-CoV-2 incidence reduction, random allocation | 20% | 80% | 7.2% (range 5.0%–9.2%) | 7.3% (range 4.4%–10.3%) | 1, 2 |
 | Influenza A/B incidence reduction, random allocation | 20% | 80% | 17.0% | 16.9% | 1 |
 | SARS-CoV-2 incidence reduction, targeted allocation | 20% | 80% | 10.8% (range 9.2%–13.2%) | 10.8% (range 8.5%–13.4%) | 2 |
@@ -993,40 +778,26 @@ _Verification: Rounding the incidence reductions to whole percentages before div
 | SARS-CoV-2 relative extra impact, comparing simulation pairs | 80% | 60% | Mean 19.7%, range 17.0%–22.4% | Mean 19.2%, range 1.4%–40.0% | 2, 4, 5 |
 | Influenza A/B relative extra impact, comparing simulation pairs | 80% | 60% | Mean 18.8%, range 15.2%–22.5% | Mean 19.9%, range 5.8%–29.5% | 2, 4, 5 |
 
-1. **Using the Figure 3 analysis consistently.**
-Both the random and targeted estimates now come directly from the Figure 3 analysis.
-The original SARS-CoV-2 random estimate matched Figure 2.
-These analyses represent the same intervention scenario and should give similar results.
+1.  **Using the Figure 3 analysis consistently.** Both the random and targeted estimates now come directly from the Figure 3 analysis. The original SARS-CoV-2 random estimate matched Figure 2. These analyses represent the same intervention scenario and should give similar results.
 
-_Verification: The Figure 2 analysis reproduces the original SARS-CoV-2 estimate of 7.2% and range of 5.0%–9.2%. Averaging baseline and post-intervention incidence before calculating the reduction reproduces the original influenza estimate of 17.0% using Figure 3 data._
+*Verification: The Figure 2 analysis reproduces the original SARS-CoV-2 estimate of 7.2% and range of 5.0%–9.2%. Averaging baseline and post-intervention incidence before calculating the reduction reproduces the original influenza estimate of 17.0% using Figure 3 data.*
 
-2. **Reporting the full range.**
-The Figure 3 plotting code used percentile intervals, which were not consistent with the original text.
-We have changed the error bars and accompanying text to use the minimum and maximum instead.
-This changes the targeted incidence ranges without changing their means.
+2.  **Reporting the full range.** The Figure 3 plotting code used percentile intervals, which were not consistent with the original text. We have changed the error bars and accompanying text to use the minimum and maximum instead. This changes the targeted incidence ranges without changing their means.
 
-_Verification: The 5th–95th percentiles reproduce the original targeted incidence intervals of 9.2%–13.2% for SARS-CoV-2 and 21.8%–34.0% for influenza A/B. Calculations to obtain the original relative-extra-impact intervals remain undetermined._
+*Verification: The 5th–95th percentiles reproduce the original targeted incidence intervals of 9.2%–13.2% for SARS-CoV-2 and 21.8%–34.0% for influenza A/B. Calculations to obtain the original relative-extra-impact intervals remain undetermined.*
 
-3. **Recalculating relative gains from the mean reductions.**
-We subtract the random mean reduction from the targeted mean reduction, then divide by the random mean reduction.
-Using the Figure 3 estimates and rounding only at the end gives relative gains of 48.9% for SARS-CoV-2 and 70.6% for influenza A/B.
+3.  **Recalculating relative gains from the mean reductions.** We subtract the random mean reduction from the targeted mean reduction, then divide by the random mean reduction. Using the Figure 3 estimates and rounding only at the end gives relative gains of 48.9% for SARS-CoV-2 and 70.6% for influenza A/B.
 
-_Verification: Calculating relative gains from the rounded values reproduces both originals: (10.8 - 7.2) / 7.2 gives 50%, and (28.9 - 16.9) / 16.9 gives 71.0%. The influenza calculation uses 16.9%, rather than the 17.0% printed in the original text._
+*Verification: Calculating relative gains from the rounded values reproduces both originals: (10.8 - 7.2) / 7.2 gives 50%, and (28.9 - 16.9) / 16.9 gives 71.0%. The influenza calculation uses 16.9%, rather than the 17.0% printed in the original text.*
 
-4. **Updating the summaries of simulation pairs.**
-These results calculate relative extra impact separately for each retained pair, then report its mean and range.
-The revised values use 60% efficacy at both coverage levels.
-We have also changed the high-coverage sentence from “at 80% coverage” to “at 80% coverage and 60% efficacy” to make the efficacy assumption explicit.
+4.  **Updating the summaries of simulation pairs.** These results calculate relative extra impact separately for each retained pair, then report its mean and range. The revised values use 60% efficacy at both coverage levels. We have also changed the high-coverage sentence from “at 80% coverage” to “at 80% coverage and 60% efficacy” to make the efficacy assumption explicit.
 
-_Verification: The original relative-extra-impact intervals remain unexplained. The high-coverage central estimates can be reproduced by comparing mean reductions and swapping pathogen labels, as described in cause 5._
+*Verification: The original relative-extra-impact intervals remain unexplained. The high-coverage central estimates can be reproduced by comparing mean reductions and swapping pathogen labels, as described in cause 5.*
 
-5. **Possible swapped pathogen labels.**
-At 80% coverage and 60% efficacy, comparing the targeted and random mean reductions gives 18.8% for SARS-CoV-2 and 19.7% for influenza A/B.
-The original text assigns these values to the opposite pathogens.
-This calculation differs from averaging gains across simulation pairs, which gives the revised values of 19.2% and 19.9% in the table.
+5.  **Possible swapped pathogen labels.** At 80% coverage and 60% efficacy, comparing the targeted and random mean reductions gives 18.8% for SARS-CoV-2 and 19.7% for influenza A/B. The original text assigns these values to the opposite pathogens. This calculation differs from averaging gains across simulation pairs, which gives the revised values of 19.2% and 19.9% in the table.
 
 ### Consistent rounding of epidemic results (Figure 4)
 
 We now report results to one decimal place, as discussed in response to Reviewer 2 Comment 13.
 
-_Verification: Rounding to one decimal place reproduces both changes: 7.06 becomes 7.1, and 6.30 becomes 6.3._
+*Verification: Rounding to one decimal place reproduces both changes: 7.06 becomes 7.1, and 6.30 becomes 6.3.*
