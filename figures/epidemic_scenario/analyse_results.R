@@ -162,22 +162,20 @@ pointrange_plot_metric <- function(metric, archetype) {
         ymin = q05_value,
         ymax = q95_value
       ),
-      position = position_dodge(width = 0.1),
+      size = 0.4,
+      linewidth = 0.3,
+      position = position_dodge(width = 0.1)
     ) +
     ggh4x::facet_nested(
       . ~ coverage_type
     ) +
+    scale_x_discrete(labels = \(x) sub("%", "", x)) +
     labs(
-      x = "Coverage",
+      x = "Coverage (%)",
       col = "Efficacy",
       y = df$metric_label[1]
     ) +
-    theme_minimal() +
-    theme(
-      axis.title = element_text(size = 10),
-      axis.text = element_text(size = 8),
-      legend.position = "left"
-    )
+    theme_results()
 }
 
 heatmap_plot_metric <- function(metric, archetype) {
@@ -194,18 +192,17 @@ heatmap_plot_metric <- function(metric, archetype) {
     ggh4x::facet_nested(
       . ~ coverage_type
     ) +
+    scale_x_discrete(labels = \(x) sub("%", "", x)) +
     labs(
-      x = "Coverage",
+      x = "Coverage (%)",
       y = "Efficacy",
       fill = df$metric_reduction_label[1]
     ) +
-    theme_minimal() +
+    theme_results() +
     theme(
-      axis.title = element_text(size = 10),
-      axis.text = element_text(size = 8),
-      legend.position = "right",
-      panel.grid.minor = element_blank(),
-      panel.grid.major = element_blank()
+      panel.grid = element_blank(),
+      legend.key.width = unit(19, "pt"),
+      legend.title = element_text(margin = margin(r = 10))
     )
 }
 
@@ -295,14 +292,13 @@ plot <- row1 /
   row2 /
   row3 /
   row4 +
-  plot_annotation(tag_levels = "A") &
-  theme(plot.margin = margin(2, 2, 2, 2, unit = "pt"))
+  plot_annotation(tag_levels = "A")
 
 ggsave(
   filename = here::here("figures", "epidemic_scenario", "plot.png"),
   plot = plot,
-  width = 10,
-  height = 10,
+  width = 6.5,
+  height = 8,
   units = "in",
   dpi = 600
 )

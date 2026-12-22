@@ -103,21 +103,13 @@ readr::write_csv(
 )
 
 x_percent_scale <- scale_x_continuous(
-  labels = scales::percent_format(accuracy = 1),
+  labels = scales::label_number(scale = 100, accuracy = 1),
   limits = c(0.2, 1.0),
   breaks = c(0.2, 0.4, 0.6, 0.8, 1.0)
 )
 target_coverage_intervals <- c(0.2, 0.4, 0.6, 0.8, 1.0)
 target_efficacies <- c(0.4, 0.6, 0.8)
 target_vals <- c(0.2, 0.4, 0.6, 0.8, 1.0)
-
-# Shared presentation settings
-figure_theme <- theme_minimal() +
-  theme(
-    axis.title = element_text(size = 10),
-    axis.text = element_text(size = 8),
-    legend.position = "left"
-  )
 
 # Panel A & B (SC2 lines)
 cols_a <- c("#5083DB", "#395D9C", "#253B65")
@@ -143,7 +135,9 @@ panelA <- ggplot(
 ) +
   geom_line() +
   geom_pointrange(
-    aes(ymin = low_incidence, ymax = hi_incidence)
+    aes(ymin = low_incidence, ymax = hi_incidence),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   scale_y_continuous(
     labels = scales::percent_format(accuracy = 1),
@@ -151,9 +145,9 @@ panelA <- ggplot(
   ) +
   x_percent_scale +
   scale_color_manual(values = cols_a) +
-  figure_theme +
+  theme_results() +
   labs(
-    x = "Coverage",
+    x = "Coverage (%)",
     y = "Annual incidence\nreduction (%)",
     colour = "Efficacy"
   )
@@ -193,13 +187,15 @@ panelB <- ggplot(
     limits = c(0, NA)
   ) +
   geom_pointrange(
-    aes(ymin = low, ymax = hi)
+    aes(ymin = low, ymax = hi),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   x_percent_scale +
   scale_color_manual(values = cols_b) +
-  figure_theme +
+  theme_results() +
   labs(
-    x = "Coverage",
+    x = "Coverage (%)",
     y = "Active infection\nprevalence (%)",
     colour = "Efficacy"
   )
@@ -230,17 +226,18 @@ panelC <- ggplot(
 ) +
   geom_tile() +
   coord_fixed(ratio = 1) +
+  scale_x_discrete(labels = \(x) sub("%", "", x)) +
   ggplot2::scale_fill_viridis_c(
     option = "mako",
     direction = -1,
     limits = c(0, 1),
-    breaks = seq(0, 1, 0.2),
+    breaks = c(0, 0.5, 1),
     labels = scales::percent_format(accuracy = 1)
   ) +
-  figure_theme +
-  theme(panel.grid = element_blank(), legend.position = "right") +
+  theme_results() +
+  theme(panel.grid = element_blank(), legend.key.width = unit(16, "pt")) +
   labs(
-    x = "Coverage",
+    x = "Coverage (%)",
     y = "Efficacy",
     fill = "Annual incidence\nreduction (%)"
   )
@@ -269,7 +266,9 @@ panelD <- ggplot(
 ) +
   geom_line() +
   geom_pointrange(
-    aes(ymin = low_incidence, ymax = hi_incidence)
+    aes(ymin = low_incidence, ymax = hi_incidence),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   scale_y_continuous(
     labels = scales::percent_format(accuracy = 1),
@@ -277,9 +276,9 @@ panelD <- ggplot(
   ) +
   x_percent_scale +
   scale_color_manual(values = cols_d) +
-  figure_theme +
+  theme_results() +
   labs(
-    x = "Coverage",
+    x = "Coverage (%)",
     y = "Annual incidence\nreduction (%)",
     colour = "Efficacy"
   )
@@ -319,13 +318,15 @@ panelE <- ggplot(
     limits = c(0, 1.5)
   ) +
   geom_pointrange(
-    aes(ymin = low, ymax = hi)
+    aes(ymin = low, ymax = hi),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   x_percent_scale +
   scale_color_manual(values = cols_e) +
-  figure_theme +
+  theme_results() +
   labs(
-    x = "Coverage",
+    x = "Coverage (%)",
     y = "Active infection\nprevalence (%)",
     colour = "Efficacy"
   )
@@ -355,34 +356,40 @@ panelF <- ggplot(
 ) +
   geom_tile() +
   coord_fixed(ratio = 1) +
+  scale_x_discrete(labels = \(x) sub("%", "", x)) +
   ggplot2::scale_fill_viridis_c(
     option = "magma",
     direction = -1,
     limits = c(0, 1),
-    breaks = seq(0, 1, 0.2),
+    breaks = c(0, 0.5, 1),
     labels = scales::percent_format(accuracy = 1)
   ) +
-  figure_theme +
-  theme(panel.grid = element_blank(), legend.position = "right") +
+  theme_results() +
+  theme(panel.grid = element_blank(), legend.key.width = unit(16, "pt")) +
   labs(
-    x = "Coverage",
+    x = "Coverage (%)",
     y = "Efficacy",
     fill = "Annual incidence\nreduction (%)"
   )
 
 # Grid assembly
-complete_combined_plot <- ((panelA +
-  (panelB + theme(legend.position = "none")) +
-  panelC) /
-  (panelD + (panelE + theme(legend.position = "none")) + panelF) +
-  plot_annotation(tag_levels = "A")) &
-  theme(plot.margin = margin(2, 2, 2, 2, unit = "pt"))
+pathogen_row <- function(incidence, prevalence, heatmap) {
+  wrap_plots(
+    incidence, prevalence + guides(colour = "none"), heatmap,
+    nrow = 1, guides = "collect"
+  ) &
+    theme(legend.position = "bottom", legend.box = "horizontal")
+}
+
+complete_combined_plot <- pathogen_row(panelA, panelB, panelC) /
+  pathogen_row(panelD, panelE, panelF) +
+  plot_annotation(tag_levels = "A")
 
 ggsave(
   filename = here::here("figures", "endemic_scenario", "plot.png"),
   plot = complete_combined_plot,
-  width = 9.5,
-  height = 4.5,
+  width = 6.5,
+  height = 5.4,
   units = "in",
   dpi = 600
 )

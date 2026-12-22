@@ -1,16 +1,10 @@
 source(here::here("packages.R"))
 
 # Shared presentation settings
-figure_theme <- theme_minimal() +
+figure_theme <- theme_results() +
   theme(
-    axis.title = element_text(size = 10),
-    axis.text = element_text(size = 8),
-    legend.position = "bottom",
-    legend.key.size = unit(10, "pt"),
-    legend.box.spacing = unit(3, "pt"),
     panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    plot.margin = margin(2, 2, 2, 2, unit = "pt")
+    panel.grid.major.x = element_blank()
   )
 
 # Panel A: random vs targeting
@@ -118,6 +112,7 @@ panel_a <- ggplot(
 ) +
   geom_bar(stat = "identity") +
   facet_wrap(~type) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.09))) +
   scale_y_continuous(breaks = 0:2) +
   scale_colour_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
   scale_fill_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
@@ -337,9 +332,9 @@ panel_b <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = hi),
     position = dodge,
-    width = 0.15,
+    width = 0.12,
     color = "black",
-    linewidth = 0.5
+    linewidth = 0.3
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
@@ -401,9 +396,9 @@ panel_c <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.5
+    linewidth = 0.3
   ) +
   scale_fill_manual(
     values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
@@ -454,9 +449,9 @@ panel_d <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.5
+    linewidth = 0.3
   ) +
   scale_fill_manual(
     values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
@@ -516,9 +511,9 @@ panel_e <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = hi),
     position = dodge,
-    width = 0.15,
+    width = 0.12,
     color = "black",
-    linewidth = 0.5
+    linewidth = 0.3
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
@@ -578,9 +573,9 @@ panel_f <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.5
+    linewidth = 0.3
   ) +
   scale_fill_manual(
     values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
@@ -629,9 +624,9 @@ panel_g <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.5
+    linewidth = 0.3
   ) +
   scale_fill_manual(
     values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
@@ -661,8 +656,7 @@ pathogen_row <- function(reduction, relative, absolute) {
   ) &
     theme(
       legend.position = "bottom",
-      legend.box = "horizontal",
-      legend.title = element_text(size = 8.8)
+      legend.box = "horizontal"
     )
 }
 
@@ -678,8 +672,8 @@ final_figure <- wrap_plots(
 ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
-  width = 10,
-  height = 10,
+  width = 6.5,
+  height = 8,
   units = "in",
   dpi = 600
 )
