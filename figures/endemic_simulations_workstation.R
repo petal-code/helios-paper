@@ -22,8 +22,8 @@
 ##'    helios-paper/figures/endemic_targeting/outputs directories
 ##'
 ##' Note, figures/endemic_targeting/analyse_results.R reads its random allocation runs from the
-##' Figure 2 outputs directory. To run this script the working directory must be ./helios-paper and
-##' the packages in provision.R must be installed.
+##' Figure 2 outputs directory.
+##' Install the packages listed in the README and run this script from the repository root.
 
 # Set the working directory to the project root:
 setwd(dir = here::here())
