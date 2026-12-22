@@ -329,11 +329,10 @@ knitr::kable(
 #| out-width: "100%"
 #| fig-cap: >
 #|   **Sensitivity of the projected impact of AQIs to the ventilation range assumed.**
-#|   (A) Riskiness ratio $R_s$ against the upper end of the ACH range, with the lower end fixed.
-#|   Points mark the assumed range and the narrower and wider ranges simulated for influenza A/B.
+#|   (A) Range of ACH in each setting type for the narrower, assumed and wider ranges simulated for influenza A/B, labelled with the riskiness ratio $R_s$.
 #|   (B) Percentage reduction in final epidemic size relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
 #|   Points show the mean and vertical lines the range across 50 stochastic simulations.
-#|   The ranges simulated for each archetype are given in Table @tbl-ventilation-sensitivity.
+#|   The narrower range differs between archetypes (Table @tbl-ventilation-sensitivity).
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "ventilation.png"))
 ```
 
