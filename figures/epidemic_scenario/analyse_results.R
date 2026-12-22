@@ -134,12 +134,12 @@ results_summary <- results_long |>
   group_by(coverage_type, coverage, archetype, efficacy, metric) |>
   summarise(
     mean_value = mean(value, na.rm = TRUE),
-    max_value = max(value, na.rm = TRUE),
-    min_value = min(value, na.rm = TRUE),
+    q05_value = quantile(value, 0.05, na.rm = TRUE),
+    q95_value = quantile(value, 0.95, na.rm = TRUE),
     sd_value = sd(value, na.rm = TRUE),
     mean_pct_reduction = mean(pct_reduction, na.rm = TRUE),
-    max_pct_reduction = max(pct_reduction, na.rm = TRUE),
-    min_pct_reduction = min(pct_reduction, na.rm = TRUE),
+    q05_pct_reduction = quantile(pct_reduction, 0.05, na.rm = TRUE),
+    q95_pct_reduction = quantile(pct_reduction, 0.95, na.rm = TRUE),
     sd_pct_reduction = sd(pct_reduction, na.rm = TRUE),
     .groups = "drop"
   ) |>
@@ -159,8 +159,8 @@ pointrange_plot_metric <- function(metric, archetype) {
     geom_pointrange(
       aes(
         y = mean_value,
-        ymin = min_value,
-        ymax = max_value
+        ymin = q05_value,
+        ymax = q95_value
       ),
       position = position_dodge(width = 0.1),
     ) +
