@@ -103,7 +103,7 @@ A background force of infection term applies to all individuals regardless of th
 
 All children were assumed to attend school.
 School assignments were fixed throughout the duration of the simulation.
-To inform the distribution of school sizes, we used national-level US school data for 2019-2020 from the National Center for Education Statistics, available from @deBrey2023Digest.
+To inform the distribution of school sizes, we used national-level US school data for 2019-2020 from the National Center for Education Statistics, available from de Brey et al. [@deBrey2023Digest].
 We sampled with replacement from this list of school sizes.
 All schools categorised as prekindergarten, elementary, middle, or secondary and high were included.
 School sizes were provided in ranges (e.g. "500 to 599"), so we used the midpoint (e.g. 550).
@@ -121,7 +121,7 @@ $$
 \mathbb{P}(n > m) = \frac{\left( \dfrac{1+N/a}{\,1+m/a\,}\right)^{c}-1}{(1+N/a)^{c}-1}, \quad \text{for } m \le N.
 $$ {#eq-workplace-size}
 
- This equation was based on that of @Fergusonetal2006, which in turn is based on data from the United States [@BLS2003QCEWSize].
+ This equation was based on that of Ferguson et al. [@Fergusonetal2006], which in turn is based on data from the United States [@BLS2003QCEWSize].
 We used the parameters $a = 5.36$ and $c = 1.34$, and truncated draws at $10\%$ of the total adult population.
 We modified the final sample such that the sum of all workplace sizes equalled the eligible workforce size.
 Adults were randomly assigned to each of these workplaces and assumed to visit the same workplace each day.

@@ -333,7 +333,7 @@ Full details of the distributions used are provided in the Supplementary Informa
 ## Indoor air quality motivated variation in riskiness between locations {#sec-location-riskiness}
 
 We used an airborne concentration model and the Wells–Riley dose–response equation to inform the variation in riskiness $\gamma_{j,s}$ between locations $j$ of the same setting type $s$.
-Following @blatchley2023quantitative, we described airborne pathogen concentration $C(t)$ using the ordinary differential equation
+Following Blatchley and Cui [@blatchley2023quantitative], we described airborne pathogen concentration $C(t)$ using the ordinary differential equation
 
 $$\nu \frac{dC\left({t}\right)}{dt}=-QC\left({t}\right)-{k}_{\mathrm{D}}\nu C\left({t}\right)+I\pi ,$$
 
