@@ -165,7 +165,7 @@ In epidemic scenarios, recovered individuals remained immune for the rest of the
 All durations were rounded to the nearest timestep.
 
 Because sampled durations are counted from the timestep after an individual enters a state, each state is occupied for one timestep longer than the duration drawn.
-Together with the added day, this gives mean times in the exposed and infectious states of $\sigma + 1.5$ and $\delta + 1.5$ days, respectively: 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
+Together with the added day, this gives mean times in the exposed and infectious states of $\sigma + 1.5$ and $\delta + 1.5$ days, respectively: 2.5 and 3.5 days for the influenza A/B archetype, and 3.5 and 5.5 days for the SARS-CoV-2 archetype.
 
 ## Force of infection {#sec-foi}
 
@@ -354,8 +354,8 @@ Within each setting, we assumed the same efficacy at all locations that received
 We considered five efficacy values (20%, 40%, 60%, 80%, and 100%) as hypothetical scenarios, independent of the measured performance of any specific technology.
 We focused on AQIs in shared non-residential spaces, including schools, workplaces and leisure venues.
 
-Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
-If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
+Suppose the long-range airborne route accounts for a proportion $f$ of the force of infection.
+If an AQI reduces this component by a proportion $e$ and leaves other routes unaffected, the force of infection becomes
 
 $$
 \begin{aligned}
@@ -366,8 +366,32 @@ $$
 $$
 
 Hence $E_{j,s} = f \times e$.
-For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
 This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.
+
+Under the steady-state Wells–Riley model (Section @sec-within), the long-range airborne force of infection is inversely proportional to the removal rate $\alpha = \mathrm{ACH} + k_{\mathrm{D}}$.
+Adding $\Delta$ equivalent air changes per hour (eACH) increases this rate to $\alpha + \Delta$, so
+
+$$
+e = 1 - \frac{\alpha}{\alpha + \Delta}
+  = \frac{\Delta}{\mathrm{ACH} + k_{\mathrm{D}} + \Delta}.
+$$
+
+The same increase in eACH therefore has a greater effect in less well-ventilated locations (@fig-ach-efficacy).
+For example, at two ACH with $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$, adding 10.6 eACH reduces the long-range airborne force of infection by about 80%.
+If this route accounts for half of the force of infection ($f = 0.5$), overall efficacy is about 40% ($E_{j,s} \approx 0.5 \times 0.8 = 0.4$).
+Overall efficacy cannot exceed $f$, and even when $f = 1$, 100% is a theoretical upper bound.
+
+```{r}
+#| label: fig-ach-efficacy
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Reduction in long-range airborne force of infection ($e$) with additional equivalent air changes per hour (eACH).**
+#|   Curves show different baseline ventilation rates with $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$.
+#|   Dashed lines show the simulated efficacies for $f = 1$.
+knitr::include_graphics(here::here("figures", "ach_efficacy", "plot.png"))
+```
 
 Coverage was defined as the target proportion of combined school, workplace and leisure floor area receiving AQI installation, with households excluded.
 Modelled floor area was calculated as location occupancy multiplied by the setting-specific floor area per person.
@@ -401,7 +425,7 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 ```
 
 `\noindent`{=latex}\* The mean time spent in each state is 1.5 days longer than the gamma mean shown: one day is added to each sampled duration, and each state is occupied for one further 0.5-day timestep (Section @sec-disease-states).
-The resulting mean latent and infectious periods are 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
+The resulting mean latent and infectious periods are 2.5 and 3.5 days for the influenza A/B archetype, and 3.5 and 5.5 days for the SARS-CoV-2 archetype.
 
 ```{=latex}
 \par
