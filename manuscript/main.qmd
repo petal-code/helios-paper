@@ -350,7 +350,7 @@ $$P_i(\tau)=1-\exp\left({-rBC_{\mathrm{ss}}\tau}\right),$$
 
 with breathing rate $B=0.45{m}^{3}{h}^{-1}$ and infection probability per virion $r=1.37\times {10}^{-2}$  [@blatchley2023quantitative; @killingley2022safety].
 For each explicitly represented setting type, we evaluated the Wells–Riley infection probability across the ACH range reported by Corsi [@corsi22006ozone] (see Supplementary Information), using assumed dwell times of 12 hours in households, 8 hours in schools and workplaces, and 2.5 hours at leisure venues.
-We adjusted the steady-state concentration for the build-up of virus over the dwell time, which matters only for leisure venues (see Supplementary Information).
+We approximated the build-up of virus over the dwell time (see Supplementary Information).
 These dwell times are used only to parameterise between-location risk heterogeneity and do not specify individual visit durations in the population simulation.
 Holding the other exposure parameters fixed, the lower and upper ends of the ACH range gave the upper and lower infection-probability bounds, respectively.
 The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.

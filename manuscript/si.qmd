@@ -239,10 +239,11 @@ P_i(\tau) = 1 - \exp({-r B C_{\mathrm{ss}} \tau}),
 $$
 where $B = 0.45\,\mathrm{m}^{3}\mathrm{h}^{-1}$ is the breathing rate and $r = 1.37 \times 10^{-2}$ is the probability of infection per infective virion inhaled [@killingley2022safety; @blatchley2023quantitative].
 We evaluated $P_i$ at the lower and upper ends of the ACH range for each setting type (Table @tbl-riskiness), using assumed dwell times of $12\,\mathrm{h}$ (households), $8\,\mathrm{h}$ (schools and workplaces), and $2.5\,\mathrm{h}$ (leisure).
-In doing so, we multiplied $C_{\mathrm{ss}}$ by $1 - \exp(-\alpha\tau)$ to account for the build-up of virus over the dwell time, which matters only for leisure venues, where the dwell time is short.
+In doing so, we multiplied $C_{\mathrm{ss}}$ by $1 - \exp(-\alpha\tau)$, the build-up reached by the end of the dwell time, and applied this concentration throughout.
+This is an approximation: averaging over the dwell time from initially clean air would give lower riskiness ratios (4.1 for schools, 5.6 for workplaces, 2.3 for households and 4.1 for leisure venues), whereas assuming steady state throughout would give a higher ratio for leisure venues (6.4) and similar ratios elsewhere.
 Holding the other exposure parameters fixed, the lower and upper ends of the ACH range gave the upper and lower infection-probability bounds, respectively.
 The ratio of these probabilities (upper divided by lower) defined the setting-specific riskiness ratio $R_s$, ranging from 2.5-fold (households) to 6.35-fold (workplaces).
-Room height, floor area per person, breathing rate, $\pi$ and $r$ scale both probabilities almost equally, so halving or doubling any of them changes $R_s$ by less than 1%.
+Room height, floor area per person, breathing rate, $\pi$ and $r$ scale both probabilities by similar amounts, so they have little effect on $R_s$ except at very low occupancy.
 The riskiness ratios are therefore determined mainly by the ACH range and $k_{\mathrm{D}}$, and additionally by the dwell time for leisure venues.
 For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that places approximately 80% of the probability mass of the truncated lognormal distribution within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail, identified through numerical optimization.
 
