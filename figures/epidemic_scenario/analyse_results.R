@@ -1,7 +1,7 @@
 source(here::here("packages.R"))
 
-version <- "paraskavedekatriaphobic_wildebeest-20261207_111333"
-data_dir <- here::here("figures", "epidemic_scenario", "data")
+source(here::here("figures", "epidemic_scenario", "version.R"))
+
 simulation_settings <- readRDS(
   file.path(data_dir, paste0("figure_4_simulation_settings-", version, ".rds"))
 )

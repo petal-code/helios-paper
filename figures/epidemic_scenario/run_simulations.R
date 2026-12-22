@@ -1,7 +1,7 @@
 source(here::here("packages.R"))
 
-version <- "malacological_flatcoatretriever-20261130_103710"
-data_dir <- here::here("figures", "epidemic_scenario", "data")
+source(here::here("figures", "epidemic_scenario", "version.R"))
+
 
 parameter_lists <- readRDS(file.path(
   data_dir,
