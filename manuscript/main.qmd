@@ -364,6 +364,8 @@ We define highest-risk locations as those with the largest $\gamma_{j,s}$ values
 ## Disease and AQI scenario modelling
 
 We simulated two pathogen archetypes with epidemiological properties similar to those of influenza A/B and SARS-CoV-2, including the natural history (average latent period of 3.5 days and an average duration of infectiousness of 5.5 days for the SARS-CoV-2 pathogen; average latent period of 2.5 days, average duration of infectiousness of 3.5 days for the influenza A/B pathogen), and reproduction number (approximately ${R}_{0}\approx 1.5$ for the influenza A/B pathogen and ${R}_{0}\approx 2.5$ for the SARS-CoV-2 pathogen).
+These values are supported by published estimates of the latent period [@tuite2010estimated; @zhao2021estimating; @li2020substantial; @xin2022estimating], infectious period [@tuite2010estimated; @cauchemez2004a; @carrat2008time; @suess2012comparison; @hakki2022onset; @wu2023duration; @killingley2022safety], and reproduction number [@biggerstaff2014estimates; @liu2020the].
+Natural history parameters for each archetype, with supporting references, are given in @tbl-pathogen and the Supplementary Information.
 For both pathogen archetypes, we carried out a suite of simulations assuming both endemic transmission (i.e. in which transmission is recurring and individuals are routinely reinfected due to declining immunity levels, and which matches the current dynamics of SARS-CoV-2 and influenza A/B); and an alternative set of “epidemic” scenarios in which a novel pathogen with properties similar to those of influenza A/B or SARS-CoV-2 emerges into the population.
 
 We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations.
@@ -371,6 +373,7 @@ Each scenario was replicated 50 times to account for stochastic variation betwee
 <!-- TODO: Explain how shared random seeds pair replicates across intervention scenarios and how we use those pairs to compare outcomes. -->
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
 Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
+The assumed duration of immunity is a simplification, as protection against reinfection varies by virus strain and time since infection [@ranjeva2019agespecific; @wraith2022homotypic; @cohen2021asymptomatic; @bobrovitz2023protective].
 The period spanning years 11-20 served as the baseline, and years 31-40 as the post-intervention phase for purposes of evaluation.
 For epidemic scenarios, we computed epidemic final size and peak infection incidence as metrics to assess AQI impact.
 Epidemic simulations were run for 4 years, with interventions introduced at the start of the simulation.
@@ -587,7 +590,7 @@ knitr::kable(
 )
 ```
 
-: Pathogen archetype natural history parameters {#tbl-pathogen}
+: Pathogen archetype natural history parameters {#tbl-pathogen tbl-colwidths="[34,16,17,33]"}
 
 ```{r}
 #| label: table-model

@@ -282,6 +282,39 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 
   : Pathogen parameters required to generate epidemic final sizes for pathogens with $R_{0}$ values equivalent to those of influenza A/B and SARS-CoV-2. {#tbl-archetype-params}
 
+Natural history parameters for each archetype, with supporting references, are given in Table @tbl-natural-history.
+The latent and infectious periods in this table are the mean times spent in the exposed and infectious states (Section @sec-disease-states), rather than the gamma means $\sigma$ and $\delta$ in Table @tbl-archetype-params.
+
+```{=latex}
+\begingroup
+\footnotesize
+\setstretch{1.1}
+\renewcommand{\arraystretch}{1.4}
+```
+
+| Parameter | Archetype | Value used | Published estimates | Notes |
+|:---|:---|:---:|:---|:---|
+| Latent period | Influenza A/B | 2.5 | 2.62 [@tuite2010estimated] | Rounded. Estimate is for A(H1N1)pdm09. |
+| Latent period | SARS-CoV-2 | 3.5 | 3.3 [@zhao2021estimating]; 3.7 [@li2020substantial]; 5.5 [@xin2022estimating] | Estimates are for ancestral virus. |
+| Infectious period | Influenza A/B | 3.5 | 3.4 [@tuite2010estimated]; 3.8 [@cauchemez2004a]; 4.8 [@carrat2008time]; 4–6 [@suess2012comparison] | First two inferred from transmission models; the third is duration of viral shedding after experimental infection; the fourth is the last day of illness with culturable virus. |
+| Infectious period | SARS-CoV-2 | 5.5 | 5 (median) [@hakki2022onset]; 5.2 [@wu2023duration]; 6.5 (median) [@killingley2022safety] | All based on culturable virus: pre-Alpha, Alpha and Delta [@hakki2022onset]; Omicron [@wu2023duration]; pre-Alpha human challenge, nasal samples [@killingley2022safety]. |
+| Generation time^a^ | Influenza A/B | 4.5 | 4–5 [@tuite2010estimated]; 5.9 [@cohen2021asymptomatic] | Both are serial intervals. The first is measured between onset of infectiousness in a case and in a person they infect, for A(H1N1)pdm09; the second is a household estimate, measured between first positive PCR tests in index and secondary cases. |
+| Generation time^a^ | SARS-CoV-2 | 7 | 3.5 [@chan2026estimating]; 4.7 and 5.5 [@hart2022generation]; 6.5 and 7.1 [@manica2022estimation]; 6.8 [@manica2022intrinsic]; 9.7 [@sender2022the] | Intrinsic (or unmitigated [@sender2022the]) estimates only, as the model has no isolation. Omicron [@chan2026estimating; @manica2022intrinsic]; Delta and Alpha, respectively [@hart2022generation; @manica2022estimation]; ancestral [@sender2022the]. |
+| Duration of immunity against reinfection^b^ | Influenza A/B | 365 | Protection falls to half of its peak after 3.5–7 years [@ranjeva2019agespecific]; lasts 1–2 years [@wraith2022homotypic]; 17% of infected people reinfected in the same season [@cohen2021asymptomatic] | Strain-agnostic simplification. The first two estimates are for the same subtype or lineage; the third is for any type, subtype or lineage. |
+| Duration of immunity against reinfection^b^ | SARS-CoV-2 | 365 | 25% protection against reinfection remaining at 12 months [@bobrovitz2023protective] | Estimate is for Omicron. An exponential duration with mean 365 days leaves 37% protected at 12 months. |
+| $R_0$ | Influenza A/B | 1.5 | 1.46 (median) [@biggerstaff2014estimates] | Rounded. Median reproduction number for the 2009 A(H1N1) pandemic, combining basic and effective estimates. |
+| $R_0$ | SARS-CoV-2 | 2.5 | 2.79 (median) [@liu2020the] | Our value is slightly lower. Early estimates for ancestral virus. |
+
+  : Natural history parameters for the two pathogen archetypes. The archetypes are loosely based on influenza A/B and SARS-CoV-2 and are not intended as precise representations of either virus or of any one strain or variant. Values are shown alongside published estimates that support them, which are not an exhaustive summary of the literature; differences are described in the notes. Durations are means in days unless stated otherwise. {#tbl-natural-history tbl-colwidths="[14,15,8,31,32]"}
+
+`\noindent`{=latex}^a^ Not set directly; implied by the latent and infectious periods.\
+^b^ Exponentially distributed; applies to endemic scenarios only. Epidemic scenarios assume no waning.
+
+```{=latex}
+\par
+\endgroup
+```
+
 # Model outputs
 
 To quantify the impact of AQIs on disease transmission, we summarised each model run using a set of epidemiological metrics.
