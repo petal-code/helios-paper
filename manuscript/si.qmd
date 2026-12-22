@@ -34,6 +34,7 @@ crossref:
   sec-prefix: ""
   eq-prefix: ""
   tbl-prefix: ""
+editor: source
 ---
 
 ```{r}
