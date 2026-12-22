@@ -57,8 +57,10 @@ results_sensitivity <- reductions |>
     n = n(),
     mean_baseline = mean(baseline),
     mean_pct_reduction = mean(pct_reduction),
-    min_pct_reduction = min(pct_reduction),
-    max_pct_reduction = max(pct_reduction),
+    q05_pct_reduction = quantile(pct_reduction, 0.05),
+    q95_pct_reduction = quantile(pct_reduction, 0.95),
+    # For the difference, how often targeting did worse than random allocation
+    n_below_zero = sum(pct_reduction < 0),
     .groups = "drop"
   )
 
@@ -85,9 +87,19 @@ results_manuscript <- readr::read_csv(
   mutate(mean_baseline = mean(mean_value[near(coverage, 0)])) |>
   ungroup() |>
   filter(near(coverage, 0.4)) |>
-  select(any_of(names(results_sensitivity)))
+  select(
+    archetype,
+    decay_rate,
+    metric,
+    coverage_type,
+    mean_baseline,
+    mean_pct_reduction,
+    q05_pct_reduction,
+    q95_pct_reduction
+  )
 
-# The mean difference is the difference in means, but its range is not available
+# The mean difference is the difference in means, but its percentiles are not
+# available
 results_manuscript <- results_manuscript |>
   bind_rows(
     results_manuscript |>
@@ -146,7 +158,7 @@ plot_simulations <- results_summary |>
   ) +
   geom_line(linewidth = 0.7, position = position_dodge(width = 0.06)) +
   geom_pointrange(
-    aes(ymin = min_pct_reduction, ymax = max_pct_reduction),
+    aes(ymin = q05_pct_reduction, ymax = q95_pct_reduction),
     linewidth = 0.6,
     size = 0.6,
     position = position_dodge(width = 0.06)

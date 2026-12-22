@@ -285,7 +285,6 @@ We have added a table and figure showing these results to the Supplementary Info
 
 **Response**
 
-<!-- Interim: values below update once all 50 replicates in figures/decay_sensitivity have finished. -->
 Thank you for raising this concern.
 We agree that both parameters are pathogen-specific, and that we have used a single value of each across both archetypes.
 Our aim in this study is to characterise the potential impact of air quality interventions for broad pathogen archetypes rather than to generate precise estimates for particular viruses, and the measurements currently available do not pin either parameter down precisely for either pathogen.
@@ -307,7 +306,7 @@ Targeted allocation outperformed random allocation on average at every decay rat
 We now report this in the Results:
 
 > Line X: “The benefit of targeting also depended on the pathogen decay rate (the rate at which airborne virus loses infectivity), as slower decay increases the differences in risk between well and poorly ventilated locations.
-> In a sensitivity analysis at 40% coverage and 60% efficacy, targeting reduced the final epidemic size for the influenza A/B archetype by `r decay_sensitivity_value("flu", 0.24, "difference")` percentage points more than random allocation at a decay rate of $0.24\,\mathrm{h}^{-1}$, compared with `r decay_sensitivity_value("flu", 0.64, "difference")` at the value used in our main analysis ($0.64\,\mathrm{h}^{-1}$) and `r decay_sensitivity_value("flu", 2, "difference")` at $2\,\mathrm{h}^{-1}$, whereas the impact of random allocation changed little (see Supplementary Information).”
+> In a sensitivity analysis at 40% coverage and 60% efficacy, targeting reduced the final epidemic size for the influenza A/B archetype by `r decay_sensitivity_value("flu", 0.24, "difference")` percentage points more than random allocation at a decay rate of $0.24\,\mathrm{h}^{-1}$, compared with `r decay_sensitivity_value("flu", 0.64, "difference")` at the value used in our main analysis ($0.64\,\mathrm{h}^{-1}$) and `r decay_sensitivity_value("flu", 2, "difference")` at $2\,\mathrm{h}^{-1}$, whereas the reduction in final epidemic size from random allocation changed little (see Supplementary Information).”
 
 We have also noted it in the Discussion:
 

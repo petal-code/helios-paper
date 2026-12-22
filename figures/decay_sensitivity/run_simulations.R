@@ -3,7 +3,7 @@ source(here::here("packages.R"))
 # Epidemic simulations at the bounds of the decay rates reported for each
 # pathogen. Seeds, population and initial conditions match those of
 # figures/epidemic_scenario, whose results we use for the manuscript decay rate.
-# Takes around an hour on four cores.
+# Takes around 75 minutes on four cores.
 n_cores <- 4
 N <- 50
 population <- 50000

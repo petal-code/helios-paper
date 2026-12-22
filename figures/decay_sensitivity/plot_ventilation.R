@@ -86,7 +86,7 @@ plot_reduction <- ggplot(
 ) +
   geom_line(linewidth = 0.7, position = position_dodge(width = 0.15)) +
   geom_pointrange(
-    aes(ymin = min_pct_reduction, ymax = max_pct_reduction),
+    aes(ymin = q05_pct_reduction, ymax = q95_pct_reduction),
     linewidth = 0.6,
     size = 0.5,
     position = position_dodge(width = 0.15)
