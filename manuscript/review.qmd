@@ -163,16 +163,17 @@ We now report this analysis in the Results and Discussion:
 
 > Line X: “The benefit of targeting also depended on the pathogen decay rate (the rate at which airborne virus loses infectivity), as slower decay increases the differences in risk between well and poorly ventilated locations.”
 
-> Line X: “The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.”
+> Line X: “The benefit of targeting also depends on the range of ventilation assumed within each setting type, which is based on a small number of US studies: a wider range would increase this benefit, and a narrower range would reduce it.”
 
 In addition, the Supplementary Information now explains which of the indoor-air inputs affect the riskiness distributions.
 These are mainly the ventilation range and the decay rate, along with the dwell time for leisure venues.
 
-*Draft response: the additional Discussion text is only partly addressed. The Discussion now notes that the ventilation ranges are based on few studies (ii below), but does not present variation in riskiness as a core innovation (i) or say how valuable routine ventilation data would be (iii).*
+We have also added text to the Discussion on why this variation matters to our framework, and on the value of collecting more data to characterise it:
 
-**Charlie**: I think let's:
+> Line X: “Central to this is our representation of variation in transmission risk between individual locations of the same setting type, informed by measured variation in ventilation rates, as this variation determines how much can be gained by targeting interventions.”
 
-- Add a few sentences to the Discussion highlighting i) that including explicit consideration of variation in riskiness due to variation in ACH is a core innovation of the modelling framework; but that ii) current paramterisation is based on very limited data; and iii) in general this data isn't routinely available but it would be exceptionally helpful if it was.
+> Line X: “However, ventilation is not routinely measured in most buildings at present.
+> More widespread monitoring would be valuable both for directing interventions to the locations that need them most, and for establishing how much risk varies between locations, on which the benefit of targeting depends (see Supplementary Information).”
 
 ::: {.callout-note collapse="true" title="Comment 3"}
 The approach based on the FOI is appropriate, although being the main independent variable for causality, having a more detailed way to determine the AQIs would be welcomed, as opposed to a percentage-based efficacy and coverage.
@@ -343,10 +344,13 @@ We agree that this would be an interesting direction for future work.
 We have revised the targeting discussion to more directly discuss alternative strategies.
 
 > Line X: “Our projections suggest that targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
+> Our targeted scenarios are idealised, as they assume that the riskiness of every eligible location is known.
 > In this work, we used ventilation as a proxy for risk.
 > This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
 > Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
-> However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
+> However, ventilation is not routinely measured in most buildings at present.
+> More widespread monitoring would be valuable both for directing interventions to the locations that need them most, and for establishing how much risk varies between locations, on which the benefit of targeting depends (see Supplementary Information).
+> Ventilation is also only one component of risk: transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
 > Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
 > For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
 > These strategies would require estimates of transmission burden at individual locations, or proxies for it.
@@ -949,7 +953,12 @@ I do not think an additional imperfect-targeting simulation is essential for the
 **Response**
 
 We agree that the gains from risk-targeted deployment depend on an idealised assumption.
-To highlight this, we have qualified the interpretation in the results section as follows:
+We now state this explicitly in the Methods, where we define targeted allocation:
+
+> Line X: “Targeted allocation is therefore an idealised scenario, in which the riskiness of every eligible location is known and can be used to decide where AQIs are installed.
+> In practice, the highest-risk locations would have to be identified using imperfect proxies, such as ventilation or CO$_2$ measurements, which would reduce the gains from targeting.”
+
+We have also qualified the interpretation in the Results:
 
 > Line X: “These results indicate that, if the highest-risk locations can be accurately identified, targeting them can reduce the coverage required for equivalent population-level impact and substantially improve the efficiency of AQI deployment.”
 
@@ -960,10 +969,13 @@ In the Discussion, we describe the value of identifying these locations:
 We have also revised our discussion of how feasible this would be in practice, including the potential for indoor air monitoring to identify poorly ventilated locations, and why ventilation and other observable proxies capture transmission risk imperfectly:
 
 > Line X: “Our projections suggest that targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
+> Our targeted scenarios are idealised, as they assume that the riskiness of every eligible location is known.
 > In this work, we used ventilation as a proxy for risk.
 > This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
 > Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
-> However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].”
+> However, ventilation is not routinely measured in most buildings at present.
+> More widespread monitoring would be valuable both for directing interventions to the locations that need them most, and for establishing how much risk varies between locations, on which the benefit of targeting depends (see Supplementary Information).
+> Ventilation is also only one component of risk: transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].”
 
 ## Minor comments
 
@@ -1068,11 +1080,15 @@ I suggest slightly qualifying this statement unless separate analyses demonstrat
 
 **Response**
 
-We have added a sentence to the discussion:
+We agree that our simulations do not isolate the contributions of $R_0$ and generation time.
+We have revised the statement in the Results accordingly:
+
+> Line X: “This difference is consistent with the lower $R_0$ of the influenza A/B archetype, which places it closer to the epidemic threshold and so makes it more sensitive to reductions in transmission.
+> However, the two archetypes also differ in generation time, and we did not assess the contribution of each separately.”
+
+We have also added a sentence to the Discussion:
 
 > Line X: “As $R_0$ and the generation interval varied simultaneously between our two pathogen archetypes, we did not disentangle their respective contributions to the observed difference in intervention impact.”
-
-*Draft response: the statement in the Results that the reviewer refers to is unchanged, and still attributes the difference to both lower $R_0$ and shorter generation times. It remains to be qualified.*
 
 ::: {.callout-note collapse="true" title="Comment 9"}
 Coverage is defined in terms of the proportion of eligible non-household floor area receiving an intervention.

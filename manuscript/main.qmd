@@ -326,7 +326,7 @@ To quantify between-location “riskiness”, we use empirically documented vari
 This connects observed variation in ventilation to differences in transmission risk between locations, allowing us to assess how this heterogeneity affects population transmission and the benefits of targeting higher-risk locations.
 We represent interventions as assumed proportional reductions in location-specific force of infection to compare efficacy, coverage, and allocation strategies; the efficacy achievable with specific ventilation, filtration, or disinfection must be established separately.
 This framework (described in further detail below) is implemented in R as an open-source package [@helios], built using the *individual* R package; package documentation, vignettes, and source code are publicly available.
-Further model details are provided below, but see [https://mrc-ide.github.io/helios/](https://mrc-ide.github.io/helios/) for full details.
+Further model details are provided below, but see [https://petal-code.github.io/helios/](https://petal-code.github.io/helios/) for full details.
 A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r format_result(performance_value("total_seconds_median", years = 40) / 60)` minutes on a single core of a 2.3 GHz Intel Xeon processor (see Supplementary Information for further information).
 
 ## Transmission dynamics and calculation of individual force of infection
@@ -400,6 +400,8 @@ With this formulation, we then carried out a suite of sensitivity analyses varyi
 AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
 Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target.
 We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.
+Targeted allocation is therefore an idealised scenario, in which the riskiness of every eligible location is known and can be used to decide where AQIs are installed.
+In practice, the highest-risk locations would have to be identified using imperfect proxies, such as ventilation or CO$_2$ measurements, which would reduce the gains from targeting.
 
 ## Disease and AQI scenario modelling
 
@@ -432,7 +434,8 @@ Similarly, fixing coverage at 20%, reductions in annualized incidence were `r fo
 Across all intervention scenarios explored, AQI installation produced greater proportional reductions in disease for the influenza A/B archetype than for the SARS-CoV-2 archetype (@fig-endemic).
 Across equivalent coverage and efficacy levels ranging from 40% to 80%, reductions in annualized disease incidence for the influenza A/B archetype were `r format_result(endemic_ratio_range("mean_incidence_reduction")$low, scale = 1)`–`r format_result(endemic_ratio_range("mean_incidence_reduction")$high, scale = 1)`$\times$ higher than those observed for the SARS-CoV-2 archetype.
 Similarly, reductions in active infection prevalence were approximately `r format_result(endemic_ratio_range("mean_prevalence_reduction")$low, scale = 1)`–`r format_result(endemic_ratio_range("mean_prevalence_reduction")$high, scale = 1)`$\times$ higher for the influenza A/B archetype than for the SARS-CoV-2 archetype across the same range of coverage and efficacy.
-These differences reflect the higher sensitivity of pathogens with lower $R_0$ and shorter generation times to reductions in per-contact transmission risk, suggesting that AQI installation would have particularly strong effects on the endemic influenza A/B archetype.
+This difference is consistent with the lower $R_0$ of the influenza A/B archetype, which places it closer to the epidemic threshold and so makes it more sensitive to reductions in transmission.
+However, the two archetypes also differ in generation time, and we did not assess the contribution of each separately.
 
 **Specifically targeting the highest-risk locations substantially increases the projected impact of AQI installation.**
 Across all efficacy and coverage combinations explored, targeting installation of AQI to the highest-risk locations consistently produced greater reductions in infection incidence compared to scenarios where installation was done randomly (i.e. installed in locations irrespective of transmission risk) (@fig-targeting, panel A).
@@ -545,6 +548,7 @@ Our work builds on prior studies modelling airborne infection risk indoors, spec
 Our study supports the findings of these previous studies, with our results demonstrating that heterogeneity in indoor air quality shapes population-level transmission, and that interventions focused on the highest-risk environments yield disproportionate benefits.
 Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characterized by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen.
 Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
+Central to this is our representation of variation in transmission risk between individual locations of the same setting type, informed by measured variation in ventilation rates, as this variation determines how much can be gained by targeting interventions.
 
 In our endemic simulations, reductions in infection incidence scale with both coverage and assumed efficacy of AQIs, with larger absolute and relative effects for the influenza A/B archetype modeled than for the SARS-CoV-2 archetype.
 Near the epidemic threshold of $R\ =\ 1$, standard epidemic theory implies strongly non-linear behaviour, with small proportional reductions in transmission translating into disproportionately large changes in equilibrium incidence and prevalence when the pathogen reproduction number is closer to this threshold [@rohani2011modeling; @kermack1927a].
@@ -569,10 +573,13 @@ Our results indicate that targeting IAQ interventions to locations that contribu
 This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that improving ventilation in high-risk environments reduces epidemic risk [@wilson2026insights], as well as empirical evidence that a minority of venues account for a large share of infections [@chang2021mobility] and that transmission is highly overdispersed [@sneppen2021overdispersion; @wegehaupt2023superspreading].
 
 Our projections suggest that targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
+Our targeted scenarios are idealised, as they assume that the riskiness of every eligible location is known.
 In this work, we used ventilation as a proxy for risk.
 This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
 Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
-However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
+However, ventilation is not routinely measured in most buildings at present.
+More widespread monitoring would be valuable both for directing interventions to the locations that need them most, and for establishing how much risk varies between locations, on which the benefit of targeting depends (see Supplementary Information).
+Ventilation is also only one component of risk: transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
 Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
 For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
 These strategies would require estimates of transmission burden at individual locations, or proxies for it.

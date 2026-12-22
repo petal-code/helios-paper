@@ -66,7 +66,7 @@ gigabytes <- function(...) sprintf("%.1f", performance_value(...) / 1024)
 We developed an individual-based susceptible-exposed-infectious-recovered (SEIR) transmission model to simulate the effects of interventions that modify indoor air quality on the transmission of an airborne pathogen.
 The model incorporates both age structure and social mixing patterns across multiple locations within different types of setting.
 To assess the impact of interventions that modify air quality, we altered the force of infection across locations.
-The model is available as an open-source R package called `helios` (<https://github.com/mrc-ide/helios/>), which was developed using the `individual` R package [@individual].
+The model is available as an open-source R package called `helios` (<https://github.com/petal-code/helios/>), which was developed using the `individual` R package [@individual].
 
 # Model structure {#sec-structure}
 
