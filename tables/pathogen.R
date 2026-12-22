@@ -1,20 +1,20 @@
 table_data <- data.frame(
   "Parameter" = c(
     "Approximate basic reproduction number (${R}_{0}$)",
-    "Mean incubation period (days)",
+    "Mean latent period (days)",
     "Mean infectious period (days)",
     "Mean duration of immunity (days)"
   ),
   "SARS-CoV-2" = c(
     "2.5",
-    "2",
-    "4",
+    "3.5",
+    "5.5",
     "365"
   ),
   "Influenza A/B" = c(
     "1.5",
-    "1",
-    "2",
+    "2.5",
+    "3.5",
     "365"
   ),
   "Source(s)" = c(

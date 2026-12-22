@@ -778,15 +778,15 @@ We have added the following to the Methods, in the subsection “Transmission dy
 
 > Line X: “We simulated the model in discrete time steps of $\Delta t = 0.5$ days.
 > At each time step, each susceptible individual became infected with probability $1-\exp\left({-\lambda_i(t)\Delta t}\right)$, sampled as an independent Bernoulli trial.
-> The time each individual spent in the exposed and infectious states was drawn from gamma distributions with shape 2 and the pathogen-specific means in Table 1, with one day added to each draw.
+> The time each individual spent in the exposed and infectious states was sampled using gamma distributions, with the resulting pathogen-specific mean durations given in Table 1.
 > In endemic scenarios, the duration of immunity was exponentially distributed, after which individuals returned to the susceptible state.
-> The resulting mean durations and further details are provided in the Supplementary Information.”
+> Full details of the distributions used are provided in the Supplementary Information.”
 
 We have also revised the “Disease states” section of the Supplementary Information to describe these steps in more detail, including the equations used to sample the time spent in each state.
-The mean incubation and infectious periods given in the manuscript are the means of the gamma distributions.
-Accounting for the added day and the discrete time step, the resulting mean times in the exposed and infectious states are 2.5 and 3.5 days for the influenza A/B archetype, and 3.5 and 5.5 days for the SARS-CoV-2 archetype, which we now state in the Supplementary Information.
-In making these changes, we also corrected the previous Supplementary text, which described progression out of the exposed and infectious states as occurring with a fixed probability at each time step.
-The simulations used the gamma-distributed durations described above throughout, so this correction does not affect our results.
+In making these changes, we corrected the previous Supplementary text, which described progression out of the exposed and infectious states as occurring with a fixed probability at each time step.
+We also identified that the mean incubation and infectious periods given in the original manuscript did not correspond to the mean durations in the simulations, and have corrected these values in the Methods and Table 1.
+We now refer to the “latent period” rather than the “incubation period”, as the exposed state in our model ends with the onset of infectiousness.
+These corrections change only how the model is described; the simulations and results are unaffected.
 
 ::: {.callout-note collapse="true" title="Comment 8"}
 The stronger proportional effect of interventions on the influenza-like pathogen is interesting and the explanation in terms of its reproduction number being closer to the epidemic threshold is convincing.
