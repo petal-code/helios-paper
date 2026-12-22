@@ -606,7 +606,7 @@ These simplifications were chosen for computational tractability at population s
 Further refining our current representation of indoor space and adding more realistic spatial structure and airflow within a particular location, such as computational fluid dynamics (CFD) models with our existing IBM would be valuable.
 Relatedly, because we model broad pathogen archetypes rather than specific viruses, the same decay rate and per-virion infectivity were applied to both.
 The per-virion infectivity has almost no effect on between-location variation in risk, but the decay rate influences how much is gained by targeting, with a greater benefit for pathogens that decay more slowly (see Supplementary Information).
-The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.
+The benefit of targeting also depends on the range of ventilation assumed within each setting type, which is based on a small number of US studies: a wider range would increase this benefit, and a narrower range would reduce it.
 
 A further limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
 This approach does not capture heterogeneity in intervention efficacy arising from differences in baseline ventilation, room characteristics or intervention implementation.

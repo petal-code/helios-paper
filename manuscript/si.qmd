@@ -303,9 +303,9 @@ knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.
 
 #### Sensitivity to ventilation ranges
 
-The ACH ranges in Table @tbl-riskiness also affect the simulations only through $R_s$, so the simulations above also show how sensitive our results are to the ventilation ranges assumed.
-For each decay rate simulated, we found the upper end of the ACH range that would give the same $R_s$ at a decay rate of $0.64\,\mathrm{h}^{-1}$, keeping the lower end fixed (Table @tbl-ventilation-sensitivity).
-A lower decay rate is equivalent to a wider ventilation range, and a higher decay rate to a narrower one.
+We assessed how the range of ACH assumed within each setting type affects our results by simulating narrower and wider ranges, keeping the lower end of each range fixed (Table @tbl-ventilation-sensitivity).
+The ACH range and the decay rate both affect the simulations only through $R_s$, so each decay rate simulated above corresponds to a different ACH range at a decay rate of $0.64\,\mathrm{h}^{-1}$.
+We therefore used the same simulations, and calculated the upper end of the ACH range that gives the same $R_s$: lower decay rates correspond to wider ranges, and higher decay rates to narrower ones.
 
 A wider ventilation range increased the benefit of targeting, and a narrower range reduced it, while the reduction in final epidemic size from random allocation changed little (@fig-ventilation-sensitivity).
 As the range changes in every setting type together, this analysis does not show the effect of changing one setting type alone.
