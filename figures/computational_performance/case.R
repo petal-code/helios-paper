@@ -88,7 +88,8 @@ peak_mb <- as.numeric(gsub(
   "[^0-9]",
   "",
   grep("^VmHWM:", readLines("/proc/self/status"), value = TRUE)
-)) / 1024
+)) /
+  1024
 counts <- simulation$result
 row <- data.frame(
   version = version_label,

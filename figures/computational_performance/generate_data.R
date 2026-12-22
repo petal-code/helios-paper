@@ -38,7 +38,13 @@ run_lane <- function(jobs) {
   for (i in seq_len(nrow(jobs))) {
     job <- jobs[i, ]
     # One file per case, so that simultaneous cases never write to the same file
-    name <- sprintf("%s_%d_%d_%d.csv", job$version, job$population, job$years, job$seed)
+    name <- sprintf(
+      "%s_%d_%d_%d.csv",
+      job$version,
+      job$population,
+      job$years,
+      job$seed
+    )
     path <- file.path(folder, "outputs", name)
     if (file.exists(path)) {
       next
@@ -59,7 +65,12 @@ run_lane <- function(jobs) {
 }
 
 dir.create(file.path(folder, "outputs"), showWarnings = FALSE)
-invisible(parallel::mclapply(lanes, run_lane, mc.cores = length(lanes), mc.preschedule = FALSE))
+invisible(parallel::mclapply(
+  lanes,
+  run_lane,
+  mc.cores = length(lanes),
+  mc.preschedule = FALSE
+))
 
 timings <- do.call(
   rbind,
