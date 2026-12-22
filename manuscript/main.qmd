@@ -244,8 +244,8 @@ Additionally, prior work has not systematically examined how the population-leve
 As a result, the potential public-health impact of IAQ interventions under varying epidemiological conditions remains poorly characterized.
 Characterizing this will be crucial in supporting rigorous, quantitative cost–benefit analyses, as well as in targeting these interventions across the diverse setting types and locations in which they could be deployed.
 Here, we develop a stochastic, individual-based epidemiological modelling framework in which individuals belong to specific households, schools, workplaces and leisure venues.
-Transmission across setting types is calibrated to empirical estimates of where respiratory virus transmission occurs, while variation in risk between locations of the same setting type is informed by measured variation in ventilation rates, using a well-mixed airborne concentration model and the Wells–Riley equation.
-[Adam: Is “calibrated to empirical estimates” accurate here?]
+The fraction of transsmission attributable to different setting types is based on empirical estimates of where respiratory virus transmission occurs, while variation in risk between locations of the same setting type is informed by measured variation in ventilation rates, using a well-mixed airborne concentration model and the Wells–Riley equation.
+
 Using pathogen archetypes with properties similar to SARS-CoV-2 and influenza A/B, we simulate indoor air interventions of varying efficacy, coverage and allocation strategy (random, or targeted to the highest-risk locations) under both endemic scenarios, in which waning immunity permits repeated reinfection, and epidemic scenarios, in which a novel pathogen with similar properties emerges, and estimate their effects on infection incidence, epidemic trajectories and final epidemic size.
 Our model projections suggest substantial potential public-health benefits from improving indoor air quality, and underscore the utility of treating “clean indoor air” as core public-health infrastructure to be optimized alongside vaccines and therapeutics.
 
@@ -361,8 +361,7 @@ Given substantial heterogeneity between different AQIs in terms of changes to eA
 
 $${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right).$$
 
-${E}_{j,s}$ is defined as a proportional reduction in the force of infection, and is not equivalent to a proportional increase in ventilation rate or clean air delivery, and is also not equivalent to a proportional reduction in airborne pathogen concentration.
-If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).
+where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection. If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).
 
 With this formulation, we then carried out a suite of sensitivity analyses varying AQI efficacy, coverage level (i.e. the target proportion of combined eligible non-household floor area receiving AQI installation), and allocation strategy (randomly distributed across locations vs. targeted to highest-risk eligible locations).
 AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
@@ -504,11 +503,7 @@ Taken together, our analyses suggest that interventions improving indoor air cou
 
 Our work builds on prior studies modelling airborne infection risk indoors, specifically those that combined the Wells–Riley framework with population-level epidemic dynamics, using a synthetic city-scale indoor contact network [@gao2016building] and a metapopulation model of sub-populations with varying ventilation levels [@wilson2026insights].
 Our study supports the findings of these previous studies, with our results demonstrating that heterogeneity in indoor air quality shapes population-level transmission, and that interventions focused on the highest-risk environments yield disproportionate benefits.
-Our work extends this literature in a few ways.
-We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
-Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
-We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.
-[Adam: Unsure that the part about contact tracing is accurate?]
+Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characteried by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen. Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
 
 In our endemic simulations, reductions in infection incidence scale with both coverage and assumed efficacy of AQIs, with larger absolute and relative effects for the influenza A/B archetype modeled than for the SARS-CoV-2 archetype.
 Near the epidemic threshold of $R\ =\ 1$, standard epidemic theory implies strongly non-linear behaviour, with small proportional reductions in transmission translating into disproportionately large changes in equilibrium incidence and prevalence when the pathogen reproduction number is closer to this threshold [@rohani2011modeling; @kermack1927a].
