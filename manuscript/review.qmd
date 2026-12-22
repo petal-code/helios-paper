@@ -1018,3 +1018,9 @@ Thank you for your thoughtful review and constructive feedback.
 
 During revision, we found that using different random seeds for corresponding replicates added random variation to comparisons between intervention scenarios.
 We reran the endemic and epidemic simulations using the same seed for each replicate across scenarios and updated the figures and results accordingly.
+
+## Reporting of stochastic variation
+
+We standardised the reporting of stochastic variation throughout the manuscript and Figures 2–4.
+We now report means and 5th–95th percentiles across stochastic replicates.
+These percentiles are less sensitive to the number of replicates than the minimum and maximum.

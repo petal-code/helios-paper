@@ -1,841 +1,841 @@
-coverage_type,coverage,archetype,efficacy,metric,mean_value,max_value,min_value,sd_value,mean_pct_reduction,max_pct_reduction,min_pct_reduction,sd_pct_reduction,metric_label,metric_reduction_label,archetype_label,coverage_label,efficacy_label,coverage_fct,efficacy_fct
-Random,0,flu,0.2,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+coverage_type,coverage,archetype,efficacy,metric,mean_value,q05_value,q95_value,sd_value,mean_pct_reduction,q05_pct_reduction,q95_pct_reduction,sd_pct_reduction,metric_label,metric_reduction_label,archetype_label,coverage_label,efficacy_label,coverage_fct,efficacy_fct
+Random,0,flu,0.2,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,20%
-Random,0,flu,0.2,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Random,0,flu,0.2,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,20%
-Random,0,flu,0.2,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,20%
-Random,0,flu,0.4,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Random,0,flu,0.2,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,20%
+Random,0,flu,0.4,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,40%
-Random,0,flu,0.4,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Random,0,flu,0.4,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,40%
-Random,0,flu,0.4,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,40%
-Random,0,flu,0.6000000000000001,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Random,0,flu,0.4,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,40%
+Random,0,flu,0.6000000000000001,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,60%
-Random,0,flu,0.6000000000000001,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Random,0,flu,0.6000000000000001,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,60%
-Random,0,flu,0.6000000000000001,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,60%
-Random,0,flu,0.8,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Random,0,flu,0.6000000000000001,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,60%
+Random,0,flu,0.8,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,80%
-Random,0,flu,0.8,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Random,0,flu,0.8,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,80%
-Random,0,flu,0.8,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,80%
-Random,0,flu,1,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Random,0,flu,0.8,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,80%
+Random,0,flu,1,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,100%
-Random,0,flu,1,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Random,0,flu,1,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,100%
-Random,0,flu,1,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,100%
-Random,0,sars_cov_2,0.2,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Random,0,flu,1,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,100%
+Random,0,sars_cov_2,0.2,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
-Random,0,sars_cov_2,0.2,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Random,0,sars_cov_2,0.2,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
-Random,0,sars_cov_2,0.2,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
-Random,0,sars_cov_2,0.4,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Random,0,sars_cov_2,0.2,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
+Random,0,sars_cov_2,0.4,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
-Random,0,sars_cov_2,0.4,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Random,0,sars_cov_2,0.4,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
-Random,0,sars_cov_2,0.4,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
-Random,0,sars_cov_2,0.6000000000000001,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Random,0,sars_cov_2,0.4,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
+Random,0,sars_cov_2,0.6000000000000001,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
-Random,0,sars_cov_2,0.6000000000000001,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Random,0,sars_cov_2,0.6000000000000001,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
-Random,0,sars_cov_2,0.6000000000000001,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
-Random,0,sars_cov_2,0.8,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Random,0,sars_cov_2,0.6000000000000001,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
+Random,0,sars_cov_2,0.8,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
-Random,0,sars_cov_2,0.8,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Random,0,sars_cov_2,0.8,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
-Random,0,sars_cov_2,0.8,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
-Random,0,sars_cov_2,1,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Random,0,sars_cov_2,0.8,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
+Random,0,sars_cov_2,1,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
-Random,0,sars_cov_2,1,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Random,0,sars_cov_2,1,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
-Random,0,sars_cov_2,1,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
-Random,0.2,flu,0.2,epidemic_final_size,0.5933624,0.6192,0.56136,0.014593536528482848,0.03219811179934367,0.0597099328055353,0.01612217534909575,0.00973576585287571,"Final % of
+Random,0,sars_cov_2,1,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
+Random,0.2,flu,0.2,epidemic_final_size,0.5933624,0.571091,0.615642,0.014593536528482848,0.03219811179934367,0.017087999778921482,0.04923181095973707,0.00973576585287571,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,20%
-Random,0.2,flu,0.2,peak_daily_incidence,17.189599999999995,20.000000000000018,14.839999999999964,1.1956877621226132,0.071884857212341,0.1396588486140701,0.0010799136069066294,0.036130450775991155,"Peak daily incidence
+Random,0.2,flu,0.2,peak_daily_incidence,17.189599999999995,15.462999999999983,18.69300000000004,1.1956877621226132,0.071884857212341,0.01674380807687955,0.13047471386333756,0.036130450775991155,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,20%
-Random,0.2,flu,0.2,time_to_peak_infections,42.62,45.5,37.5,1.8198452502050488,-0.02939896737118954,0.07865168539325842,-0.1111111111111111,0.045315075493210975,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,20%
-Random,0.2,flu,0.4,epidemic_final_size,0.56904,0.5989,0.52954,0.016846290937988305,0.07192171387832035,0.12077439064886768,0.04897595725734631,0.01505459004936377,"Final % of
+Random,0.2,flu,0.2,time_to_peak_infections,42.62,40,45.5,1.8198452502050488,-0.02939896737118954,-0.10197987666342095,0.035577192490893805,0.045315075493210975,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,20%
+Random,0.2,flu,0.4,epidemic_final_size,0.56904,0.536906,0.592375,0.016846290937988305,0.07192171387832035,0.05090578282470316,0.10204464238551066,0.01505459004936377,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,40%
-Random,0.2,flu,0.4,peak_daily_incidence,15.559200000000011,18.600000000000062,12.740000000000084,1.4569297323131196,0.1610269242476816,0.26528258362168006,0.08759954493742783,0.04442498529594082,"Peak daily incidence
+Random,0.2,flu,0.4,peak_daily_incidence,15.559200000000011,13.267000000000028,17.425999999999995,1.4569297323131196,0.1610269242476816,0.09636846099695913,0.2378296343351737,0.04442498529594082,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,40%
-Random,0.2,flu,0.4,time_to_peak_infections,44.2,47.5,40.5,1.7842851423995423,-0.06764845175168818,0.03571428571428571,-0.1728395061728395,0.046566516259556226,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,40%
-Random,0.2,flu,0.6000000000000001,epidemic_final_size,0.5463676,0.57908,0.50118,0.017867177473152918,0.1089635357085732,0.1466759646675966,0.08166515013648767,0.0156695029343706,"Final % of
+Random,0.2,flu,0.4,time_to_peak_infections,44.2,41.5,47.275,1.7842851423995423,-0.06764845175168818,-0.14967562557924002,0.006321839080459737,0.046566516259556226,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,40%
+Random,0.2,flu,0.6000000000000001,epidemic_final_size,0.5463676,0.5136099999999999,0.5737779999999999,0.017867177473152918,0.1089635357085732,0.09130877105568441,0.1448726144915658,0.0156695029343706,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,60%
-Random,0.2,flu,0.6000000000000001,peak_daily_incidence,14.45839999999999,17.059999999999963,11.739999999999974,1.2901247527084425,0.2196825063973043,0.37420042643923374,0.12441314553991284,0.047673287185144776,"Peak daily incidence
+Random,0.2,flu,0.6000000000000001,peak_daily_incidence,14.45839999999999,12.356999999999996,16.384000000000004,1.2901247527084425,0.2196825063973043,0.15837192602927913,0.30172286379647406,0.047673287185144776,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,60%
-Random,0.2,flu,0.6000000000000001,time_to_peak_infections,44.96,50.5,40,2.3901157003845004,-0.0859041544781057,0.03614457831325301,-0.2077922077922078,0.05849308356412234,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,60%
-Random,0.2,flu,0.8,epidemic_final_size,0.5211104,0.56338,0.47626,0.020435199819758783,0.1502078949312454,0.20061880780751137,0.10719189277541676,0.021708236596281467,"Final % of
+Random,0.2,flu,0.6000000000000001,time_to_peak_infections,44.96,41,48.775,2.3901157003845004,-0.0859041544781057,-0.17622685865412874,0.012222222222222159,0.05849308356412234,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,60%
+Random,0.2,flu,0.8,epidemic_final_size,0.5211104,0.48170500000000005,0.548214,0.020435199819758783,0.1502078949312454,0.1146186788549832,0.1889318364576501,0.021708236596281467,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,80%
-Random,0.2,flu,0.8,peak_daily_incidence,13.263199999999996,16.159999999999954,10.379999999999946,1.4451685022861622,0.2849536596176593,0.44562899786780563,0.1736334405144705,0.05303123379296965,"Peak daily incidence
+Random,0.2,flu,0.8,peak_daily_incidence,13.263199999999996,10.701000000000016,15.322000000000003,1.4451685022861622,0.2849536596176593,0.2058821810531271,0.3898643110827804,0.05303123379296965,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,80%
-Random,0.2,flu,0.8,time_to_peak_infections,46.22,52,38.5,2.826911489846926,-0.11559125047919641,0.01282051282051282,-0.23809523809523808,0.05509410343777061,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,80%
-Random,0.2,flu,1,epidemic_final_size,0.4997916,0.53926,0.44568,0.022265553917774107,0.18497078997454677,0.2382580159978123,0.1371182154205306,0.027281433894513728,"Final % of
+Random,0.2,flu,0.8,time_to_peak_infections,46.22,42.225,50.775,2.826911489846926,-0.11559125047919641,-0.1883411695562739,-0.021967415115005537,0.05509410343777061,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,80%
+Random,0.2,flu,1,epidemic_final_size,0.4997916,0.459696,0.52887,0.022265553917774107,0.18497078997454677,0.14521491200803371,0.23117965264238627,0.027281433894513728,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,100%
-Random,0.2,flu,1,peak_daily_incidence,12.476000000000003,15.079999999999982,9.499999999999954,1.3934306511598804,0.3272000333975992,0.45339470655926467,0.2186495176848859,0.055909559881135676,"Peak daily incidence
+Random,0.2,flu,1,peak_daily_incidence,12.476000000000003,10.026999999999948,14.62400000000002,1.3934306511598804,0.3272000333975992,0.24887738697834091,0.4130237496749578,0.055909559881135676,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,100%
-Random,0.2,flu,1,time_to_peak_infections,46.13,52,40.5,3.0335033965932623,-0.11318757933362525,0,-0.20930232558139536,0.05671721288925981,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,100%
-Random,0.2,sars_cov_2,0.2,epidemic_final_size,0.8914576,0.89938,0.88084,0.003528379728742939,0.0070639965738508136,0.011497064579256377,0.0015320396109952128,0.0025019492915120123,"Final % of
+Random,0.2,flu,1,time_to_peak_infections,46.13,41.45,51,3.0335033965932623,-0.11318757933362525,-0.2024638336347197,-0.011601462027886832,0.05671721288925981,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,100%
+Random,0.2,sars_cov_2,0.2,epidemic_final_size,0.8914576,0.885527,0.896639,0.003528379728742939,0.0070639965738508136,0.0026519769022963617,0.011164036981899553,0.0025019492915120123,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
-Random,0.2,sars_cov_2,0.2,peak_daily_incidence,39.03720000000001,42.700000000000074,36.20000000000001,1.1933695050193778,0.03996578189008447,0.09148418491484141,-0.01041173686701637,0.023371113956357107,"Peak daily incidence
+Random,0.2,sars_cov_2,0.2,peak_daily_incidence,39.03720000000001,36.905,40.932000000000016,1.1933695050193778,0.03996578189008447,0.002363052564564355,0.07735613914759248,0.023371113956357107,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
-Random,0.2,sars_cov_2,0.2,time_to_peak_infections,38.75,40,37,0.656599153958937,-0.01750966514761245,0.038461538461538464,-0.05405405405405406,0.018528902531931173,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
-Random,0.2,sars_cov_2,0.4,epidemic_final_size,0.8830512,0.89374,0.87198,0.00401399624782473,0.01642950988791584,0.021312244487634864,0.011433973305723804,0.0025654021802907507,"Final % of
+Random,0.2,sars_cov_2,0.2,time_to_peak_infections,38.75,37.725,39.775,0.656599153958937,-0.01750966514761245,-0.05263157894736842,0.01274748458292762,0.018528902531931173,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
+Random,0.2,sars_cov_2,0.4,epidemic_final_size,0.8830512,0.8771519999999999,0.889203,0.00401399624782473,0.01642950988791584,0.012357661227325952,0.02007830942644443,0.0025654021802907507,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
-Random,0.2,sars_cov_2,0.4,peak_daily_incidence,37.497600000000006,40.47999999999996,34.46000000000004,1.1494214338757849,0.07782237717983935,0.11610129001433278,0.026892430278883727,0.022845007991724824,"Peak daily incidence
+Random,0.2,sars_cov_2,0.4,peak_daily_incidence,37.497600000000006,36.059,39.279000000000025,1.1494214338757849,0.07782237717983935,0.03629637526652472,0.11040409748052521,0.022845007991724824,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
-Random,0.2,sars_cov_2,0.4,time_to_peak_infections,39.44,41,38,0.8609439527611061,-0.03566320974376791,0.02564102564102564,-0.09333333333333334,0.025203362621162743,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
-Random,0.2,sars_cov_2,0.6000000000000001,epidemic_final_size,0.8718772,0.88258,0.85808,0.004826094055935371,0.02887772709593924,0.03453745280700573,0.020404062953454708,0.0033731760986730115,"Final % of
+Random,0.2,sars_cov_2,0.4,time_to_peak_infections,39.44,38,41,0.8609439527611061,-0.03566320974376791,-0.07952631578947368,-0.005696202531645605,0.025203362621162743,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
+Random,0.2,sars_cov_2,0.6000000000000001,epidemic_final_size,0.8718772,0.864592,0.8795879999999999,0.004826094055935371,0.02887772709593924,0.02330718985446415,0.03338113013375453,0.0033731760986730115,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
-Random,0.2,sars_cov_2,0.6000000000000001,peak_daily_incidence,36.16,39.05999999999993,33.23999999999994,1.1810821741271118,0.1107305218838524,0.155757286192068,0.06077075098814141,0.023735697459718586,"Peak daily incidence
+Random,0.2,sars_cov_2,0.6000000000000001,peak_daily_incidence,36.16,34.48399999999998,38.011000000000045,1.1810821741271118,0.1107305218838524,0.06571866282865549,0.143531125421649,0.023735697459718586,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
-Random,0.2,sars_cov_2,0.6000000000000001,time_to_peak_infections,40.01,42.5,38.5,1.0075733629034929,-0.050545056392836414,0,-0.13333333333333333,0.0252935729897967,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
-Random,0.2,sars_cov_2,0.8,epidemic_final_size,0.8584828,0.87084,0.84114,0.005734033035930547,0.0437981832975605,0.052847066153401116,0.0342963527881207,0.004597358489357592,"Final % of
+Random,0.2,sars_cov_2,0.6000000000000001,time_to_peak_infections,40.01,38.5,41.775,1.0075733629034929,-0.050545056392836414,-0.09104251012145749,-0.012895437895437897,0.0252935729897967,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
+Random,0.2,sars_cov_2,0.8,epidemic_final_size,0.8584828,0.8490880000000001,0.867101,0.005734033035930547,0.0437981832975605,0.03672403606404112,0.05235748756384061,0.004597358489357592,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
-Random,0.2,sars_cov_2,0.8,peak_daily_incidence,34.5632,37.13999999999995,31.379999999999963,1.210574901374029,0.15002464667384283,0.19362745098039513,0.07688311688311603,0.024402770003160795,"Peak daily incidence
+Random,0.2,sars_cov_2,0.8,peak_daily_incidence,34.5632,32.935999999999915,36.476000000000056,1.210574901374029,0.15002464667384283,0.11140184467036954,0.18589942666029574,0.024402770003160795,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
-Random,0.2,sars_cov_2,0.8,time_to_peak_infections,40.57,43,38.5,0.8690247876974814,-0.0654187495945502,0,-0.14666666666666667,0.0287945775336404,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
-Random,0.2,sars_cov_2,1,epidemic_final_size,0.8417696,0.85552,0.81984,0.006982447077040641,0.062416340000281664,0.07623661971830979,0.049594006549728634,0.006069302097147813,"Final % of
+Random,0.2,sars_cov_2,0.8,time_to_peak_infections,40.57,39.5,42,0.8690247876974814,-0.0654187495945502,-0.10745945945945946,-0.012972334682860999,0.0287945775336404,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
+Random,0.2,sars_cov_2,1,epidemic_final_size,0.8417696,0.8300449999999999,0.851675,0.006982447077040641,0.062416340000281664,0.05304590784244838,0.07291350653179915,0.006069302097147813,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
-Random,0.2,sars_cov_2,1,peak_daily_incidence,33.14679999999999,35.83999999999998,29.819999999999958,1.169961520385896,0.18483431896542787,0.23428290766208246,0.11380504700643353,0.024388196912390196,"Peak daily incidence
+Random,0.2,sars_cov_2,1,peak_daily_incidence,33.14679999999999,31.42299999999998,34.919,1.169961520385896,0.18483431896542787,0.14617503617557281,0.22569053708439926,0.024388196912390196,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
-Random,0.2,sars_cov_2,1,time_to_peak_infections,41.04,43.5,39,1.0441283836926634,-0.07756729010274319,-0.02531645569620253,-0.16,0.025302058512321594,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
-Random,0.4,flu,0.2,epidemic_final_size,0.5712828,0.60322,0.53858,0.017253997825999394,0.06832537939476589,0.0984631761027211,0.046082651046891784,0.01155371431006429,"Final % of
+Random,0.2,sars_cov_2,1,time_to_peak_infections,41.04,39.5,42.775,1.0441283836926634,-0.07756729010274319,-0.11378022759601708,-0.038917004048583,0.025302058512321594,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
+Random,0.4,flu,0.2,epidemic_final_size,0.5712828,0.5460769999999999,0.60067,0.017253997825999394,0.06832537939476589,0.0510307825588132,0.0884118589628471,0.01155371431006429,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,20%
-Random,0.4,flu,0.2,peak_daily_incidence,15.694799999999997,18.620000000000083,13.100000000000001,1.4384504701594873,0.15376965238576182,0.2334754797441391,0.07638888888888788,0.03963830365022551,"Peak daily incidence
+Random,0.4,flu,0.2,peak_daily_incidence,15.694799999999997,13.569000000000026,18.226000000000006,1.4384504701594873,0.15376965238576182,0.09492281486213075,0.22412977537764922,0.03963830365022551,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,20%
-Random,0.4,flu,0.2,time_to_peak_infections,43.9,47,40,1.9561519910898788,-0.060251546181226,0.046511627906976744,-0.15,0.04717262034543296,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,20%
-Random,0.4,flu,0.4,epidemic_final_size,0.52314,0.5575,0.48206,0.018529089319780628,0.14686527462324583,0.1982236710797685,0.09918293236495689,0.017737200369429794,"Final % of
+Random,0.4,flu,0.2,time_to_peak_infections,43.9,41,46.775,1.9561519910898788,-0.060251546181226,-0.13769338959212377,0.01192062367115521,0.04717262034543296,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,20%
+Random,0.4,flu,0.4,epidemic_final_size,0.52314,0.49978,0.555309,0.018529089319780628,0.14686527462324583,0.12463149375876303,0.17734937838828052,0.017737200369429794,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,40%
-Random,0.4,flu,0.4,peak_daily_incidence,13.019199999999994,15.640000000000098,10.399999999999965,1.3017097704675304,0.29797007759512695,0.37383177570093273,0.21369294605809114,0.04419316145070891,"Peak daily incidence
+Random,0.4,flu,0.4,peak_daily_incidence,13.019199999999994,11.330000000000016,15.214999999999996,1.3017097704675304,0.29797007759512695,0.23167852239837033,0.370858971035647,0.04419316145070891,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,40%
-Random,0.4,flu,0.4,time_to_peak_infections,46.9,53,41.5,2.932923595378258,-0.13280154259369384,0.022222222222222223,-0.3125,0.07203907295959229,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,40%
-Random,0.4,flu,0.6000000000000001,epidemic_final_size,0.46867000000000003,0.5117,0.42204,0.02272919411915263,0.23581122074125724,0.2980506952298582,0.17044938719927372,0.026693115220392156,"Final % of
+Random,0.4,flu,0.4,time_to_peak_infections,46.9,42.225,51.775,2.932923595378258,-0.13280154259369384,-0.23654677369558508,-0.011817035584197257,0.07203907295959229,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,40%
+Random,0.4,flu,0.6000000000000001,epidemic_final_size,0.46867000000000003,0.432892,0.505315,0.02272919411915263,0.23581122074125724,0.20003132684883346,0.2823437968915166,0.026693115220392156,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,60%
-Random,0.4,flu,0.6000000000000001,peak_daily_incidence,10.499200000000007,14.020000000000032,8.079999999999977,1.333327646246384,0.43425863649516405,0.5241460541813912,0.3059405940594042,0.05146875105725926,"Peak daily incidence
+Random,0.4,flu,0.6000000000000001,peak_daily_incidence,10.499200000000007,8.915999999999986,12.924000000000046,1.333327646246384,0.43425863649516405,0.3365536481158041,0.513095993964047,0.05146875105725926,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,60%
-Random,0.4,flu,0.6000000000000001,time_to_peak_infections,48.8,53,43.5,2.5515101570702505,-0.17848100360569025,-0.08433734939759036,-0.2962962962962963,0.05997976751886038,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,60%
-Random,0.4,flu,0.8,epidemic_final_size,0.4136836,0.47726,0.34958,0.028061342336286866,0.3256809517588853,0.4143039340724026,0.23318850917579934,0.035726170422727146,"Final % of
+Random,0.4,flu,0.6000000000000001,time_to_peak_infections,48.8,44.45,52.5,2.5515101570702505,-0.17848100360569025,-0.2808716346868957,-0.09566714490674319,0.05997976751886038,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,60%
+Random,0.4,flu,0.8,epidemic_final_size,0.4136836,0.372757,0.45976300000000003,0.028061342336286866,0.3256809517588853,0.27107663686041683,0.3821280608574399,0.035726170422727146,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,80%
-Random,0.4,flu,0.8,peak_daily_incidence,8.742399999999996,13.00000000000001,6.120000000000014,1.5067285280178664,0.5298093845304334,0.6506024096385584,0.35643564356435575,0.06266579351715633,"Peak daily incidence
+Random,0.4,flu,0.8,peak_daily_incidence,8.742399999999996,6.559999999999972,11.466000000000008,1.5067285280178664,0.5298093845304334,0.4274627390249,0.6251826434731257,0.06266579351715633,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,80%
-Random,0.4,flu,0.8,time_to_peak_infections,50.54,59,42.5,3.704437493447169,-0.22104101875297583,-0.0625,-0.4625,0.09550678982589625,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,80%
-Random,0.4,flu,1,epidemic_final_size,0.3645648,0.43504,0.29078,0.02823203002525569,0.4056992229219959,0.5057115659209901,0.2947279683548409,0.039339334681541355,"Final % of
+Random,0.4,flu,0.8,time_to_peak_infections,50.54,46,58.275,3.704437493447169,-0.22104101875297583,-0.4072523861680488,-0.09768406961178051,0.09550678982589625,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,80%
+Random,0.4,flu,1,epidemic_final_size,0.3645648,0.323539,0.408907,0.02823203002525569,0.4056992229219959,0.35402175246487144,0.475299455990484,0.039339334681541355,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,100%
-Random,0.4,flu,1,peak_daily_incidence,7.321200000000004,10.91999999999993,4.8399999999999554,1.2734103976394682,0.6059593998928132,0.7349397590361478,0.4594059405940627,0.054985366216669516,"Peak daily incidence
+Random,0.4,flu,1,peak_daily_incidence,7.321200000000004,5.726999999999954,9.342000000000017,1.2734103976394682,0.6059593998928132,0.5261854583772391,0.6802249648657486,0.054985366216669516,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,100%
-Random,0.4,flu,1,time_to_peak_infections,51.68,64,44,4.259155804060859,-0.2477538790233449,-0.056179775280898875,-0.4883720930232558,0.0967938930926247,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,100%
-Random,0.4,sars_cov_2,0.2,epidemic_final_size,0.8847328,0.89798,0.87286,0.004287385883529234,0.014557305880461436,0.02099270592421278,0.007098628925254292,0.0027751530367720293,"Final % of
+Random,0.4,flu,1,time_to_peak_infections,51.68,47,58.5,4.259155804060859,-0.2477538790233449,-0.4431170886075949,-0.11009136212624596,0.0967938930926247,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,100%
+Random,0.4,sars_cov_2,0.2,epidemic_final_size,0.8847328,0.8783110000000001,0.8908510000000001,0.004287385883529234,0.014557305880461436,0.01045647704983229,0.018600887595385918,0.0027751530367720293,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
-Random,0.4,sars_cov_2,0.2,peak_daily_incidence,37.740399999999994,40.220000000000034,34.60000000000002,1.1549749710160178,0.07189304681807901,0.11530912659469911,0.009538152610443083,0.021198827218566595,"Peak daily incidence
+Random,0.4,sars_cov_2,0.2,peak_daily_incidence,37.740399999999994,36.016,39.77299999999997,1.1549749710160178,0.07189304681807901,0.039544645653243005,0.10394569198916903,0.021198827218566595,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
-Random,0.4,sars_cov_2,0.2,time_to_peak_infections,39.58,41.5,37,0.8351951989853408,-0.039207530473406194,0,-0.08,0.01807099889094062,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
-Random,0.4,sars_cov_2,0.4,epidemic_final_size,0.8662432,0.87474,0.85192,0.004929434061154006,0.03515213648824482,0.046102767503008124,0.028877534943392846,0.0038269943709079743,"Final % of
+Random,0.4,sars_cov_2,0.2,time_to_peak_infections,39.58,38.5,40.775,0.8351951989853408,-0.039207530473406194,-0.06666666666666667,-0.012895437895437897,0.01807099889094062,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
+Random,0.4,sars_cov_2,0.4,epidemic_final_size,0.8662432,0.8571070000000001,0.873634,0.004929434061154006,0.03515213648824482,0.030170602163181987,0.0422527602647884,0.0038269943709079743,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
-Random,0.4,sars_cov_2,0.4,peak_daily_incidence,34.6328,36.77999999999992,31.16000000000002,1.1939354236801802,0.14839705305878118,0.19460784313725613,0.1064257028112456,0.02054867295865121,"Peak daily incidence
+Random,0.4,sars_cov_2,0.4,peak_daily_incidence,34.6328,32.914,36.38000000000008,1.1939354236801802,0.14839705305878118,0.1135685979486313,0.18852681688505174,0.02054867295865121,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
-Random,0.4,sars_cov_2,0.4,time_to_peak_infections,41.01,43.5,39,0.9555957645919761,-0.07683061417608797,-0.02531645569620253,-0.14473684210526316,0.025089318448652243,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
-Random,0.4,sars_cov_2,0.6000000000000001,epidemic_final_size,0.8408576,0.85248,0.81972,0.005975052406908764,0.06343183525822477,0.07637183098591545,0.0543541009813935,0.004607621685742083,"Final % of
+Random,0.4,sars_cov_2,0.4,time_to_peak_infections,41.01,39.5,42.775,0.9555957645919761,-0.07683061417608797,-0.10745945945945946,-0.03919172932330827,0.025089318448652243,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
+Random,0.4,sars_cov_2,0.6000000000000001,epidemic_final_size,0.8408576,0.832774,0.8506770000000001,0.005975052406908764,0.06343183525822477,0.057244799422106876,0.07084054609312827,0.004607621685742083,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
-Random,0.4,sars_cov_2,0.6000000000000001,peak_daily_incidence,31.4256,33.819999999999965,28.46000000000004,1.1443279107611266,0.22721737433924913,0.26519607843137344,0.17810292633702987,0.02232799634765559,"Peak daily incidence
+Random,0.4,sars_cov_2,0.6000000000000001,peak_daily_incidence,31.4256,29.808999999999997,33.218,1.1443279107611266,0.22721737433924913,0.19358540575543343,0.2629163621970514,0.02232799634765559,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
-Random,0.4,sars_cov_2,0.6000000000000001,time_to_peak_infections,42.22,45,40,1.1524596588627836,-0.10853675096499514,-0.05063291139240506,-0.16883116883116883,0.027651230085048314,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
-Random,0.4,sars_cov_2,0.8,epidemic_final_size,0.8064944000000001,0.82128,0.78562,0.007331400779370548,0.10170790300026607,0.11802757632733459,0.09063457524756877,0.006539613133251692,"Final % of
+Random,0.4,sars_cov_2,0.6000000000000001,time_to_peak_infections,42.22,40.5,44,1.1524596588627836,-0.10853675096499514,-0.1457982456140351,-0.06531954887218044,0.027651230085048314,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
+Random,0.4,sars_cov_2,0.8,epidemic_final_size,0.8064944000000001,0.7943560000000001,0.81858,0.007331400779370548,0.10170790300026607,0.09333264106966443,0.11338521443876043,0.006539613133251692,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
-Random,0.4,sars_cov_2,0.8,peak_daily_incidence,28.24439999999999,31.66000000000002,24.820000000000064,1.3242867313911977,0.3054179912757646,0.3598039215686276,0.23644578313252987,0.029393187224143184,"Peak daily incidence
+Random,0.4,sars_cov_2,0.8,peak_daily_incidence,28.24439999999999,26.372000000000035,30.68200000000004,1.3242867313911977,0.3054179912757646,0.24791105602511804,0.35020066889632273,0.029393187224143184,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
-Random,0.4,sars_cov_2,0.8,time_to_peak_infections,43.76,46.5,41,1.3218725123004527,-0.1489721889713329,-0.0759493670886076,-0.24,0.032422483971688565,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
-Random,0.4,sars_cov_2,1,epidemic_final_size,0.7621948,0.78284,0.7363,0.009434095187139044,0.1510484840888048,0.1775573576391216,0.13386473644477997,0.00955905209858872,"Final % of
+Random,0.4,sars_cov_2,0.8,time_to_peak_infections,43.76,42,46.275,1.3218725123004527,-0.1489721889713329,-0.20929596719070404,-0.10451127819548872,0.032422483971688565,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
+Random,0.4,sars_cov_2,1,epidemic_final_size,0.7621948,0.748837,0.775047,0.009434095187139044,0.1510484840888048,0.13728471581032267,0.16588899766099882,0.00955905209858872,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
-Random,0.4,sars_cov_2,1,peak_daily_incidence,25.507200000000005,29.299999999999994,22.460000000000036,1.3015642707989543,0.37280365561669987,0.4223880597014943,0.28765060240963936,0.027878410642223215,"Peak daily incidence
+Random,0.4,sars_cov_2,1,peak_daily_incidence,25.507200000000005,23.399999999999938,27.481000000000027,1.3015642707989543,0.37280365561669987,0.32586134999643446,0.41413518823678475,0.027878410642223215,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
-Random,0.4,sars_cov_2,1,time_to_peak_infections,44.7,48.5,42,1.6193977212506623,-0.1736666377811167,-0.08860759493670886,-0.29333333333333333,0.041062075598930235,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
-Random,0.6000000000000001,flu,0.2,epidemic_final_size,0.5480536,0.58442,0.51926,0.017154511961960942,0.1062016077690628,0.1454629112301573,0.07750347266068935,0.013844779785040954,"Final % of
+Random,0.4,sars_cov_2,1,time_to_peak_infections,44.7,42.225,47.275,1.6193977212506623,-0.1736666377811167,-0.23897858897858898,-0.1175751879699248,0.041062075598930235,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
+Random,0.6000000000000001,flu,0.2,epidemic_final_size,0.5480536,0.521176,0.573607,0.017154511961960942,0.1062016077690628,0.08355401900424593,0.13013219927835076,0.013844779785040954,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,20%
-Random,0.6000000000000001,flu,0.2,peak_daily_incidence,14.1516,16.41999999999999,11.459999999999916,1.2716185411850889,0.2365115922553577,0.3421354764638392,0.125267665952891,0.043299611106538446,"Peak daily incidence
+Random,0.6000000000000001,flu,0.2,peak_daily_incidence,14.1516,12.12800000000004,16.189999999999973,1.2716185411850889,0.2365115922553577,0.17219971499755057,0.29691262214296704,0.043299611106538446,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,20%
-Random,0.6000000000000001,flu,0.2,time_to_peak_infections,45.63,51,40,2.512844554504326,-0.10228562114524742,0.02247191011235955,-0.2125,0.0647747343865972,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,20%
-Random,0.6000000000000001,flu,0.4,epidemic_final_size,0.467618,0.50532,0.42026,0.02120722566504547,0.2375398325491197,0.2874533740250932,0.1949289929317166,0.02274104634876946,"Final % of
+Random,0.6000000000000001,flu,0.2,time_to_peak_infections,45.63,41.225,49,2.512844554504326,-0.10228562114524742,-0.18317715305667112,0.006111111111111079,0.0647747343865972,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,20%
+Random,0.6000000000000001,flu,0.4,epidemic_final_size,0.467618,0.43743299999999996,0.498203,0.02120722566504547,0.2375398325491197,0.1999423999334127,0.2827009678076008,0.02274104634876946,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,40%
-Random,0.6000000000000001,flu,0.4,peak_daily_incidence,10.116000000000001,12.819999999999943,7.500000000000062,1.1707872809109368,0.4548949836872631,0.5786516853932558,0.3640873015873065,0.0415808832052551,"Peak daily incidence
+Random,0.6000000000000001,flu,0.4,peak_daily_incidence,10.116000000000001,8.419999999999984,12.069000000000006,1.1707872809109368,0.4548949836872631,0.3855002235548145,0.5153928161390847,0.0415808832052551,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,40%
-Random,0.6000000000000001,flu,0.4,time_to_peak_infections,49.6,56,43.5,2.897923253585828,-0.19784445301713294,-0.05952380952380952,-0.38271604938271603,0.06904464080003755,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,40%
-Random,0.6000000000000001,flu,0.6000000000000001,epidemic_final_size,0.3697148,0.4294,0.31558,0.026840439733007804,0.3973769188583901,0.4814145331449041,0.3038713442707996,0.03528883653617015,"Final % of
+Random,0.6000000000000001,flu,0.4,time_to_peak_infections,49.6,45.225,54.275,2.897923253585828,-0.19784445301713294,-0.3109414556962025,-0.0985176661702992,0.06904464080003755,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,40%
+Random,0.6000000000000001,flu,0.6000000000000001,epidemic_final_size,0.3697148,0.32793300000000003,0.409733,0.026840439733007804,0.3973769188583901,0.3479181141751946,0.4529677209970676,0.03528883653617015,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,60%
-Random,0.6000000000000001,flu,0.6000000000000001,peak_daily_incidence,6.697600000000006,10.279999999999955,4.5399999999999885,1.2243024836324374,0.6398545854785723,0.7449438202247203,0.4910891089108932,0.051716180266499504,"Peak daily incidence
+Random,0.6000000000000001,flu,0.6000000000000001,peak_daily_incidence,6.697600000000006,5.011999999999989,8.84299999999995,1.2243024836324374,0.6398545854785723,0.5461051763084444,0.7183651982484259,0.051716180266499504,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,60%
-Random,0.6000000000000001,flu,0.6000000000000001,time_to_peak_infections,54.31,68,45,6.0321333417839185,-0.31094281934699525,-0.10112359550561797,-0.6144578313253012,0.1391446910440029,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,60%
-Random,0.6000000000000001,flu,0.8,epidemic_final_size,0.2733228,0.34544,0.21206,0.03261884343599633,0.5546957830485604,0.6404543913190912,0.4399844368069516,0.047690507629248216,"Final % of
+Random,0.6000000000000001,flu,0.6000000000000001,time_to_peak_infections,54.31,46.175,65.6,6.0321333417839185,-0.31094281934699525,-0.5800435729847494,-0.13222383720930236,0.1391446910440029,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,60%
+Random,0.6000000000000001,flu,0.8,epidemic_final_size,0.2733228,0.223609,0.323577,0.03261884343599633,0.5546957830485604,0.482046291038298,0.6270912611191695,0.047690507629248216,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,80%
-Random,0.6000000000000001,flu,0.8,peak_daily_incidence,4.501999999999999,7.600000000000051,2.5800000000000267,1.1046931423592403,0.7584794323523215,0.8518943742824324,0.6237623762376211,0.04967142804160114,"Peak daily incidence
+Random,0.6000000000000001,flu,0.8,peak_daily_incidence,4.501999999999999,3.0540000000000065,6.262000000000045,1.1046931423592403,0.7584794323523215,0.684033876284196,0.8269691537461596,0.04967142804160114,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,80%
-Random,0.6000000000000001,flu,0.8,time_to_peak_infections,54.44,70.5,43.5,5.735354018217681,-0.3157449837566355,0.03333333333333333,-0.6987951807228916,0.14557765252951912,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,80%
-Random,0.6000000000000001,flu,1,epidemic_final_size,0.2031084,0.29408,0.13718,0.034782332622954965,0.6691398497660013,0.7745752128044172,0.5232475196161079,0.05348834241802466,"Final % of
+Random,0.6000000000000001,flu,0.8,time_to_peak_infections,54.44,45.225,62.775,5.735354018217681,-0.3157449837566355,-0.5165277777777778,-0.057061667102168805,0.14557765252951912,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,80%
+Random,0.6000000000000001,flu,1,epidemic_final_size,0.2031084,0.14693,0.25690199999999996,0.034782332622954965,0.6691398497660013,0.5955808569470014,0.7607078175878319,0.05348834241802466,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,100%
-Random,0.6000000000000001,flu,1,peak_daily_incidence,3.1591999999999953,6.199999999999983,1.5999999999999348,0.9565069102665988,0.8305376561866535,0.9130434782608721,0.6930693069306938,0.045163473428896615,"Peak daily incidence
+Random,0.6000000000000001,flu,1,peak_daily_incidence,3.1591999999999953,1.7649999999999888,4.797000000000011,0.9565069102665988,0.8305376561866535,0.7558366819970652,0.9057208609719795,0.045163473428896615,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,100%
-Random,0.6000000000000001,flu,1,time_to_peak_infections,53.29,71,41,7.13791972210277,-0.2872002351965723,0.0449438202247191,-0.6904761904761905,0.17176102347920041,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,100%
-Random,0.6000000000000001,sars_cov_2,0.2,epidemic_final_size,0.8767644,0.88706,0.86342,0.004320225409841105,0.023433093123272047,0.029234814385667857,0.017871069813044604,0.002769950140834886,"Final % of
+Random,0.6000000000000001,flu,1,time_to_peak_infections,53.29,42.725,67.775,7.13791972210277,-0.2872002351965723,-0.5726453488372093,-0.03627465410656462,0.17176102347920041,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,100%
+Random,0.6000000000000001,sars_cov_2,0.2,epidemic_final_size,0.8767644,0.8705149999999999,0.882425,0.004320225409841105,0.023433093123272047,0.01896648853733019,0.027735338297974022,0.002769950140834886,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
-Random,0.6000000000000001,sars_cov_2,0.2,peak_daily_incidence,36.278400000000005,38.880000000000024,33.240000000000045,1.1025006085425648,0.10777794137345795,0.15231143552311527,0.061254980079681866,0.02300475861571248,"Peak daily incidence
+Random,0.6000000000000001,sars_cov_2,0.2,peak_daily_incidence,36.278400000000005,34.807,37.99199999999995,1.1025006085425648,0.10777794137345795,0.06786360749444258,0.14383474613026132,0.02300475861571248,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
-Random,0.6000000000000001,sars_cov_2,0.2,time_to_peak_infections,40.2,42.5,38.5,0.9422075684480656,-0.05561016308632418,0,-0.11842105263157894,0.026808063375737705,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
-Random,0.6000000000000001,sars_cov_2,0.4,epidemic_final_size,0.8471772,0.85874,0.83252,0.005153888185493683,0.05638983558659402,0.06506780680072154,0.04664949598117152,0.003923537230653461,"Final % of
+Random,0.6000000000000001,sars_cov_2,0.2,time_to_peak_infections,40.2,38.5,41.5,0.9422075684480656,-0.05561016308632418,-0.09402702702702703,-0.018629247168554332,0.026808063375737705,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
+Random,0.6000000000000001,sars_cov_2,0.4,epidemic_final_size,0.8471772,0.839745,0.8548819999999999,0.005153888185493683,0.05638983558659402,0.05027562645935153,0.06383663777362472,0.003923537230653461,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
-Random,0.6000000000000001,sars_cov_2,0.4,peak_daily_incidence,31.4732,34.70000000000007,29.919999999999945,0.9416668677382329,0.22592017518210958,0.26116838487972566,0.16397578203834157,0.02077093449836122,"Peak daily incidence
+Random,0.6000000000000001,sars_cov_2,0.4,peak_daily_incidence,31.4732,30.168999999999976,32.90799999999999,0.9416668677382329,0.22592017518210958,0.19138406214499537,0.25827452784241567,0.02077093449836122,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
-Random,0.6000000000000001,sars_cov_2,0.4,time_to_peak_infections,42.93,46,41,1.083315018160197,-0.12728045028225912,-0.06329113924050633,-0.21052631578947367,0.029856714599422216,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
-Random,0.6000000000000001,sars_cov_2,0.6000000000000001,epidemic_final_size,0.80236,0.81806,0.78164,0.007287770018101196,0.10631325670885095,0.12365122981033433,0.09546660769570983,0.006444030080734309,"Final % of
+Random,0.6000000000000001,sars_cov_2,0.4,time_to_peak_infections,42.93,41.225,44.5,1.083315018160197,-0.12728045028225912,-0.178,-0.08911879259980526,0.029856714599422216,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
+Random,0.6000000000000001,sars_cov_2,0.6000000000000001,epidemic_final_size,0.80236,0.790429,0.813396,0.007287770018101196,0.10631325670885095,0.0971741870859281,0.11776074068778147,0.006444030080734309,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
-Random,0.6000000000000001,sars_cov_2,0.6000000000000001,peak_daily_incidence,26.591199999999997,28.820000000000068,23.700000000000053,1.094633738018398,0.34604448523190484,0.3892420537897317,0.27774936061381,0.024357935153160887,"Peak daily incidence
+Random,0.6000000000000001,sars_cov_2,0.6000000000000001,peak_daily_incidence,26.591199999999997,24.94700000000003,28.159000000000013,1.094633738018398,0.34604448523190484,0.3023796616355705,0.3838441357147955,0.024357935153160887,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
-Random,0.6000000000000001,sars_cov_2,0.6000000000000001,time_to_peak_infections,45.37,48,41,1.3843513179206253,-0.1912326937569543,-0.1232876712328767,-0.28,0.03382268045883987,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
-Random,0.6000000000000001,sars_cov_2,0.8,epidemic_final_size,0.7366948,0.7568,0.71352,0.009537263381931232,0.17945507759410617,0.20546968954612257,0.16154599697212577,0.009379435317647766,"Final % of
+Random,0.6000000000000001,sars_cov_2,0.6000000000000001,time_to_peak_infections,45.37,43.224999999999994,47.775,1.3843513179206253,-0.1912326937569543,-0.24675324675324675,-0.1384649122807018,0.03382268045883987,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
+Random,0.6000000000000001,sars_cov_2,0.8,epidemic_final_size,0.7366948,0.7219340000000001,0.752642,0.009537263381931232,0.17945507759410617,0.1659041714767019,0.19437226691279233,0.009379435317647766,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
-Random,0.6000000000000001,sars_cov_2,0.8,peak_daily_incidence,21.683600000000002,24.019999999999932,19.299999999999983,1.0890152076297996,0.46670067155099515,0.520079325731285,0.39708835341365617,0.025823272139220223,"Peak daily incidence
+Random,0.6000000000000001,sars_cov_2,0.8,peak_daily_incidence,21.683600000000002,19.91900000000002,23.35699999999998,1.0890152076297996,0.46670067155099515,0.4322618350128893,0.5108226899351963,0.025823272139220223,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
-Random,0.6000000000000001,sars_cov_2,0.8,time_to_peak_infections,48.18,55,43,2.149418526020468,-0.26493462162055886,-0.13157894736842105,-0.3924050632911392,0.052456480838337594,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
-Random,0.6000000000000001,sars_cov_2,1,epidemic_final_size,0.6452784,0.67204,0.60262,0.014764353564015766,0.28127649665295473,0.32896084806912823,0.2554953594742218,0.01584345330337854,"Final % of
+Random,0.6000000000000001,sars_cov_2,0.8,time_to_peak_infections,48.18,44.675,50.5,2.149418526020468,-0.26493462162055886,-0.33571428571428574,-0.190968841285297,0.052456480838337594,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
+Random,0.6000000000000001,sars_cov_2,1,epidemic_final_size,0.6452784,0.6203179999999999,0.664903,0.014764353564015766,0.28127649665295473,0.2603113305463912,0.30851330356433304,0.01584345330337854,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
-Random,0.6000000000000001,sars_cov_2,1,peak_daily_incidence,17.279200000000003,20.10000000000001,14.619999999999965,1.2636711016167326,0.5750357376138744,0.6448730009407337,0.5209723546234506,0.030289079329095726,"Peak daily incidence
+Random,0.6000000000000001,sars_cov_2,1,peak_daily_incidence,17.279200000000003,15.180999999999983,19.100999999999996,1.2636711016167326,0.5750357376138744,0.5284478338887454,0.6231874780022171,0.030289079329095726,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
-Random,0.6000000000000001,sars_cov_2,1,time_to_peak_infections,50.18,55,45,2.260485770441245,-0.3174122244967216,-0.2,-0.4533333333333333,0.054977907171081385,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
-Random,0.8,flu,0.2,epidemic_final_size,0.52385,0.55568,0.4862,0.01756285842106482,0.14571293996867918,0.1841860155678265,0.11536843467848941,0.014624023929542755,"Final % of
+Random,0.6000000000000001,sars_cov_2,1,time_to_peak_infections,50.18,47,53.775,2.260485770441245,-0.3174122244967216,-0.4157142857142857,-0.2412220620043259,0.054977907171081385,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
+Random,0.8,flu,0.2,epidemic_final_size,0.52385,0.497235,0.549883,0.01756285842106482,0.14571293996867918,0.1270488985265526,0.17712698570105817,0.014624023929542755,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,20%
-Random,0.8,flu,0.2,peak_daily_incidence,12.74079999999998,14.779999999999905,10.399999999999965,1.1050308703786498,0.31265878594773766,0.4029850746268674,0.2527918781725931,0.03474369074319096,"Peak daily incidence
+Random,0.8,flu,0.2,peak_daily_incidence,12.74079999999998,10.873999999999945,14.299000000000028,1.1050308703786498,0.31265878594773766,0.26141690884062785,0.3743854152358193,0.03474369074319096,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,20%
-Random,0.8,flu,0.2,time_to_peak_infections,47.45,54.5,42,3.007219205002984,-0.14576802729004557,-0.02247191011235955,-0.3170731707317073,0.06873255370474303,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,20%
-Random,0.8,flu,0.4,epidemic_final_size,0.4011084,0.4405,0.34594,0.023307939994248968,0.3461617962745578,0.4134621905730756,0.2843638971283289,0.026764041358118787,"Final % of
+Random,0.8,flu,0.2,time_to_peak_infections,47.45,42.95,52.824999999999996,3.007219205002984,-0.14576802729004557,-0.2624776386404293,-0.046757865937072506,0.06873255370474303,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,20%
+Random,0.8,flu,0.4,epidemic_final_size,0.4011084,0.366513,0.439046,0.023307939994248968,0.3461617962745578,0.3047698572897677,0.38499073941299133,0.026764041358118787,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,40%
-Random,0.8,flu,0.4,peak_daily_incidence,7.403600000000006,9.780000000000012,5.48000000000004,1.1057526017724408,0.6017517186852392,0.6854190585533845,0.5148809523809534,0.042509646556127025,"Peak daily incidence
+Random,0.8,flu,0.4,peak_daily_incidence,7.403600000000006,5.755999999999995,9.26700000000003,1.1057526017724408,0.6017517186852392,0.5315900963850474,0.6710787841931232,0.042509646556127025,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,40%
-Random,0.8,flu,0.4,time_to_peak_infections,53.77,64.5,46.5,4.149268438101899,-0.29838160384421114,-0.12790697674418605,-0.4875,0.0963777712039773,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,40%
-Random,0.8,flu,0.6000000000000001,epidemic_final_size,0.2493724,0.30322,0.16672,0.02794842506314451,0.5937634978101382,0.7173279077653442,0.5058183122005281,0.03995561181056229,"Final % of
+Random,0.8,flu,0.4,time_to_peak_infections,53.77,47.95,60.87499999999999,4.149268438101899,-0.29838160384421114,-0.45790849673202616,-0.1432214587737844,0.0963777712039773,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,40%
+Random,0.8,flu,0.6000000000000001,epidemic_final_size,0.2493724,0.214034,0.299407,0.02794842506314451,0.5937634978101382,0.5214744297790354,0.6460380104709254,0.03995561181056229,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,60%
-Random,0.8,flu,0.6000000000000001,peak_daily_incidence,3.5543999999999887,5.44,1.8200000000000438,0.7955697740023258,0.8089271788141859,0.895522388059699,0.720302375809937,0.036776208837337045,"Peak daily incidence
+Random,0.8,flu,0.6000000000000001,peak_daily_incidence,3.5543999999999887,2.4280000000000577,5.256999999999978,0.7955697740023258,0.8089271788141859,0.7331311881188124,0.8602306716757162,0.036776208837337045,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,60%
-Random,0.8,flu,0.6000000000000001,time_to_peak_infections,56.46,72.5,45.5,6.372645623671379,-0.3639893544062866,-0.06818181818181818,-0.775,0.15745601845916224,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,60%
-Random,0.8,flu,0.8,epidemic_final_size,0.1242832,0.19128,0.06058,0.029982995550879864,0.797737265559604,0.8999140893470791,0.6882558101633038,0.04681677547159044,"Final % of
+Random,0.8,flu,0.6000000000000001,time_to_peak_infections,56.46,47.45,69.19999999999999,6.372645623671379,-0.3639893544062866,-0.6490277777777778,-0.15052325581395348,0.15745601845916224,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,60%
+Random,0.8,flu,0.8,epidemic_final_size,0.1242832,0.084232,0.17916699999999997,0.029982995550879864,0.797737265559604,0.7137493996017134,0.8609103175049544,0.04681677547159044,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,80%
-Random,0.8,flu,0.8,peak_daily_incidence,1.8052000000000112,3.5000000000000586,1.1999999999999789,0.5401558354129166,0.9030752234217172,0.9385633270321325,0.8263888888888866,0.02575321770065742,"Peak daily incidence
+Random,0.8,flu,0.8,peak_daily_incidence,1.8052000000000112,1.2490000000000279,2.742999999999956,0.5401558354129166,0.9030752234217172,0.8589537668669696,0.9296019006853693,0.02575321770065742,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,80%
-Random,0.8,flu,0.8,time_to_peak_infections,34.08,68,4,23.24697917614946,0.17093636755060876,0.9111111111111111,-0.7,0.5682634506542151,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,80%
-Random,0.8,flu,1,epidemic_final_size,0.0663488,0.1362,0.02888,0.025567169369154267,0.8920527839520003,0.9520488809191738,0.7780240555428796,0.04068897252746194,"Final % of
+Random,0.8,flu,0.8,time_to_peak_infections,34.08,4,63.324999999999996,23.24697917614946,0.17093636755060876,-0.5069950389794472,0.9090909090909091,0.5682634506542151,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,80%
+Random,0.8,flu,1,epidemic_final_size,0.0663488,0.031969000000000004,0.12057499999999999,0.025567169369154267,0.8920527839520003,0.806410602238319,0.946711857518258,0.04068897252746194,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,100%
-Random,0.8,flu,1,peak_daily_incidence,1.1992000000000003,2.2599999999999287,0.8200000000000429,0.3241304851885478,0.9354274963961681,0.9584120982986772,0.8873096446700511,0.015576510389176054,"Peak daily incidence
+Random,0.8,flu,1,peak_daily_incidence,1.1992000000000003,0.8890000000000009,1.9690000000000087,0.3241304851885478,0.9354274963961681,0.8992187765541618,0.9534587328666376,0.015576510389176054,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,100%
-Random,0.8,flu,1,time_to_peak_infections,9.1,52.5,4,14.02403185206577,0.7772186960023572,0.9111111111111111,-0.2716049382716049,0.3466496152826848,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,100%
-Random,0.8,sars_cov_2,0.2,epidemic_final_size,0.86961,0.8794,0.85412,0.0045317478720147426,0.031401952533943046,0.03761126760563376,0.024718496254093524,0.0031863031076277194,"Final % of
+Random,0.8,flu,1,time_to_peak_infections,9.1,4,48.55,14.02403185206577,0.7772186960023572,-0.20931650595575724,0.9096527068437181,0.3466496152826848,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,100%
+Random,0.8,sars_cov_2,0.2,epidemic_final_size,0.86961,0.862544,0.8758170000000001,0.0045317478720147426,0.031401952533943046,0.026143818044445738,0.036636136982995254,0.0031863031076277194,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
-Random,0.8,sars_cov_2,0.2,peak_daily_incidence,34.77159999999999,37.46000000000005,31.619999999999983,1.144121372182905,0.14486971482383257,0.18872549019607926,0.08534136546184916,0.023360220076739137,"Peak daily incidence
+Random,0.8,sars_cov_2,0.2,peak_daily_incidence,34.77159999999999,33.109,36.52799999999995,1.144121372182905,0.14486971482383257,0.11024863928748241,0.1802636065392474,0.023360220076739137,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
-Random,0.8,sars_cov_2,0.2,time_to_peak_infections,41.23,43.5,39.5,0.9103150385376234,-0.08258063659246614,-0.02564102564102564,-0.14473684210526316,0.02260042243505661,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
-Random,0.8,sars_cov_2,0.4,epidemic_final_size,0.825356,0.8376,0.80842,0.005377715166142889,0.0806957929855345,0.09141113857527786,0.07351799693952221,0.004193276761340157,"Final % of
+Random,0.8,sars_cov_2,0.2,time_to_peak_infections,41.23,40,42.5,0.9103150385376234,-0.08258063659246614,-0.10666666666666667,-0.04450549450549454,0.02260042243505661,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
+Random,0.8,sars_cov_2,0.4,epidemic_final_size,0.825356,0.817048,0.833768,0.005377715166142889,0.0806957929855345,0.07407518090966977,0.0878872918280457,0.004193276761340157,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
-Random,0.8,sars_cov_2,0.4,peak_daily_incidence,28.322399999999995,30.099999999999905,27.000000000000025,0.7593621383390562,0.30339295806139716,0.3366858237547909,0.27371695178849426,0.017144417680610577,"Peak daily incidence
+Random,0.8,sars_cov_2,0.4,peak_daily_incidence,28.322399999999995,27.23599999999999,29.360000000000007,0.7593621383390562,0.30339295806139716,0.2795409900471436,0.332030347866204,0.017144417680610577,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
-Random,0.8,sars_cov_2,0.4,time_to_peak_infections,45.2,47.5,42,1.1866605518454394,-0.18683410747442214,-0.11538461538461539,-0.25,0.03052693791490817,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
-Random,0.8,sars_cov_2,0.6000000000000001,epidemic_final_size,0.754438,0.77274,0.72854,0.007335674363502443,0.15969036494128436,0.17910985915492958,0.14557717823971694,0.006670714937877851,"Final % of
+Random,0.8,sars_cov_2,0.4,time_to_peak_infections,45.2,43.5,47,1.1866605518454394,-0.18683410747442214,-0.23857894736842106,-0.1331710483609218,0.03052693791490817,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
+Random,0.8,sars_cov_2,0.6000000000000001,epidemic_final_size,0.754438,0.7432559999999999,0.7640530000000001,0.007335674363502443,0.15969036494128436,0.14929797761661961,0.16998140242763426,0.006670714937877851,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
-Random,0.8,sars_cov_2,0.6000000000000001,peak_daily_incidence,21.337200000000006,23.660000000000014,19.759999999999998,0.832051901834815,0.4752646321127029,0.5077294685990321,0.4372795969773295,0.01784663072557165,"Peak daily incidence
+Random,0.8,sars_cov_2,0.6000000000000001,peak_daily_incidence,21.337200000000006,20.005000000000035,22.493999999999996,0.832051901834815,0.4752646321127029,0.44077610541125384,0.5032227157693713,0.01784663072557165,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
-Random,0.8,sars_cov_2,0.6000000000000001,time_to_peak_infections,50.37,54.5,45,1.6531046857476441,-0.3226069484153337,-0.21621621621621623,-0.4533333333333333,0.04377141861937481,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
-Random,0.8,sars_cov_2,0.8,epidemic_final_size,0.6331664,0.65798,0.60364,0.010817111493426726,0.2947656169199521,0.32686560506713064,0.2704749564362629,0.011362235116282027,"Final % of
+Random,0.8,sars_cov_2,0.6000000000000001,time_to_peak_infections,50.37,48.225,52.775,1.6531046857476441,-0.3226069484153337,-0.38437719298245615,-0.258316464237517,0.04377141861937481,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
+Random,0.8,sars_cov_2,0.8,epidemic_final_size,0.6331664,0.616688,0.648868,0.010817111493426726,0.2947656169199521,0.27773664255756075,0.3132095222520909,0.011362235116282027,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
-Random,0.8,sars_cov_2,0.8,peak_daily_incidence,14.113600000000002,15.39999999999997,12.699999999999934,0.6557804510657409,0.6528476240662558,0.6930076628352505,0.6190239043824703,0.016116237036625455,"Peak daily incidence
+Random,0.8,sars_cov_2,0.8,peak_daily_incidence,14.113600000000002,13.081000000000042,15.164000000000005,0.6557804510657409,0.6528476240662558,0.6256674913409201,0.6752696078431364,0.016116237036625455,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
-Random,0.8,sars_cov_2,0.8,time_to_peak_infections,56.18,62.5,50.5,2.6491431036607795,-0.4754121430794169,-0.33766233766233766,-0.6666666666666666,0.07513787088759499,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
-Random,0.8,sars_cov_2,1,epidemic_final_size,0.4484888,0.4839,0.4026,0.01846069986070243,0.5004524280682354,0.5530242472688516,0.46074795585541306,0.020628748738030687,"Final % of
+Random,0.8,sars_cov_2,0.8,time_to_peak_infections,56.18,52.225,59.775,2.6491431036607795,-0.4754121430794169,-0.5945945945945946,-0.373967698967699,0.07513787088759499,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
+Random,0.8,sars_cov_2,1,epidemic_final_size,0.4484888,0.422533,0.478102,0.01846069986070243,0.5004524280682354,0.46748524729818075,0.5293050993301756,0.020628748738030687,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
-Random,0.8,sars_cov_2,1,peak_daily_incidence,8.500800000000002,10.539999999999994,6.51999999999997,0.7903082322997891,0.7908524572667529,0.8438697318007672,0.7392380009896093,0.020190401515651744,"Peak daily incidence
+Random,0.8,sars_cov_2,1,peak_daily_incidence,8.500800000000002,7.4630000000000365,9.833000000000002,0.7903082322997891,0.7908524572667529,0.7517529437649846,0.8152055083717176,0.020190401515651744,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
-Random,0.8,sars_cov_2,1,time_to_peak_infections,59.09,67.5,51.5,3.408707337728734,-0.5514475754481432,-0.35526315789473684,-0.7532467532467533,0.08717890009965845,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
-Random,1,flu,0.2,epidemic_final_size,0.496518,0.52758,0.46044,0.017213887250871442,0.19031777621830798,0.21932858596134278,0.16613708579210168,0.013720681098905396,"Final % of
+Random,0.8,sars_cov_2,1,time_to_peak_infections,59.09,54.5,64.55,3.408707337728734,-0.5514475754481432,-0.7042569793653546,-0.42910670410670415,0.08717890009965845,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
+Random,1,flu,0.2,epidemic_final_size,0.496518,0.47085,0.52598,0.017213887250871442,0.19031777621830798,0.16926913188087775,0.21758098391882505,0.013720681098905396,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,20%
-Random,1,flu,0.2,peak_daily_incidence,11.122799999999994,13.519999999999976,8.920000000000039,1.0126224592107118,0.40010116159520587,0.48794489092996307,0.3316831683168323,0.031597626497284856,"Peak daily incidence
+Random,1,flu,0.2,peak_daily_incidence,11.122799999999994,9.714000000000006,12.47499999999998,1.0126224592107118,0.40010116159520587,0.3488161257470076,0.4470589189418507,0.031597626497284856,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,20%
-Random,1,flu,0.2,time_to_peak_infections,49.76,56.5,43.5,2.8965848997798522,-0.20151950974345756,-0.046511627906976744,-0.3333333333333333,0.0650080055353084,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,20%
-Random,1,flu,0.4,epidemic_final_size,0.3190484,0.36312,0.27686,0.023284052557710055,0.48005132307234616,0.5377897323504018,0.4137173856884526,0.029104262494048266,"Final % of
+Random,1,flu,0.2,time_to_peak_infections,49.76,45,54,2.8965848997798522,-0.20151950974345756,-0.30939024390243897,-0.093036482175059,0.0650080055353084,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,20%
+Random,1,flu,0.4,epidemic_final_size,0.3190484,0.28328200000000003,0.355097,0.023284052557710055,0.48005132307234616,0.435490783161569,0.5237733966392799,0.029104262494048266,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,40%
-Random,1,flu,0.4,peak_daily_incidence,4.536400000000002,6.059999999999954,3.2799999999999496,0.7144650060695523,0.7561318695984479,0.8039215686274536,0.6986301369862982,0.027507955277775158,"Peak daily incidence
+Random,1,flu,0.4,peak_daily_incidence,4.536400000000002,3.475999999999985,5.75300000000003,0.7144650060695523,0.7561318695984479,0.715772760207738,0.7968494827010797,0.027507955277775158,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,40%
-Random,1,flu,0.4,time_to_peak_infections,61.63,77,47.5,6.900761566963579,-0.4889101125233066,-0.13953488372093023,-0.9240506329113924,0.16994143058780065,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,40%
-Random,1,flu,0.6000000000000001,epidemic_final_size,0.084126,0.12838,0.05122,0.01574635960520166,0.8630412082303252,0.9144565435232813,0.7958203448056493,0.023775078641276717,"Final % of
+Random,1,flu,0.4,time_to_peak_infections,61.63,50.575,73.82499999999999,6.900761566963579,-0.4889101125233066,-0.7709596702973212,-0.1927777777777778,0.16994143058780065,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,40%
+Random,1,flu,0.6000000000000001,epidemic_final_size,0.084126,0.065249,0.11670499999999998,0.01574635960520166,0.8630412082303252,0.8155523553057917,0.8917822373120801,0.023775078641276717,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,60%
-Random,1,flu,0.6000000000000001,peak_daily_incidence,1.3664000000000098,1.8200000000000438,1.020000000000021,0.1632546527136467,0.9260419818385226,0.94407894736842,0.8931924882629086,0.009538254932450394,"Peak daily incidence
+Random,1,flu,0.6000000000000001,peak_daily_incidence,1.3664000000000098,1.1200000000000099,1.6509999999999858,0.1632546527136467,0.9260419818385226,0.9113186462767091,0.9387156756272019,0.009538254932450394,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,60%
-Random,1,flu,0.6000000000000001,time_to_peak_infections,5.4399999999999995,35,4,5.769943231779593,0.8671684155241102,0.9111111111111111,0.09090909090909091,0.14739635268893383,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,60%
-Random,1,flu,0.8,epidemic_final_size,0.0200424,0.02458,0.01648,0.002109235822543805,0.9672745762857842,0.9739866144715241,0.9584783269705057,0.00370882041634595,"Final % of
+Random,1,flu,0.6000000000000001,time_to_peak_infections,5.4399999999999995,4,13.574999999999953,5.769943231779593,0.8671684155241102,0.6762048192771085,0.9096527068437181,0.14739635268893383,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,60%
+Random,1,flu,0.8,epidemic_final_size,0.0200424,0.017074,0.023795999999999998,0.002109235822543805,0.9672745762857842,0.9605435308096743,0.9726583629268774,0.00370882041634595,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,80%
-Random,1,flu,0.8,peak_daily_incidence,1.0407999999999995,1.3400000000000079,0.6599999999999939,0.11731416046198305,0.9435888517170026,0.9662231320368478,0.928799149840595,0.007199953966451962,"Peak daily incidence
+Random,1,flu,0.8,peak_daily_incidence,1.0407999999999995,0.9069999999999689,1.2660000000000333,0.11731416046198305,0.9435888517170026,0.9327331040506613,0.9551772236619578,0.007199953966451962,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,80%
-Random,1,flu,0.8,time_to_peak_infections,4.04,4.5,4,0.13702375780893483,0.9023675497232444,0.9111111111111111,0.891566265060241,0.004702784842087747,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,80%
-Random,1,flu,1,epidemic_final_size,0.011198,0.01274,0.00978,6.309597483846592e-4,0.9817302546375737,0.984006813665184,0.9794751883606132,0.0010391452557444898,"Final % of
+Random,1,flu,0.8,time_to_peak_infections,4.04,4,4.5,0.13702375780893483,0.9023675497232444,0.8950114591291063,0.9096527068437181,0.004702784842087747,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,80%
+Random,1,flu,1,epidemic_final_size,0.011198,0.010266,0.012348,6.309597483846592e-4,0.9817302546375737,0.9798508747644732,0.9834606113558162,0.0010391452557444898,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,100%
-Random,1,flu,1,peak_daily_incidence,0.8175999999999983,1.0399999999999299,0.6199999999999539,0.0921081883838073,0.9556806683843122,0.9700772200772222,0.9424882629107993,0.005850092469853732,"Peak daily incidence
+Random,1,flu,1,peak_daily_incidence,0.8175999999999983,0.6800000000000139,0.960000000000022,0.0921081883838073,0.9556806683843122,0.9448145550589806,0.9639344460522128,0.005850092469853732,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,100%
-Random,1,flu,1,time_to_peak_infections,4.03,4.5,4,0.1199489687410476,0.9026028438408915,0.9111111111111111,0.891566265060241,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,100%
-Random,1,sars_cov_2,0.2,epidemic_final_size,0.860958,0.87092,0.84554,0.0050278266493910305,0.04104150122761475,0.0480636391996079,0.03589997524139643,0.0033279537747818596,"Final % of
+Random,1,flu,1,time_to_peak_infections,4.03,4,4.274999999999999,0.1199489687410476,0.9026028438408915,0.8967032967032966,0.9096527068437181,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,100%
+Random,1,sars_cov_2,0.2,epidemic_final_size,0.860958,0.8525469999999999,0.8688689999999999,0.0050278266493910305,0.04104150122761475,0.03643820623639959,0.04685013044831898,0.0033279537747818596,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
-Random,1,sars_cov_2,0.2,peak_daily_incidence,33.268,35.49999999999998,30.93999999999997,0.9891905575690042,0.18181192926763867,0.2113702623906727,0.1377396569122081,0.02058419280209865,"Peak daily incidence
+Random,1,sars_cov_2,0.2,peak_daily_incidence,33.268,31.816999999999965,34.80600000000003,0.9891905575690042,0.18181192926763867,0.1459782474777893,0.2075176833741666,0.02058419280209865,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
-Random,1,sars_cov_2,0.2,time_to_peak_infections,41.96,43.5,40,0.9194053091259482,-0.10174703517895728,-0.0641025641025641,-0.16216216216216217,0.022941029134654248,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
-Random,1,sars_cov_2,0.4,epidemic_final_size,0.8009112,0.81424,0.7805,0.006819839198535217,0.10792920250788021,0.12056338028169013,0.09858341844664505,0.005419026153990386,"Final % of
+Random,1,sars_cov_2,0.2,time_to_peak_infections,41.96,40.5,43.5,0.9194053091259482,-0.10174703517895728,-0.14066666666666666,-0.06618421052631579,0.022941029134654248,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
+Random,1,sars_cov_2,0.4,epidemic_final_size,0.8009112,0.790524,0.811447,0.006819839198535217,0.10792920250788021,0.09978468633498572,0.11683187711634946,0.005419026153990386,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
-Random,1,sars_cov_2,0.4,peak_daily_incidence,25.093200000000003,27.140000000000054,23.2,0.860902326821425,0.3828773135276207,0.41617647058823737,0.34508816120906766,0.018234450315640336,"Peak daily incidence
+Random,1,sars_cov_2,0.4,peak_daily_incidence,25.093200000000003,23.828999999999958,26.323,0.860902326821425,0.3828773135276207,0.3549537613677085,0.40744366396345655,0.018234450315640336,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
-Random,1,sars_cov_2,0.4,time_to_peak_infections,48.25,51,46,1.1704264005838527,-0.26682018362435983,-0.21052631578947367,-0.32,0.02534683938516493,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
-Random,1,sars_cov_2,0.6000000000000001,epidemic_final_size,0.6893696,0.7075,0.66152,0.010198074440094775,0.23218270089551213,0.2568527006380875,0.2150561547870566,0.00909997744580404,"Final % of
+Random,1,sars_cov_2,0.4,time_to_peak_infections,48.25,46.224999999999994,50.5,1.1704264005838527,-0.26682018362435983,-0.3072307692307692,-0.2203544303797469,0.02534683938516493,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
+Random,1,sars_cov_2,0.6000000000000001,epidemic_final_size,0.6893696,0.6728069999999999,0.705378,0.010198074440094775,0.23218270089551213,0.220131678444055,0.24766490472245237,0.00909997744580404,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
-Random,1,sars_cov_2,0.6000000000000001,peak_daily_incidence,15.5308,16.939999999999955,13.479999999999936,0.7345048033351744,0.6181709087049133,0.6511387163561083,0.5869565217391312,0.013763844301501583,"Peak daily incidence
+Random,1,sars_cov_2,0.6000000000000001,peak_daily_incidence,15.5308,14.378000000000057,16.489999999999938,0.7345048033351744,0.6181709087049133,0.5993059079312101,0.6461942959001779,0.013763844301501583,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
-Random,1,sars_cov_2,0.6000000000000001,time_to_peak_infections,59.38,63,56,2.1081958627979436,-0.5592020860518245,-0.4358974358974359,-0.6621621621621622,0.055753375698135335,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
-Random,1,sars_cov_2,0.8,epidemic_final_size,0.4526012,0.47724,0.41282,0.012622885862995196,0.49591190890267556,0.5348507042253521,0.46994328922495276,0.012657962602448154,"Final % of
+Random,1,sars_cov_2,0.6000000000000001,time_to_peak_infections,59.38,56,62.275,2.1081958627979436,-0.5592020860518245,-0.631578947368421,-0.47368421052631576,0.055753375698135335,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
+Random,1,sars_cov_2,0.8,epidemic_final_size,0.4526012,0.43411900000000003,0.474499,0.012622885862995196,0.49591190890267556,0.47443576076227634,0.5141352594032037,0.012657962602448154,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
-Random,1,sars_cov_2,0.8,peak_daily_incidence,5.460799999999988,6.440000000000001,4.6999999999999265,0.41180459007660103,0.8657693377089574,0.884690873405301,0.846153846153846,0.008787505258923044,"Peak daily incidence
+Random,1,sars_cov_2,0.8,peak_daily_incidence,5.460799999999988,4.909000000000025,6.154999999999988,0.41180459007660103,0.8657693377089574,0.8519238446302712,0.8796902845307022,0.008787505258923044,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
-Random,1,sars_cov_2,0.8,time_to_peak_infections,82.37,94,68,5.2419131108045365,-1.1626076364554876,-0.7894736842105263,-1.4415584415584415,0.1334395575526458,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
-Random,1,sars_cov_2,1,epidemic_final_size,0.042668,0.0577,0.0303,0.006396714718015292,0.9524749935182041,0.9664971251658558,0.9357689910054324,0.007120462883221953,"Final % of
+Random,1,sars_cov_2,0.8,time_to_peak_infections,82.37,74.725,91.05,5.2419131108045365,-1.1626076364554876,-1.3767483777937994,-0.9738380041011621,0.1334395575526458,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
+Random,1,sars_cov_2,1,epidemic_final_size,0.042668,0.032054,0.05126499999999999,0.006396714718015292,0.9524749935182041,0.9429513585528211,0.9641301550921181,0.007120462883221953,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
-Random,1,sars_cov_2,1,peak_daily_incidence,0.9132000000000073,1.1400000000000299,0.7200000000000539,0.07882918759143795,0.9775300715335236,0.9820179820179806,0.971837944664031,0.0020418222844325942,"Peak daily incidence
+Random,1,sars_cov_2,1,peak_daily_incidence,0.9132000000000073,0.7890000000000119,1.0419999999999816,0.07882918759143795,0.9775300715335236,0.9741347998534207,0.9805508956112333,0.0020418222844325942,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
-Random,1,sars_cov_2,1,time_to_peak_infections,7.66,17,5,3.099440370816141,0.7981866243347995,0.8734177215189873,0.5466666666666666,0.08361439297371032,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
-Targeted,0,flu,0.2,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Random,1,sars_cov_2,1,time_to_peak_infections,7.66,5,14.324999999999996,3.099440370816141,0.7981866243347995,0.6230263157894737,0.871045621045621,0.08361439297371032,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
+Targeted,0,flu,0.2,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,20%
-Targeted,0,flu,0.2,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Targeted,0,flu,0.2,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,20%
-Targeted,0,flu,0.2,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,20%
-Targeted,0,flu,0.4,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Targeted,0,flu,0.2,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,20%
+Targeted,0,flu,0.4,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,40%
-Targeted,0,flu,0.4,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Targeted,0,flu,0.4,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,40%
-Targeted,0,flu,0.4,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,40%
-Targeted,0,flu,0.6000000000000001,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Targeted,0,flu,0.4,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,40%
+Targeted,0,flu,0.6000000000000001,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,60%
-Targeted,0,flu,0.6000000000000001,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Targeted,0,flu,0.6000000000000001,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,60%
-Targeted,0,flu,0.6000000000000001,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,60%
-Targeted,0,flu,0.8,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Targeted,0,flu,0.6000000000000001,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,60%
+Targeted,0,flu,0.8,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,80%
-Targeted,0,flu,0.8,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Targeted,0,flu,0.8,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,80%
-Targeted,0,flu,0.8,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,80%
-Targeted,0,flu,1,epidemic_final_size,0.6131136,0.64436,0.58508,0.01426484500799223,0,0,0,0,"Final % of
+Targeted,0,flu,0.8,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,80%
+Targeted,0,flu,1,epidemic_final_size,0.6131136,0.590781,0.6363369999999999,0.01426484500799223,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,100%
-Targeted,0,flu,1,peak_daily_incidence,18.53160000000001,21.160000000000068,16.160000000000064,1.2447905487286115,0,0,0,0,"Peak daily incidence
+Targeted,0,flu,1,peak_daily_incidence,18.53160000000001,16.707000000000004,20.544000000000004,1.2447905487286115,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,0%,100%
-Targeted,0,flu,1,time_to_peak_infections,41.44,45,38.5,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,100%
-Targeted,0,sars_cov_2,0.2,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Targeted,0,flu,1,time_to_peak_infections,41.44,39,44.275,1.7309900434757695,0,0,0,0,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,0%,100%
+Targeted,0,sars_cov_2,0.2,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
-Targeted,0,sars_cov_2,0.2,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Targeted,0,sars_cov_2,0.2,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
-Targeted,0,sars_cov_2,0.2,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
-Targeted,0,sars_cov_2,0.4,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Targeted,0,sars_cov_2,0.2,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,20%
+Targeted,0,sars_cov_2,0.4,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
-Targeted,0,sars_cov_2,0.4,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Targeted,0,sars_cov_2,0.4,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
-Targeted,0,sars_cov_2,0.4,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
-Targeted,0,sars_cov_2,0.6000000000000001,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Targeted,0,sars_cov_2,0.4,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,40%
+Targeted,0,sars_cov_2,0.6000000000000001,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
-Targeted,0,sars_cov_2,0.6000000000000001,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Targeted,0,sars_cov_2,0.6000000000000001,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
-Targeted,0,sars_cov_2,0.6000000000000001,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
-Targeted,0,sars_cov_2,0.8,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Targeted,0,sars_cov_2,0.6000000000000001,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,60%
+Targeted,0,sars_cov_2,0.8,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
-Targeted,0,sars_cov_2,0.8,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Targeted,0,sars_cov_2,0.8,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
-Targeted,0,sars_cov_2,0.8,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
-Targeted,0,sars_cov_2,1,epidemic_final_size,0.897804,0.90694,0.8875,0.0039336331028395535,0,0,0,0,"Final % of
+Targeted,0,sars_cov_2,0.8,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,80%
+Targeted,0,sars_cov_2,1,epidemic_final_size,0.897804,0.8902589999999999,0.9035690000000001,0.0039336331028395535,0,0,0,0,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
-Targeted,0,sars_cov_2,1,peak_daily_incidence,40.66879999999999,43.47999999999996,38.49999999999998,1.0505443486933024,0,0,0,0,"Peak daily incidence
+Targeted,0,sars_cov_2,1,peak_daily_incidence,40.66879999999999,38.606999999999985,42.16999999999997,1.0505443486933024,0,0,0,0,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
-Targeted,0,sars_cov_2,1,time_to_peak_infections,38.09,39.5,36.5,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
-Targeted,0.2,flu,0.2,epidemic_final_size,0.5862796,0.6161,0.55638,0.01558499984744619,0.043799494247820286,0.07398044042312549,0.02886208496255549,0.009417441521603528,"Final % of
+Targeted,0,sars_cov_2,1,time_to_peak_infections,38.09,37,39.275,0.682806334033244,0,0,0,0,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,0%,100%
+Targeted,0.2,flu,0.2,epidemic_final_size,0.5862796,0.560009,0.6129439999999999,0.01558499984744619,0.043799494247820286,0.032299037800444144,0.06153456333362815,0.009417441521603528,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,20%
-Targeted,0.2,flu,0.2,peak_daily_incidence,15.955200000000007,18.58000000000004,13.539999999999996,1.1561905075704118,0.1385377437224585,0.22048780487804776,0.048596112311015856,0.037515739422213645,"Peak daily incidence
+Targeted,0.2,flu,0.2,peak_daily_incidence,15.955200000000007,14.078999999999992,17.777000000000065,1.1561905075704118,0.1385377437224585,0.08453000504994199,0.19852069630281527,0.037515739422213645,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,20%
-Targeted,0.2,flu,0.2,time_to_peak_infections,44.47,51,40,2.3591117318315606,-0.07388390470449568,0.034482758620689655,-0.1875,0.05402034873090101,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,20%
-Targeted,0.2,flu,0.4,epidemic_final_size,0.547624,0.58,0.51312,0.018003589664739826,0.10695259064674406,0.1449005388863016,0.07952768469762246,0.01336277766556374,"Final % of
+Targeted,0.2,flu,0.2,time_to_peak_infections,44.47,41,47.5,2.3591117318315606,-0.07388390470449568,-0.1598625140291807,0.012022681596325004,0.05402034873090101,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,20%
+Targeted,0.2,flu,0.4,epidemic_final_size,0.547624,0.51864999999999994,0.5776889999999999,0.018003589664739826,0.10695259064674406,0.08702370489131073,0.12660969371741723,0.01336277766556374,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,40%
-Targeted,0.2,flu,0.4,peak_daily_incidence,13.388800000000003,16.019999999999925,10.91999999999993,1.1665624365490848,0.27776647388734205,0.3568904593639616,0.18014329580348398,0.03499592027132536,"Peak daily incidence
+Targeted,0.2,flu,0.4,peak_daily_incidence,13.388800000000003,11.651000000000018,15.145000000000035,1.1665624365490848,0.27776647388734205,0.22820607549776492,0.34632534443168533,0.03499592027132536,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,40%
-Targeted,0.2,flu,0.4,time_to_peak_infections,47.34,52.5,43.5,2.127180753763928,-0.14356618912102942,-0.011627906976744186,-0.2625,0.05584989258623464,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,40%
-Targeted,0.2,flu,0.6000000000000001,epidemic_final_size,0.5056392,0.5447,0.46748,0.018532847820195642,0.17545549433269025,0.21608900299529313,0.14020078292713728,0.016488393926432428,"Final % of
+Targeted,0.2,flu,0.4,time_to_peak_infections,47.34,44,50.5,2.127180753763928,-0.14356618912102942,-0.21611255147170963,-0.04057308970099671,0.05584989258623464,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,40%
+Targeted,0.2,flu,0.6000000000000001,epidemic_final_size,0.5056392,0.47668,0.535221,0.018532847820195642,0.17545549433269025,0.14754539525493632,0.20622702516544764,0.016488393926432428,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,60%
-Targeted,0.2,flu,0.6000000000000001,peak_daily_incidence,11.29199999999999,13.660000000000005,9.019999999999918,1.0675396087858129,0.3909200085948422,0.4770833333333364,0.3087044534412952,0.03596651054096977,"Peak daily incidence
+Targeted,0.2,flu,0.6000000000000001,peak_daily_incidence,11.29199999999999,9.71799999999995,13.235000000000074,1.0675396087858129,0.3909200085948422,0.33899589961737014,0.4549956722751184,0.03596651054096977,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,60%
-Targeted,0.2,flu,0.6000000000000001,time_to_peak_infections,49.89,56.5,44,2.7651069285889482,-0.20509909842370075,-0.08139534883720931,-0.3950617283950617,0.0702582139434612,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,60%
-Targeted,0.2,flu,0.8,epidemic_final_size,0.462378,0.5124,0.42454,0.02099743395401117,0.2461021731083568,0.2989697508311116,0.19118575577724461,0.021771755295100934,"Final % of
+Targeted,0.2,flu,0.6000000000000001,time_to_peak_infections,49.89,46,54.55,2.7651069285889482,-0.20509909842370075,-0.3090701219512195,-0.1111111111111111,0.0702582139434612,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,60%
+Targeted,0.2,flu,0.8,epidemic_final_size,0.462378,0.42920800000000003,0.49776299999999996,0.02099743395401117,0.2461021731083568,0.21178854997133237,0.2735685467556546,0.021771755295100934,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,80%
-Targeted,0.2,flu,0.8,peak_daily_incidence,9.49079999999999,12.399999999999967,6.939999999999946,1.1644265296089487,0.4887066743083012,0.6006904487917166,0.3654042988741062,0.04308492066303993,"Peak daily incidence
+Targeted,0.2,flu,0.8,peak_daily_incidence,9.49079999999999,7.813999999999993,11.59099999999991,1.1644265296089487,0.4887066743083012,0.4267458603311744,0.5622398570527661,0.04308492066303993,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,80%
-Targeted,0.2,flu,0.8,time_to_peak_infections,51.85,65.5,45,3.4155257760014948,-0.25290580658594874,-0.056818181818181816,-0.6172839506172839,0.09219921603443344,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,80%
-Targeted,0.2,flu,1,epidemic_final_size,0.4216836,0.4698,0.37474,0.023106864671321715,0.3125522705900491,0.3741398891041485,0.2584290945826493,0.026575647424795092,"Final % of
+Targeted,0.2,flu,0.8,time_to_peak_infections,51.85,47,57,3.4155257760014948,-0.25290580658594874,-0.3720883534136546,-0.1283885542168675,0.09219921603443344,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,80%
+Targeted,0.2,flu,1,epidemic_final_size,0.4216836,0.38316700000000004,0.4602569999999999,0.023106864671321715,0.3125522705900491,0.27927228528816866,0.3621884770650317,0.026575647424795092,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,100%
-Targeted,0.2,flu,1,peak_daily_incidence,8.227999999999998,10.780000000000012,6.139999999999923,1.04622157874742,0.5564465149407034,0.6396713615023532,0.4341252699784048,0.04327545386534194,"Peak daily incidence
+Targeted,0.2,flu,1,peak_daily_incidence,8.227999999999998,6.766999999999945,10.261999999999986,1.04622157874742,0.5564465149407034,0.4862285580397319,0.6301912500249071,0.04327545386534194,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,20%,100%
-Targeted,0.2,flu,1,time_to_peak_infections,52.95,63.5,44,3.854827347307661,-0.2790940607351275,-0.08641975308641975,-0.5875,0.09682304099300736,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,100%
-Targeted,0.2,sars_cov_2,0.2,epidemic_final_size,0.8909568,0.9008,0.87866,0.004360537993394477,0.007625801714513094,0.013542963885429726,0.0023633212541358016,0.002514150948537462,"Final % of
+Targeted,0.2,flu,1,time_to_peak_infections,52.95,47.725,58,3.854827347307661,-0.2790940607351275,-0.4174495633845227,-0.13062500000000005,0.09682304099300736,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,20%,100%
+Targeted,0.2,sars_cov_2,0.2,epidemic_final_size,0.8909568,0.8829899999999999,0.8971939999999999,0.004360537993394477,0.007625801714513094,0.0040294154016986515,0.011947509291963197,0.002514150948537462,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
-Targeted,0.2,sars_cov_2,0.2,peak_daily_incidence,38.6096,42.499999999999986,35.60000000000008,1.2282872761097297,0.050565676601268914,0.09313725490195875,-0.005679129200189861,0.021045260521753872,"Peak daily incidence
+Targeted,0.2,sars_cov_2,0.2,peak_daily_incidence,38.6096,36.58200000000005,40.232000000000035,1.2282872761097297,0.050565676601268914,0.01694946534223453,0.08450324624377653,0.021045260521753872,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
-Targeted,0.2,sars_cov_2,0.2,time_to_peak_infections,39.49,41.5,37.5,0.7659194821005824,-0.03687586647882341,0,-0.09210526315789473,0.017759884283499342,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
-Targeted,0.2,sars_cov_2,0.4,epidemic_final_size,0.8823524,0.89328,0.87196,0.0044922879766669125,0.017209904290882445,0.025707169542786013,0.012295444493586929,0.0027435304906921146,"Final % of
+Targeted,0.2,sars_cov_2,0.2,time_to_peak_infections,39.49,38.5,40.775,0.7659194821005824,-0.03687586647882341,-0.06099099099099099,-0.005696202531645605,0.017759884283499342,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,20%
+Targeted,0.2,sars_cov_2,0.4,epidemic_final_size,0.8823524,0.8759600000000001,0.889227,0.0044922879766669125,0.017209904290882445,0.01287939485339986,0.02051426209021398,0.0027435304906921146,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
-Targeted,0.2,sars_cov_2,0.4,peak_daily_incidence,36.424800000000005,38.939999999999976,33.880000000000024,1.1283548435936432,0.10424916698472175,0.14087870105062003,0.049975259772390326,0.02071223848433873,"Peak daily incidence
+Targeted,0.2,sars_cov_2,0.4,peak_daily_incidence,36.424800000000005,34.84699999999994,38.411,1.1283548435936432,0.10424916698472175,0.06910987611073402,0.1343247449481459,0.02071223848433873,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
-Targeted,0.2,sars_cov_2,0.4,time_to_peak_infections,40.86,43,39,0.936994761817519,-0.07289755889664991,-0.02631578947368421,-0.13333333333333333,0.024923547881627272,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
-Targeted,0.2,sars_cov_2,0.6000000000000001,epidemic_final_size,0.8679212,0.87974,0.85254,0.005361380282223254,0.033286726400226695,0.03939154929577464,0.0262946249050534,0.0036071808403844085,"Final % of
+Targeted,0.2,sars_cov_2,0.4,time_to_peak_infections,40.86,39.5,42.5,0.936994761817519,-0.07289755889664991,-0.10892262125138838,-0.038686313686313686,0.024923547881627272,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,40%
+Targeted,0.2,sars_cov_2,0.6000000000000001,epidemic_final_size,0.8679212,0.8608,0.875978,0.005361380282223254,0.033286726400226695,0.027351158997690223,0.038804042967204314,0.0036071808403844085,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
-Targeted,0.2,sars_cov_2,0.6000000000000001,peak_daily_incidence,33.99799999999999,35.99999999999998,31.019999999999936,1.1034065988786648,0.16389291528171418,0.2117647058823549,0.1188605108054999,0.02245806192472087,"Peak daily incidence
+Targeted,0.2,sars_cov_2,0.6000000000000001,peak_daily_incidence,33.99799999999999,32.16000000000002,35.79899999999999,1.1034065988786648,0.16389291528171418,0.12686536275395738,0.20209950627762702,0.02245806192472087,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
-Targeted,0.2,sars_cov_2,0.6000000000000001,time_to_peak_infections,42.12,44,39.5,0.8780776777502465,-0.10601762984147696,-0.05128205128205128,-0.16,0.025060926642438572,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
-Targeted,0.2,sars_cov_2,0.8,epidemic_final_size,0.847194,0.86128,0.83302,0.006440086512284937,0.0563762063311982,0.06684938832809685,0.04767801857585132,0.00490752949277319,"Final % of
+Targeted,0.2,sars_cov_2,0.6000000000000001,time_to_peak_infections,42.12,40.724999999999994,43.5,0.8780776777502465,-0.10601762984147696,-0.14666666666666667,-0.06486167341430499,0.025060926642438572,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,60%
+Targeted,0.2,sars_cov_2,0.8,epidemic_final_size,0.847194,0.8360000000000001,0.857051,0.006440086512284937,0.0563762063311982,0.049140074021692834,0.0650613034479034,0.00490752949277319,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
-Targeted,0.2,sars_cov_2,0.8,peak_daily_incidence,31.5036,33.94000000000008,29.099999999999902,1.1096290242367433,0.22520206413836194,0.27698185291308386,0.1791120080726515,0.024481878928789818,"Peak daily incidence
+Targeted,0.2,sars_cov_2,0.8,peak_daily_incidence,31.5036,29.61200000000003,32.943999999999974,1.1096290242367433,0.22520206413836194,0.18911215816021382,0.2717847000138335,0.024481878928789818,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
-Targeted,0.2,sars_cov_2,0.8,time_to_peak_infections,43.18,45,41,0.9623525596056739,-0.13382682030846815,-0.05128205128205128,-0.2,0.026035626071218735,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
-Targeted,0.2,sars_cov_2,1,epidemic_final_size,0.8198616,0.8326,0.8,0.006684634638100872,0.08681982170953373,0.09859154929577456,0.07752111165720926,0.005434393297168562,"Final % of
+Targeted,0.2,sars_cov_2,0.8,time_to_peak_infections,43.18,41.5,44.775,0.9623525596056739,-0.13382682030846815,-0.1680515501081471,-0.09622751499000667,0.026035626071218735,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,80%
+Targeted,0.2,sars_cov_2,1,epidemic_final_size,0.8198616,0.8101179999999999,0.830469,0.006684634638100872,0.08681982170953373,0.07947565874765908,0.09708149822477591,0.005434393297168562,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
-Targeted,0.2,sars_cov_2,1,peak_daily_incidence,29.489200000000004,31.600000000000072,26.619999999999976,1.1361963756682392,0.2748132519917241,0.3323600973236009,0.22167487684729037,0.023504589297382646,"Peak daily incidence
+Targeted,0.2,sars_cov_2,1,peak_daily_incidence,29.489200000000004,27.655999999999985,31.433000000000014,1.1361963756682392,0.2748132519917241,0.2393612118689406,0.31228628675838,0.023504589297382646,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
-Targeted,0.2,sars_cov_2,1,time_to_peak_infections,44.05,46.5,42,1.1877349391654206,-0.15661144451342585,-0.10256410256410256,-0.24,0.029571048922639443,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
-Targeted,0.4,flu,0.2,epidemic_final_size,0.55686,0.59244,0.5291,0.01623233004763981,0.09182622260796756,0.11928507949047118,0.06633162484190908,0.010535981656952109,"Final % of
+Targeted,0.2,sars_cov_2,1,time_to_peak_infections,44.05,42,46,1.1877349391654206,-0.15661144451342585,-0.2034518113465482,-0.10981781376518221,0.029571048922639443,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,20%,100%
+Targeted,0.4,flu,0.2,epidemic_final_size,0.55686,0.533512,0.587869,0.01623233004763981,0.09182622260796756,0.07339377180898775,0.10703692561706596,0.010535981656952109,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,20%
-Targeted,0.4,flu,0.2,peak_daily_incidence,14.046799999999983,16.660000000000007,11.859999999999982,1.112251696665236,0.24176525400452054,0.3262260127931777,0.14738996929375614,0.03642878375650721,"Peak daily incidence
+Targeted,0.4,flu,0.2,peak_daily_incidence,14.046799999999983,12.599999999999994,15.901000000000014,1.112251696665236,0.24176525400452054,0.1854719287046224,0.3037402647975078,0.03642878375650721,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,20%
-Targeted,0.4,flu,0.2,time_to_peak_infections,46.51,54,42,2.4774287197060767,-0.12328916789071016,0.03409090909090909,-0.30120481927710846,0.05897743484705033,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,20%
-Targeted,0.4,flu,0.4,epidemic_final_size,0.4787612,0.51914,0.43712,0.01962941499954825,0.21935990208621017,0.25886741268226515,0.1774692835487474,0.01807264419757418,"Final % of
+Targeted,0.4,flu,0.2,time_to_peak_infections,46.51,42.725,50.5,2.4774287197060767,-0.12328916789071016,-0.2043855871375251,-0.027081051478641933,0.05897743484705033,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,20%
+Targeted,0.4,flu,0.4,epidemic_final_size,0.4787612,0.45008099999999995,0.51625,0.01962941499954825,0.21935990208621017,0.19419043284471094,0.24932948937052207,0.01807264419757418,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,40%
-Targeted,0.4,flu,0.4,peak_daily_incidence,9.7176,11.900000000000022,7.240000000000024,1.0345038444015626,0.47586542078254945,0.5843857634902395,0.40080971659919223,0.03989743197427325,"Peak daily incidence
+Targeted,0.4,flu,0.4,peak_daily_incidence,9.7176,8.389000000000001,11.572999999999968,1.0345038444015626,0.47586542078254945,0.4175024925574313,0.5289388096192617,0.03989743197427325,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,40%
-Targeted,0.4,flu,0.4,time_to_peak_infections,52.73,64.5,44.5,3.5416040410629575,-0.2731132773838275,-0.13580246913580246,-0.4827586206896552,0.07920675673818264,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,40%
-Targeted,0.4,flu,0.6000000000000001,epidemic_final_size,0.3823152,0.44132,0.33844,0.025017799234357367,0.3768773131043217,0.43102303657969854,0.3122869049122363,0.02959764412986491,"Final % of
+Targeted,0.4,flu,0.4,time_to_peak_infections,52.73,47.224999999999994,57.775,3.5416040410629575,-0.2731132773838275,-0.40564102564102567,-0.16279069767441862,0.07920675673818264,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,40%
+Targeted,0.4,flu,0.6000000000000001,epidemic_final_size,0.3823152,0.343864,0.428949,0.025017799234357367,0.3768773131043217,0.3233657757466325,0.42506163698147165,0.02959764412986491,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,60%
-Targeted,0.4,flu,0.6000000000000001,peak_daily_incidence,6.167600000000002,8.380000000000054,4.8399999999999554,0.9347870214707823,0.6676898528823314,0.7458333333333335,0.5759109311740863,0.04043482134610254,"Peak daily incidence
+Targeted,0.4,flu,0.6000000000000001,peak_daily_incidence,6.167600000000002,4.9269999999999925,7.9070000000000125,0.9347870214707823,0.6676898528823314,0.5967549524829371,0.7193984799712143,0.04043482134610254,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,60%
-Targeted,0.4,flu,0.6000000000000001,time_to_peak_infections,58.85,73.5,49.5,4.992085572919091,-0.4210284340323505,-0.14772727272727273,-0.7294117647058823,0.11556872808701765,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,60%
-Targeted,0.4,flu,0.8,epidemic_final_size,0.2774456,0.35636,0.21484,0.030377605618317594,0.547970228071661,0.6357409291285181,0.44695511825687506,0.04341363419915348,"Final % of
+Targeted,0.4,flu,0.6000000000000001,time_to_peak_infections,58.85,51.725,66.375,4.992085572919091,-0.4210284340323505,-0.5893405600722673,-0.22066810344827592,0.11556872808701765,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,60%
+Targeted,0.4,flu,0.8,epidemic_final_size,0.2774456,0.22653600000000002,0.31928500000000004,0.030377605618317594,0.547970228071661,0.4826480598871575,0.6264032418434794,0.04341363419915348,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,80%
-Targeted,0.4,flu,0.8,peak_daily_incidence,3.7003999999999992,6.020000000000025,2.4600000000000177,0.7646526755891867,0.8005785816624037,0.871874999999999,0.6953441295546546,0.0373649444016306,"Peak daily incidence
+Targeted,0.4,flu,0.8,peak_daily_incidence,3.7003999999999992,2.6379999999999737,4.942000000000007,0.7646526755891867,0.8005785816624037,0.7345535613659409,0.8543340987370849,0.0373649444016306,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,80%
-Targeted,0.4,flu,0.8,time_to_peak_infections,60.03,81.5,41.5,8.667562093983591,-0.45154754193290453,0.011904761904761904,-0.963855421686747,0.22083468090902678,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,80%
-Targeted,0.4,flu,1,epidemic_final_size,0.1845192,0.26514,0.1123,0.034372412753989376,0.6995784764363986,0.8151805404693723,0.5868806481770023,0.05218601860650611,"Final % of
+Targeted,0.4,flu,0.8,time_to_peak_infections,60.03,47.95,74.14999999999999,8.667562093983591,-0.45154754193290453,-0.8281793842034806,-0.13562500000000013,0.22083468090902678,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,80%
+Targeted,0.4,flu,1,epidemic_final_size,0.1845192,0.12962,0.2432009999999999,0.034372412753989376,0.6995784764363986,0.6098121727635789,0.7870000354909523,0.05218601860650611,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,100%
-Targeted,0.4,flu,1,peak_daily_incidence,2.1499999999999986,3.7600000000000966,1.3199999999999878,0.5514840830681946,0.884059792782279,0.9319796954314775,0.813765182186234,0.027769531955931244,"Peak daily incidence
+Targeted,0.4,flu,1,peak_daily_incidence,2.1499999999999986,1.5070000000000139,3.1240000000000654,0.5514840830681946,0.884059792782279,0.8267402940120303,0.9196177876852405,0.027769531955931244,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,40%,100%
-Targeted,0.4,flu,1,time_to_peak_infections,51.06,97,4,18.372183943590997,-0.23513521991118297,0.9111111111111111,-1.3373493975903614,0.4476471397168247,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,100%
-Targeted,0.4,sars_cov_2,0.2,epidemic_final_size,0.8837304,0.8928,0.8699,0.004396524118725002,0.015674035849613598,0.021037181996086157,0.00747259672736286,0.0029167403095188144,"Final % of
+Targeted,0.4,flu,1,time_to_peak_infections,51.06,4,68.975,18.372183943590997,-0.23513521991118297,-0.7089423076923076,0.900679012345679,0.4476471397168247,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,40%,100%
+Targeted,0.4,sars_cov_2,0.2,epidemic_final_size,0.8837304,0.877038,0.890609,0.004396524118725002,0.015674035849613598,0.011175655480012496,0.019993492710882237,0.0029167403095188144,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
-Targeted,0.4,sars_cov_2,0.2,peak_daily_incidence,36.8312,39.39999999999999,34.54000000000001,1.0863769406347208,0.09421024421688545,0.14200890648193773,0.04924831518922024,0.021068460980376104,"Peak daily incidence
+Targeted,0.4,sars_cov_2,0.2,peak_daily_incidence,36.8312,35.03300000000003,38.62100000000004,1.0863769406347208,0.09421024421688545,0.061793719204749846,0.1250251339322385,0.021068460980376104,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
-Targeted,0.4,sars_cov_2,0.2,time_to_peak_infections,40.35,42,38.5,0.8033729913715714,-0.059508298784485436,-0.01282051282051282,-0.12,0.021520151907177775,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
-Targeted,0.4,sars_cov_2,0.4,epidemic_final_size,0.862076,0.87616,0.84008,0.005803099805012727,0.03979970972713701,0.053430985915492855,0.031225121627598332,0.0038341266757507654,"Final % of
+Targeted,0.4,sars_cov_2,0.2,time_to_peak_infections,40.35,39.224999999999994,41.775,0.8033729913715714,-0.059508298784485436,-0.09224242424242425,-0.025612362321223082,0.021520151907177775,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,20%
+Targeted,0.4,sars_cov_2,0.4,epidemic_final_size,0.862076,0.854373,0.869862,0.005803099805012727,0.03979970972713701,0.03447930231487081,0.044596450353629496,0.0038341266757507654,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
-Targeted,0.4,sars_cov_2,0.4,peak_daily_incidence,32.60719999999999,35.91999999999995,29.37999999999996,1.1480863225740559,0.19815145833627623,0.24136253041362607,0.1500236630383345,0.022041057767116415,"Peak daily incidence
+Targeted,0.4,sars_cov_2,0.4,peak_daily_incidence,32.60719999999999,31.11399999999998,34.663999999999945,1.1480863225740559,0.19815145833627623,0.16228578014806175,0.23664792593214243,0.022041057767116415,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
-Targeted,0.4,sars_cov_2,0.4,time_to_peak_infections,43.29,46,41,1.0306031521118384,-0.13669221585367716,-0.08974358974358974,-0.2,0.026808808030830363,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
-Targeted,0.4,sars_cov_2,0.6000000000000001,epidemic_final_size,0.828624,0.84456,0.80688,0.006780500252449615,0.07706091980200658,0.09083943661971822,0.06308006572227895,0.00538090024596617,"Final % of
+Targeted,0.4,sars_cov_2,0.4,time_to_peak_infections,43.29,42,45,1.0306031521118384,-0.13669221585367716,-0.17777200277200278,-0.09200000000000001,0.026808808030830363,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,40%
+Targeted,0.4,sars_cov_2,0.6000000000000001,epidemic_final_size,0.828624,0.81891099999999994,0.840876,0.006780500252449615,0.07706091980200658,0.0693157320192741,0.08451999011239118,0.00538090024596617,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
-Targeted,0.4,sars_cov_2,0.6000000000000001,peak_daily_incidence,27.95399999999999,30.59999999999996,25.51999999999999,1.0943286078874128,0.3126648710514369,0.3625304136253044,0.27073403241182165,0.019252024246273883,"Peak daily incidence
+Targeted,0.4,sars_cov_2,0.6000000000000001,peak_daily_incidence,27.95399999999999,26.433999999999987,30.01699999999998,1.0943286078874128,0.3126648710514369,0.2825284045232855,0.3395093720060714,0.019252024246273883,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
-Targeted,0.4,sars_cov_2,0.6000000000000001,time_to_peak_infections,46.28,49,44.5,1.1119022127022888,-0.21512074475890014,-0.15584415584415584,-0.2727272727272727,0.02508536689709121,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
-Targeted,0.4,sars_cov_2,0.8,epidemic_final_size,0.778876,0.80106,0.75008,0.009155076655682829,0.1324789655255178,0.1548394366197183,0.11674421681698897,0.00810267249181789,"Final % of
+Targeted,0.4,sars_cov_2,0.6000000000000001,time_to_peak_infections,46.28,44.5,48.5,1.1119022127022888,-0.21512074475890014,-0.25333333333333335,-0.17484817813765186,0.02508536689709121,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,60%
+Targeted,0.4,sars_cov_2,0.8,epidemic_final_size,0.778876,0.765368,0.792108,0.009155076655682829,0.1324789655255178,0.12083998170769003,0.14540932156676778,0.00810267249181789,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
-Targeted,0.4,sars_cov_2,0.8,peak_daily_incidence,23.44599999999999,25.679999999999925,20.439999999999902,1.0798129089649515,0.42349420929102216,0.4826438421302899,0.3799407114624497,0.021794834803243155,"Peak daily incidence
+Targeted,0.4,sars_cov_2,0.8,peak_daily_incidence,23.44599999999999,21.966999999999956,25.188000000000038,1.0798129089649515,0.42349420929102216,0.3916636598523143,0.45442858165163846,0.021794834803243155,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
-Targeted,0.4,sars_cov_2,0.8,time_to_peak_infections,49.21,52.5,47,1.4711164717551732,-0.29213589561402253,-0.22077922077922077,-0.4,0.038482010326432024,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
-Targeted,0.4,sars_cov_2,1,epidemic_final_size,0.7072016,0.7331,0.6733,0.011941364800814118,0.2123190195849834,0.2413521126760563,0.18992850481815357,0.011492240060282056,"Final % of
+Targeted,0.4,sars_cov_2,0.8,time_to_peak_infections,49.21,47,51.775,1.4711164717551732,-0.29213589561402253,-0.35786842105263156,-0.24276315789473688,0.038482010326432024,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,80%
+Targeted,0.4,sars_cov_2,1,epidemic_final_size,0.7072016,0.688213,0.727176,0.011941364800814118,0.2123190195849834,0.1958105182880818,0.23264293110597128,0.011492240060282056,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
-Targeted,0.4,sars_cov_2,1,peak_daily_incidence,19.193600000000004,21.719999999999963,16.51999999999998,1.1793075796190557,0.5280314759331484,0.5897810218978108,0.47663551401868975,0.026667706366129126,"Peak daily incidence
+Targeted,0.4,sars_cov_2,1,peak_daily_incidence,19.193600000000004,16.93199999999996,20.91300000000004,1.1793075796190557,0.5280314759331484,0.4884908146655291,0.5800765986478928,0.026667706366129126,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
-Targeted,0.4,sars_cov_2,1,time_to_peak_infections,52.38,58,48.5,1.9445370888198348,-0.3753162373871125,-0.2948717948717949,-0.5263157894736842,0.04942032298833801,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
-Targeted,0.6000000000000001,flu,0.2,epidemic_final_size,0.5303608,0.5659,0.49244,0.01867228655149723,0.13515176903196185,0.16814757255312673,0.10673696173759316,0.014282244529125463,"Final % of
+Targeted,0.4,sars_cov_2,1,time_to_peak_infections,52.38,49.724999999999994,55.824999999999996,1.9445370888198348,-0.3753162373871125,-0.4533333333333333,-0.31305120910384066,0.04942032298833801,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,40%,100%
+Targeted,0.6000000000000001,flu,0.2,epidemic_final_size,0.5303608,0.501271,0.5610649999999999,0.01867228655149723,0.13515176903196185,0.1135449499723706,0.15676960021371025,0.014282244529125463,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,20%
-Targeted,0.6000000000000001,flu,0.2,peak_daily_incidence,12.729599999999994,15.15999999999995,10.579999999999924,1.1362540675933595,0.3134721237234296,0.38691159586682455,0.22174840085287528,0.03263342548812129,"Peak daily incidence
+Targeted,0.6000000000000001,flu,0.2,peak_daily_incidence,12.729599999999994,11.206999999999994,14.65500000000005,1.1362540675933595,0.3134721237234296,0.27267136728733143,0.3632107645816591,0.03263342548812129,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,20%
-Targeted,0.6000000000000001,flu,0.2,time_to_peak_infections,47.78,54,42,2.6247643237254725,-0.1534824658332468,-0.03529411764705882,-0.2558139534883721,0.05317889417075931,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,20%
-Targeted,0.6000000000000001,flu,0.4,epidemic_final_size,0.4118676,0.44588,0.36982,0.019689279747608642,0.32851161313386185,0.38490453063668423,0.29085819708632865,0.02029948381286889,"Final % of
+Targeted,0.6000000000000001,flu,0.2,time_to_peak_infections,47.78,44.225,52.275,2.6247643237254725,-0.1534824658332468,-0.24376172607879926,-0.06664325842696635,0.05317889417075931,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,20%
+Targeted,0.6000000000000001,flu,0.4,epidemic_final_size,0.4118676,0.37900199999999995,0.44361,0.019689279747608642,0.32851161313386185,0.301004125263734,0.36164001300756343,0.02029948381286889,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,40%
-Targeted,0.6000000000000001,flu,0.4,peak_daily_incidence,7.167599999999998,9.160000000000057,5.0600000000000644,0.8932023561207099,0.6137914777528626,0.7020023557125992,0.5310853530031601,0.034629918769300466,"Peak daily incidence
+Targeted,0.6000000000000001,flu,0.4,peak_daily_incidence,7.167599999999998,5.753999999999982,8.855000000000024,0.8932023561207099,0.6137914777528626,0.5605618234486942,0.6683211791152617,0.034629918769300466,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,40%
-Targeted,0.6000000000000001,flu,0.4,time_to_peak_infections,56.82,69,48.5,4.179346692428161,-0.37313779818886067,-0.10227272727272728,-0.7468354430379747,0.11217754403370173,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,40%
-Targeted,0.6000000000000001,flu,0.6000000000000001,epidemic_final_size,0.2476384,0.30562,0.18394,0.02731134288988697,0.5966602469042251,0.6856156423053258,0.5186271726443961,0.038090448446963326,"Final % of
+Targeted,0.6000000000000001,flu,0.4,time_to_peak_infections,56.82,51,62.775,4.179346692428161,-0.37313779818886067,-0.5270779319810889,-0.2181686046511628,0.11217754403370173,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,40%
+Targeted,0.6000000000000001,flu,0.6000000000000001,epidemic_final_size,0.2476384,0.199929,0.283505,0.02731134288988697,0.5966602469042251,0.5493315368757729,0.6640825859416417,0.038090448446963326,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,60%
-Targeted,0.6000000000000001,flu,0.6000000000000001,peak_daily_incidence,2.914000000000001,4.0200000000000236,2.040000000000042,0.4838831027664203,0.8430690594859259,0.880281690140843,0.7897545357524041,0.021602116152019398,"Peak daily incidence
+Targeted,0.6000000000000001,flu,0.6000000000000001,peak_daily_incidence,2.914000000000001,2.1999999999999797,3.8499999999999526,0.4838831027664203,0.8430690594859259,0.8042029947911263,0.8712867156208277,0.021602116152019398,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,60%
-Targeted,0.6000000000000001,flu,0.6000000000000001,time_to_peak_infections,62.94,84,41,9.43540877628045,-0.5221057096281541,0.05747126436781609,-1.0759493670886076,0.23693446883836397,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,60%
-Targeted,0.6000000000000001,flu,0.8,epidemic_final_size,0.0941332,0.13714,0.05602,0.01977257495025029,0.8468712110212323,0.9050186503899628,0.7836976751522033,0.029988976015311947,"Final % of
+Targeted,0.6000000000000001,flu,0.6000000000000001,time_to_peak_infections,62.94,46.5,79.74999999999999,9.43540877628045,-0.5221057096281541,-0.8344145569620253,-0.083575581395349,0.23693446883836397,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,60%
+Targeted,0.6000000000000001,flu,0.8,epidemic_final_size,0.0941332,0.06370300000000001,0.130556,0.01977257495025029,0.8468712110212323,0.7911497164187482,0.8938420813655118,0.029988976015311947,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,80%
-Targeted,0.6000000000000001,flu,0.8,peak_daily_incidence,1.3580000000000014,1.6399999999999748,1.0999999999999899,0.12389923489741701,0.9265555977339317,0.9380252100840297,0.9068100358422935,0.006775614786062736,"Peak daily incidence
+Targeted,0.6000000000000001,flu,0.8,peak_daily_incidence,1.3580000000000014,1.1689999999999479,1.5600000000000058,0.12389923489741701,0.9265555977339317,0.9154359379462006,0.9355876249764185,0.006775614786062736,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,80%
-Targeted,0.6000000000000001,flu,0.8,time_to_peak_infections,7.449999999999999,57,4,10.752906583803286,0.8172132455842347,0.9111111111111111,-0.425,0.2719473377361523,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,80%
-Targeted,0.6000000000000001,flu,1,epidemic_final_size,0.0365928,0.05794,0.02402,0.0077723295276071695,0.9403618234820535,0.9600492315880513,0.9037988975227469,0.012422655270835947,"Final % of
+Targeted,0.6000000000000001,flu,0.8,time_to_peak_infections,7.449999999999999,4,23.275,10.752906583803286,0.8172132455842347,0.4172292545710267,0.9096527068437181,0.2719473377361523,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,80%
+Targeted,0.6000000000000001,flu,1,epidemic_final_size,0.0365928,0.026431999999999997,0.048590999999999995,0.0077723295276071695,0.9403618234820535,0.9200488790855417,0.9576547613883403,0.012422655270835947,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,100%
-Targeted,0.6000000000000001,flu,1,peak_daily_incidence,1.1407999999999974,1.3999999999999568,0.9000000000000119,0.1272606196202194,0.9381569831800947,0.9565637065637058,0.9211469534050185,0.008081493542190106,"Peak daily incidence
+Targeted,0.6000000000000001,flu,1,peak_daily_incidence,1.1407999999999974,0.9689999999999699,1.3710000000000389,0.1272606196202194,0.9381569831800947,0.9234141385692451,0.9497072011778906,0.008081493542190106,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,60%,100%
-Targeted,0.6000000000000001,flu,1,time_to_peak_infections,4.03,4.5,4,0.1199489687410476,0.9026028438408915,0.9111111111111111,0.891566265060241,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,100%
-Targeted,0.6000000000000001,sars_cov_2,0.2,epidemic_final_size,0.8749352,0.8856,0.85716,0.005275075873329951,0.025473453392761834,0.03429996181405681,0.018951585676022505,0.0036539656479848107,"Final % of
+Targeted,0.6000000000000001,flu,1,time_to_peak_infections,4.03,4,4.274999999999999,0.1199489687410476,0.9026028438408915,0.8967032967032966,0.9096527068437181,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,60%,100%
+Targeted,0.6000000000000001,sars_cov_2,0.2,epidemic_final_size,0.8749352,0.867542,0.8818010000000001,0.005275075873329951,0.025473453392761834,0.020320563151556732,0.03179534846745738,0.0036539656479848107,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
-Targeted,0.6000000000000001,sars_cov_2,0.2,peak_daily_incidence,35.332,37.83999999999993,32.580000000000055,1.123580283318116,0.13107922008922016,0.18105986261040127,0.08009950248756101,0.022824942286477048,"Peak daily incidence
+Targeted,0.6000000000000001,sars_cov_2,0.2,peak_daily_incidence,35.332,33.54199999999998,36.98000000000001,1.123580283318116,0.13107922008922016,0.09829228243021323,0.16473369290409562,0.022824942286477048,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
-Targeted,0.6000000000000001,sars_cov_2,0.2,time_to_peak_infections,41.17,42.5,39.5,0.7733441824244853,-0.08101126176433049,-0.05063291139240506,-0.13333333333333333,0.019214116352781703,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
-Targeted,0.6000000000000001,sars_cov_2,0.4,epidemic_final_size,0.8399808,0.8542,0.8204,0.0064492758144315925,0.06441139349670096,0.07560563380281683,0.053932235001554196,0.004789866335203032,"Final % of
+Targeted,0.6000000000000001,sars_cov_2,0.2,time_to_peak_infections,41.17,40,42.5,0.7733441824244853,-0.08101126176433049,-0.10603508771929825,-0.051581751581751586,0.019214116352781703,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,20%
+Targeted,0.6000000000000001,sars_cov_2,0.4,epidemic_final_size,0.8399808,0.8291599999999999,0.8513790000000001,0.0064492758144315925,0.06441139349670096,0.057567702080216346,0.07193093513752111,0.004789866335203032,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
-Targeted,0.6000000000000001,sars_cov_2,0.4,peak_daily_incidence,29.2892,31.599999999999962,26.38000000000007,0.9788473854905125,0.2796976332848426,0.31881954523464034,0.24468636599274204,0.020024455332874277,"Peak daily incidence
+Targeted,0.6000000000000001,sars_cov_2,0.4,peak_daily_incidence,29.2892,28.062999999999988,31.054999999999993,0.9788473854905125,0.2796976332848426,0.25137145453661175,0.31496284658999263,0.020024455332874277,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
-Targeted,0.6000000000000001,sars_cov_2,0.4,time_to_peak_infections,45.39,48,43.5,1.0608525643393172,-0.19176456095935895,-0.13924050632911392,-0.23376623376623376,0.024246780940706546,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
-Targeted,0.6000000000000001,sars_cov_2,0.6000000000000001,epidemic_final_size,0.78327,0.80222,0.75706,0.008739316977000536,0.12758521235803327,0.14697464788732395,0.1093965096141036,0.007449205129256524,"Final % of
+Targeted,0.6000000000000001,sars_cov_2,0.4,time_to_peak_infections,45.39,43.725,47,1.0608525643393172,-0.19176456095935895,-0.2236842105263158,-0.142695681511471,0.024246780940706546,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,40%
+Targeted,0.6000000000000001,sars_cov_2,0.6000000000000001,epidemic_final_size,0.78327,0.767169,0.797552,0.008739316977000536,0.12758521235803327,0.1173657639905071,0.14059487379820879,0.007449205129256524,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
-Targeted,0.6000000000000001,sars_cov_2,0.6000000000000001,peak_daily_incidence,22.7452,24.959999999999983,19.81999999999995,0.9717966529546557,0.4406175520665188,0.49440389294403864,0.39719626168224537,0.02202421678997872,"Peak daily incidence
+Targeted,0.6000000000000001,sars_cov_2,0.6000000000000001,peak_daily_incidence,22.7452,20.936000000000007,24.229999999999908,0.9717966529546557,0.4406175520665188,0.40850553041729587,0.4778335464620615,0.02202421678997872,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
-Targeted,0.6000000000000001,sars_cov_2,0.6000000000000001,time_to_peak_infections,50.87,55,48,1.3917028183825304,-0.335926120487496,-0.24675324675324675,-0.44,0.04314192973290099,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
-Targeted,0.6000000000000001,sars_cov_2,0.8,epidemic_final_size,0.6886124,0.71682,0.64692,0.012782907522731049,0.23303363711638772,0.27107605633802806,0.20444957591367288,0.012040003939039654,"Final % of
+Targeted,0.6000000000000001,sars_cov_2,0.6000000000000001,time_to_peak_infections,50.87,49,53.05,1.3917028183825304,-0.335926120487496,-0.40564102564102567,-0.27312560856864654,0.04314192973290099,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,60%
+Targeted,0.6000000000000001,sars_cov_2,0.8,epidemic_final_size,0.6886124,0.669835,0.709276,0.012782907522731049,0.23303363711638772,0.21499686778005,0.24990241711822198,0.012040003939039654,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
-Targeted,0.6000000000000001,sars_cov_2,0.8,peak_daily_incidence,15.959599999999998,18.58000000000004,12.979999999999992,1.0114244551974323,0.6075750958284812,0.6640786749482395,0.5571973307912287,0.022664939649952053,"Peak daily incidence
+Targeted,0.6000000000000001,sars_cov_2,0.8,peak_daily_incidence,15.959599999999998,14.436000000000025,17.813000000000006,1.0114244551974323,0.6075750958284812,0.5685106450587856,0.6397612124712082,0.022664939649952053,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
-Targeted,0.6000000000000001,sars_cov_2,0.8,time_to_peak_infections,57.94,64,54,1.9837091623562988,-0.521533661126371,-0.38461538461538464,-0.6533333333333333,0.056423742498331826,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
-Targeted,0.6000000000000001,sars_cov_2,1,epidemic_final_size,0.538218,0.58122,0.48476,0.021059544057703793,0.40055738655118855,0.4537915492957746,0.3568986189440028,0.02225530326198568,"Final % of
+Targeted,0.6000000000000001,sars_cov_2,0.8,time_to_peak_infections,57.94,55,61.275,1.9837091623562988,-0.521533661126371,-0.6171392405063291,-0.43703007518797,0.056423742498331826,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,80%
+Targeted,0.6000000000000001,sars_cov_2,1,epidemic_final_size,0.538218,0.497933,0.569178,0.021059544057703793,0.40055738655118855,0.3674214702546583,0.4432832084833593,0.02225530326198568,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
-Targeted,0.6000000000000001,sars_cov_2,1,peak_daily_incidence,9.904800000000005,12.22000000000001,7.66,1.0279487003796697,0.7565084996439979,0.8039215686274511,0.7087702573879883,0.02392756552401672,"Peak daily incidence
+Targeted,0.6000000000000001,sars_cov_2,1,peak_daily_incidence,9.904800000000005,8.171000000000028,11.506000000000011,1.0279487003796697,0.7565084996439979,0.7167322811064041,0.7998809523809515,0.02392756552401672,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
-Targeted,0.6000000000000001,sars_cov_2,1,time_to_peak_infections,65.6,75.5,59.5,3.243517868497922,-0.7228546200790622,-0.5454545454545454,-1.0133333333333334,0.09213705657416942,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
-Targeted,0.8,flu,0.2,epidemic_final_size,0.5110656,0.54428,0.47654,0.017739582416915305,0.16657317897401083,0.19962533276366382,0.13451412158927722,0.01538757605753807,"Final % of
+Targeted,0.6000000000000001,sars_cov_2,1,time_to_peak_infections,65.6,61.45,71.05,3.243517868497922,-0.7228546200790622,-0.856296992481203,-0.5925824175824176,0.09213705657416942,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,60%,100%
+Targeted,0.8,flu,0.2,epidemic_final_size,0.5110656,0.4845,0.5394589999999999,0.017739582416915305,0.16657317897401083,0.14284753246342036,0.1888383566530952,0.01538757605753807,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,20%
-Targeted,0.8,flu,0.2,peak_daily_incidence,11.8672,13.939999999999952,9.500000000000064,1.1032401999453696,0.36002331400109955,0.44051825677266987,0.2953091684434962,0.034345485363872615,"Peak daily incidence
+Targeted,0.8,flu,0.2,peak_daily_incidence,11.8672,10.221000000000018,13.495000000000001,1.1032401999453696,0.36002331400109955,0.30835518214837543,0.4140650207501197,0.034345485363872615,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,20%
-Targeted,0.8,flu,0.2,time_to_peak_infections,48.36,54.5,42,2.4806187509883704,-0.16816568266655219,-0.03409090909090909,-0.345679012345679,0.06366148156848793,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,20%
-Targeted,0.8,flu,0.4,epidemic_final_size,0.3559776,0.39904,0.31092,0.02289950989226893,0.4198008906562261,0.4728382502543235,0.3689779738499408,0.026983536567810162,"Final % of
+Targeted,0.8,flu,0.2,time_to_peak_infections,48.36,44.724999999999994,52.824999999999996,2.4806187509883704,-0.16816568266655219,-0.2755111976630964,-0.04900602409638555,0.06366148156848793,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,20%
+Targeted,0.8,flu,0.4,epidemic_final_size,0.3559776,0.321571,0.393493,0.02289950989226893,0.4198008906562261,0.3792123977278341,0.4625985064963808,0.026983536567810162,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,40%
-Targeted,0.8,flu,0.4,peak_daily_incidence,5.483600000000002,6.979999999999986,3.8799999999999946,0.8052652244029043,0.7051256056061765,0.7812500000000028,0.640674394099049,0.029562305179932555,"Peak daily incidence
+Targeted,0.8,flu,0.4,peak_daily_incidence,5.483600000000002,4.24899999999998,6.85300000000002,0.8052652244029043,0.7051256056061765,0.6605523161645632,0.752085702291726,0.029562305179932555,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,40%
-Targeted,0.8,flu,0.4,time_to_peak_infections,59.02,79,48.5,5.744527120375941,-0.4242336274396252,-0.1511627906976744,-0.7954545454545454,0.12162248971472825,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,40%
-Targeted,0.8,flu,0.6000000000000001,epidemic_final_size,0.1330652,0.17986,0.07756,0.022984103756061226,0.7834282506525606,0.8722532830581199,0.7084170935736982,0.03425999521987848,"Final % of
+Targeted,0.8,flu,0.4,time_to_peak_infections,59.02,51.675,70.89999999999998,5.744527120375941,-0.4242336274396252,-0.64,-0.2950980392156863,0.12162248971472825,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,40%
+Targeted,0.8,flu,0.6000000000000001,epidemic_final_size,0.1330652,0.097757,0.17166199999999995,0.022984103756061226,0.7834282506525606,0.7296657059630502,0.8357518795957779,0.03425999521987848,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,60%
-Targeted,0.8,flu,0.6000000000000001,peak_daily_incidence,1.5632000000000001,2.0799999999999708,1.1400000000000299,0.20184293752462748,0.9156409698113499,0.9356597600872434,0.8947368421052647,0.009213283595981992,"Peak daily incidence
+Targeted,0.8,flu,0.6000000000000001,peak_daily_incidence,1.5632000000000001,1.3000000000000789,1.9020000000000146,0.20184293752462748,0.9156409698113499,0.9020619868448476,0.9296480390479622,0.009213283595981992,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,60%
-Targeted,0.8,flu,0.6000000000000001,time_to_peak_infections,23.040000000000003,69.5,4,22.739393131743864,0.4354300321973215,0.9111111111111111,-0.7375,0.5638292784205766,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,60%
-Targeted,0.8,flu,0.8,epidemic_final_size,0.0306592,0.03776,0.02326,0.0037971137481416766,0.9500002738264195,0.9612009092057077,0.9382347081091851,0.006033101045332765,"Final % of
+Targeted,0.8,flu,0.6000000000000001,time_to_peak_infections,23.040000000000003,4,59.37499999999999,22.739393131743864,0.4354300321973215,-0.492634493670886,0.9090909090909091,0.5638292784205766,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,60%
+Targeted,0.8,flu,0.8,epidemic_final_size,0.0306592,0.024589,0.036848000000000006,0.0037971137481416766,0.9500002738264195,0.9402962617197748,0.9595405586059069,0.006033101045332765,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,80%
-Targeted,0.8,flu,0.8,peak_daily_incidence,1.1608000000000063,1.5399999999999858,0.9200000000000319,0.11131569374293403,0.937101695955729,0.9522326064382125,0.922064777327936,0.007108092681417743,"Peak daily incidence
+Targeted,0.8,flu,0.8,peak_daily_incidence,1.1608000000000063,1.0199999999999598,1.3510000000000186,0.11131569374293403,0.937101695955729,0.923821305273766,0.9471913878163895,0.007108092681417743,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,80%
-Targeted,0.8,flu,0.8,time_to_peak_infections,4.04,4.5,4,0.13702375780893483,0.9023675497232444,0.9111111111111111,0.891566265060241,0.004702784842087747,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,80%
-Targeted,0.8,flu,1,epidemic_final_size,0.0154556,0.01962,0.0123,0.001518432543037425,0.9747959759883185,0.9791454730417091,0.9690585081217474,0.002359215263098663,"Final % of
+Targeted,0.8,flu,0.8,time_to_peak_infections,4.04,4,4.5,0.13702375780893483,0.9023675497232444,0.8950114591291063,0.9096527068437181,0.004702784842087747,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,80%
+Targeted,0.8,flu,1,epidemic_final_size,0.0154556,0.012969,0.017563000000000002,0.001518432543037425,0.9747959759883185,0.970772084240292,0.978485559803759,0.002359215263098663,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,100%
-Targeted,0.8,flu,1,peak_daily_incidence,0.9524000000000066,1.1599999999999389,0.7800000000000029,0.08665107133362634,0.9483904652556844,0.9584221748400852,0.9330985915492943,0.00574016292804947,"Peak daily incidence
+Targeted,0.8,flu,1,peak_daily_incidence,0.9524000000000066,0.827,1.1129999999999416,0.08665107133362634,0.9483904652556844,0.9380426997142439,0.9571448783248446,0.00574016292804947,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,80%,100%
-Targeted,0.8,flu,1,time_to_peak_infections,4.03,4.5,4,0.1199489687410476,0.9026028438408915,0.9111111111111111,0.891566265060241,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,100%
-Targeted,0.8,sars_cov_2,0.2,epidemic_final_size,0.8676224,0.8762,0.85536,0.004928387806103216,0.033618539111491416,0.039373951928451556,0.025686645168464372,0.0030786186228569487,"Final % of
+Targeted,0.8,flu,1,time_to_peak_infections,4.03,4,4.274999999999999,0.1199489687410476,0.9026028438408915,0.8967032967032966,0.9096527068437181,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,80%,100%
+Targeted,0.8,sars_cov_2,0.2,epidemic_final_size,0.8676224,0.8582460000000001,0.87507,0.004928387806103216,0.033618539111491416,0.02941424980823571,0.03906487056289458,0.0030786186228569487,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
-Targeted,0.8,sars_cov_2,0.2,peak_daily_incidence,34.15800000000001,36.65999999999991,32.00000000000003,0.9523526186261375,0.15987258678386562,0.20105062082139546,0.11453077699293364,0.02134901822861887,"Peak daily incidence
+Targeted,0.8,sars_cov_2,0.2,peak_daily_incidence,34.15800000000001,32.73000000000004,35.56000000000004,0.9523526186261375,0.15987258678386562,0.11958401334421268,0.19580648093759487,0.02134901822861887,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
-Targeted,0.8,sars_cov_2,0.2,time_to_peak_infections,41.7,45,39,1.0594569267279519,-0.09482308566478936,-0.05194805194805195,-0.14666666666666667,0.022222446791115485,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
-Targeted,0.8,sars_cov_2,0.4,epidemic_final_size,0.8185228,0.83294,0.80108,0.006326177567239547,0.0883114173897268,0.10149006992382095,0.07953283893600964,0.004803688177936821,"Final % of
+Targeted,0.8,sars_cov_2,0.2,time_to_peak_infections,41.7,40,43.5,1.0594569267279519,-0.09482308566478936,-0.13177489177489177,-0.06525641025641025,0.022222446791115485,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,20%
+Targeted,0.8,sars_cov_2,0.4,epidemic_final_size,0.8185228,0.807698,0.8287599999999999,0.006326177567239547,0.0883114173897268,0.08103341845417109,0.09693026580288752,0.004803688177936821,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
-Targeted,0.8,sars_cov_2,0.4,peak_daily_incidence,26.864,28.54000000000001,24.859999999999992,0.9855941955832317,0.33939351073343355,0.38345498783455223,0.2846347607052903,0.01921890878747251,"Peak daily incidence
+Targeted,0.8,sars_cov_2,0.4,peak_daily_incidence,26.864,25.20900000000001,28.39999999999998,0.9855941955832317,0.33939351073343355,0.31711062210496666,0.36989869130725006,0.01921890878747251,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
-Targeted,0.8,sars_cov_2,0.4,time_to_peak_infections,46.97,49.5,43.5,1.2713884423843769,-0.2332424639621376,-0.16,-0.29333333333333333,0.0300994616956926,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
-Targeted,0.8,sars_cov_2,0.6000000000000001,epidemic_final_size,0.734764,0.75334,0.70252,0.009913184788606597,0.18161753733360184,0.20842816901408442,0.16377281406812025,0.008828196009149025,"Final % of
+Targeted,0.8,sars_cov_2,0.4,time_to_peak_infections,46.97,45,49,1.2713884423843769,-0.2332424639621376,-0.2727272727272727,-0.18400681596884133,0.0300994616956926,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,40%
+Targeted,0.8,sars_cov_2,0.6000000000000001,epidemic_final_size,0.734764,0.717885,0.750386,0.009913184788606597,0.18161753733360184,0.1681843564209088,0.19680437587364388,0.008828196009149025,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
-Targeted,0.8,sars_cov_2,0.6000000000000001,peak_daily_incidence,18.3724,20.700000000000053,15.820000000000057,0.8222109565937816,0.5482732223161061,0.5905797101449249,0.5066730219256421,0.01568603118480388,"Peak daily incidence
+Targeted,0.8,sars_cov_2,0.6000000000000001,peak_daily_incidence,18.3724,17.251999999999992,19.88200000000006,0.8222109565937816,0.5482732223161061,0.5207205695579137,0.5701609187461038,0.01568603118480388,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
-Targeted,0.8,sars_cov_2,0.6000000000000001,time_to_peak_infections,55.11,60,52,1.4856112601641562,-0.4471565993408637,-0.3717948717948718,-0.5584415584415584,0.0423128044169874,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
-Targeted,0.8,sars_cov_2,0.8,epidemic_final_size,0.5735184,0.60088,0.5284,0.01472944619267328,0.36122586827039466,0.40978039899023744,0.3347035431839507,0.015045356231069928,"Final % of
+Targeted,0.8,sars_cov_2,0.6000000000000001,time_to_peak_infections,55.11,53.225,57,1.4856112601641562,-0.4471565993408637,-0.5066666666666667,-0.38553846153846155,0.0423128044169874,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,60%
+Targeted,0.8,sars_cov_2,0.8,epidemic_final_size,0.5735184,0.5531980000000001,0.5954740000000001,0.01472944619267328,0.36122586827039466,0.33956457319770017,0.3827673413957723,0.015045356231069928,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
-Targeted,0.8,sars_cov_2,0.8,peak_daily_incidence,9.740400000000006,11.440000000000005,8.340000000000014,0.595362897392708,0.7605370874721749,0.7838258164852254,0.727359389895138,0.012527173458759493,"Peak daily incidence
+Targeted,0.8,sars_cov_2,0.8,peak_daily_incidence,9.740400000000006,8.936000000000005,10.630000000000011,0.595362897392708,0.7605370874721749,0.740288932722304,0.7793871646012431,0.012527173458759493,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
-Targeted,0.8,sars_cov_2,0.8,time_to_peak_infections,69.65,74.5,63,2.903639517739692,-0.8290330449009466,-0.6578947368421053,-0.9863013698630136,0.08076868756856925,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
-Targeted,0.8,sars_cov_2,1,epidemic_final_size,0.2868892,0.34836,0.20946,0.0275832327684625,0.6804832800767929,0.7660344480932914,0.6108752960100085,0.0304115122638299,"Final % of
+Targeted,0.8,sars_cov_2,0.8,time_to_peak_infections,69.65,65.225,73.55,2.903639517739692,-0.8290330449009466,-0.9600462304409672,-0.7142857142857143,0.08076868756856925,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,80%
+Targeted,0.8,sars_cov_2,1,epidemic_final_size,0.2868892,0.255043,0.33743999999999996,0.0275832327684625,0.6804832800767929,0.625902651026919,0.7160074747773508,0.0304115122638299,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
-Targeted,0.8,sars_cov_2,1,peak_daily_incidence,2.9355999999999938,4.3999999999999595,1.7199999999999438,0.5342366669618664,0.9278448091323982,0.9554173146708155,0.8936684388593533,0.012895801764903552,"Peak daily incidence
+Targeted,0.8,sars_cov_2,1,peak_daily_incidence,2.9355999999999938,2.244999999999975,4.0839999999999765,0.5342366669618664,0.9278448091323982,0.9014874336019176,0.9447516116716509,0.012895801764903552,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
-Targeted,0.8,sars_cov_2,1,time_to_peak_infections,82.99,103.5,60.5,8.90854325112377,-1.179394417419241,-0.5512820512820513,-1.7466666666666666,0.23587561747282115,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
-Targeted,1,flu,0.2,epidemic_final_size,0.4963932,0.52758,0.46044,0.017073952764969456,0.19052412293096213,0.21932858596134278,0.16769794165930044,0.013080885522136374,"Final % of
+Targeted,0.8,sars_cov_2,1,time_to_peak_infections,82.99,69.9,96.82499999999999,8.90854325112377,-1.179394417419241,-1.536184210526316,-0.8380769230769233,0.23587561747282115,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,80%,100%
+Targeted,1,flu,0.2,epidemic_final_size,0.4963932,0.47085,0.524956,0.017073952764969456,0.19052412293096213,0.17261244676354828,0.21758098391882505,0.013080885522136374,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,20%
-Targeted,1,flu,0.2,peak_daily_incidence,11.1476,13.519999999999976,8.920000000000039,1.0365869427095424,0.39885548307345187,0.48794489092996307,0.3316831683168323,0.03184477804249996,"Peak daily incidence
+Targeted,1,flu,0.2,peak_daily_incidence,11.1476,9.714000000000006,12.838999999999988,1.0365869427095424,0.39885548307345187,0.3458752185931051,0.4470589189418507,0.03184477804249996,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,20%
-Targeted,1,flu,0.2,time_to_peak_infections,50.03,56.5,44,2.834571558166656,-0.20819708435034376,-0.046511627906976744,-0.3333333333333333,0.06647974543207354,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,20%
-Targeted,1,flu,0.4,epidemic_final_size,0.3194368,0.36312,0.27686,0.02315630627201293,0.4794137303046721,0.5360629607491533,0.4137173856884526,0.02884379978550448,"Final % of
+Targeted,1,flu,0.2,time_to_peak_infections,50.03,45.225,54,2.834571558166656,-0.20819708435034376,-0.3167953071935783,-0.11061797752808994,0.06647974543207354,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,20%
+Targeted,1,flu,0.4,epidemic_final_size,0.3194368,0.283623,0.358551,0.02315630627201293,0.4794137303046721,0.43234172787815395,0.5237733966392799,0.02884379978550448,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,40%
-Targeted,1,flu,0.4,peak_daily_incidence,4.545200000000005,6.059999999999954,3.2799999999999496,0.7162579628791333,0.755659418529419,0.8039215686274536,0.6986301369862982,0.027580734177430708,"Peak daily incidence
+Targeted,1,flu,0.4,peak_daily_incidence,4.545200000000005,3.475999999999985,5.720000000000009,0.7162579628791333,0.755659418529419,0.7172353505999127,0.7968494827010797,0.027580734177430708,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,40%
-Targeted,1,flu,0.4,time_to_peak_infections,61.43,77,48.5,7.071796527223403,-0.48439009091593993,-0.13953488372093023,-0.9240506329113924,0.17706235882631186,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,40%
-Targeted,1,flu,0.6000000000000001,epidemic_final_size,0.084136,0.1206,0.05122,0.014825738237461035,0.8630023663394593,0.9144565435232813,0.8062339331619537,0.022438765953124735,"Final % of
+Targeted,1,flu,0.4,time_to_peak_infections,61.43,51.725,73.82499999999999,7.071796527223403,-0.48439009091593993,-0.7796889157354274,-0.2092302106027597,0.17706235882631186,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,40%
+Targeted,1,flu,0.6000000000000001,epidemic_final_size,0.084136,0.065249,0.11047799999999999,0.014825738237461035,0.8630023663394593,0.8257614625294669,0.8917822373120801,0.022438765953124735,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,60%
-Targeted,1,flu,0.6000000000000001,peak_daily_incidence,1.3724000000000114,1.8200000000000438,1.020000000000021,0.16859031371211897,0.9257351038635409,0.94407894736842,0.8931924882629086,0.009634118221551293,"Peak daily incidence
+Targeted,1,flu,0.6000000000000001,peak_daily_incidence,1.3724000000000114,1.1200000000000099,1.6710000000000056,0.16859031371211897,0.9257351038635409,0.9113186462767091,0.9387156756272019,0.009634118221551293,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,60%
-Targeted,1,flu,0.6000000000000001,time_to_peak_infections,5.35,31.5,4,5.337822303034778,0.8694865973422921,0.9111111111111111,0.18181818181818182,0.13599090899835312,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,60%
-Targeted,1,flu,0.8,epidemic_final_size,0.01991,0.02458,0.01648,0.0020594600045167376,0.9674903235934454,0.9739866144715241,0.9584783269705057,0.003639423025689,"Final % of
+Targeted,1,flu,0.6000000000000001,time_to_peak_infections,5.35,4,13.574999999999953,5.337822303034778,0.8694865973422921,0.6762048192771085,0.9096527068437181,0.13599090899835312,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,60%
+Targeted,1,flu,0.8,epidemic_final_size,0.01991,0.017074,0.023795999999999998,0.0020594600045167376,0.9674903235934454,0.9605435308096743,0.9726583629268774,0.003639423025689,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,80%
-Targeted,1,flu,0.8,peak_daily_incidence,1.0399999999999987,1.3400000000000079,0.6599999999999939,0.11626851399644071,0.9436320017132788,0.9662231320368478,0.928799149840595,0.0071522046216796805,"Peak daily incidence
+Targeted,1,flu,0.8,peak_daily_incidence,1.0399999999999987,0.9069999999999689,1.2550000000000225,0.11626851399644071,0.9436320017132788,0.9327331040506613,0.9551772236619578,0.0071522046216796805,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,80%
-Targeted,1,flu,0.8,time_to_peak_infections,4.04,4.5,4,0.13702375780893483,0.9023675497232444,0.9111111111111111,0.891566265060241,0.004702784842087747,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,80%
-Targeted,1,flu,1,epidemic_final_size,0.0111476,0.01264,0.00978,5.869170925006256e-4,0.9818113961803733,0.984006813665184,0.9794751883606132,9.911056297883499e-4,"Final % of
+Targeted,1,flu,0.8,time_to_peak_infections,4.04,4,4.5,0.13702375780893483,0.9023675497232444,0.8950114591291063,0.9096527068437181,0.004702784842087747,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,80%
+Targeted,1,flu,1,epidemic_final_size,0.0111476,0.010266,0.012197,5.869170925006256e-4,0.9818113961803733,0.9803190428202184,0.9834606113558162,9.911056297883499e-4,"Final % of
 population infected","Final size
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,100%
-Targeted,1,flu,1,peak_daily_incidence,0.8175999999999983,1.0399999999999299,0.6199999999999539,0.09237368650856913,0.9556807149323125,0.9700772200772222,0.9424882629107993,0.005861831058114735,"Peak daily incidence
+Targeted,1,flu,1,peak_daily_incidence,0.8175999999999983,0.6800000000000139,0.960000000000022,0.09237368650856913,0.9556807149323125,0.9448145550589806,0.9639344460522128,0.005861831058114735,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",Influenza,Coverage strategy,Efficacy,100%,100%
-Targeted,1,flu,1,time_to_peak_infections,4.03,4.5,4,0.1199489687410476,0.9026028438408915,0.9111111111111111,0.891566265060241,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,100%
-Targeted,1,sars_cov_2,0.2,epidemic_final_size,0.8610412,0.87092,0.84554,0.005024300800172328,0.04094909666219426,0.0480636391996079,0.0337616640313565,0.003241816556909644,"Final % of
+Targeted,1,flu,1,time_to_peak_infections,4.03,4,4.274999999999999,0.1199489687410476,0.9026028438408915,0.8967032967032966,0.9096527068437181,0.004574146200861539,Time to peak infections,Time to peak infections,Influenza,Coverage strategy,Efficacy,100%,100%
+Targeted,1,sars_cov_2,0.2,epidemic_final_size,0.8610412,0.8525469999999999,0.868833,0.005024300800172328,0.04094909666219426,0.03612236022177033,0.04598772026003087,0.003241816556909644,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
-Targeted,1,sars_cov_2,0.2,peak_daily_incidence,33.3208,35.49999999999998,30.93999999999997,1.0028039057908615,0.18049670054656686,0.2113702623906727,0.12320633349826773,0.02160044602726578,"Peak daily incidence
+Targeted,1,sars_cov_2,0.2,peak_daily_incidence,33.3208,32.055999999999976,35.24900000000004,1.0028039057908615,0.18049670054656686,0.14513891386441236,0.2075176833741666,0.02160044602726578,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
-Targeted,1,sars_cov_2,0.2,time_to_peak_infections,42,44,40,0.9583148474999099,-0.1027894138529149,-0.0641025641025641,-0.16216216216216217,0.023643766259723944,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
-Targeted,1,sars_cov_2,0.4,epidemic_final_size,0.8006856,0.81532,0.7805,0.007123390662501411,0.1081822872731384,0.12056338028169013,0.09769820971867,0.0055983917652187255,"Final % of
+Targeted,1,sars_cov_2,0.2,time_to_peak_infections,42,40.5,43.5,0.9583148474999099,-0.1027894138529149,-0.1528421052631579,-0.06618421052631579,0.023643766259723944,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,20%
+Targeted,1,sars_cov_2,0.4,epidemic_final_size,0.8006856,0.789447,0.811726,0.007123390662501411,0.1081822872731384,0.09901255443055812,0.11648092623611044,0.0055983917652187255,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
-Targeted,1,sars_cov_2,0.4,peak_daily_incidence,25.093999999999998,27.259999999999952,23.2,0.8963440483771982,0.3828781629275731,0.41617647058823737,0.34508816120906766,0.018534628434333674,"Peak daily incidence
+Targeted,1,sars_cov_2,0.4,peak_daily_incidence,25.093999999999998,23.83799999999997,26.48000000000001,0.8963440483771982,0.3828781629275731,0.3545795414124263,0.41107368168181224,0.018534628434333674,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
-Targeted,1,sars_cov_2,0.4,time_to_peak_infections,48.23,51,46,1.1702520223944792,-0.2663174544192988,-0.21052631578947367,-0.32,0.02646828089211296,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
-Targeted,1,sars_cov_2,0.6000000000000001,epidemic_final_size,0.68953,0.70976,0.66702,0.0095823845611387945,0.23200242296128734,0.24842816901408454,0.2174123977330364,0.008370352939652465,"Final % of
+Targeted,1,sars_cov_2,0.4,time_to_peak_infections,48.23,46.224999999999994,50.5,1.1702520223944792,-0.2663174544192988,-0.3098901098901099,-0.2203544303797469,0.02646828089211296,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,40%
+Targeted,1,sars_cov_2,0.6000000000000001,epidemic_final_size,0.68953,0.674401,0.701131,0.0095823845611387945,0.23200242296128734,0.22024024464591413,0.24642315900027667,0.008370352939652465,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
-Targeted,1,sars_cov_2,0.6000000000000001,peak_daily_incidence,15.561199999999994,16.939999999999955,13.479999999999936,0.755220308443646,0.6174531185158908,0.6511387163561083,0.5873330034636339,0.013633314499619601,"Peak daily incidence
+Targeted,1,sars_cov_2,0.6000000000000001,peak_daily_incidence,15.561199999999994,14.328999999999958,16.62399999999997,0.755220308443646,0.6174531185158908,0.5984511693743444,0.638862520312395,0.013633314499619601,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
-Targeted,1,sars_cov_2,0.6000000000000001,time_to_peak_infections,59.34,63.5,56,2.081110378659254,-0.5581285599212698,-0.4358974358974359,-0.6710526315789473,0.05431646569251923,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
-Targeted,1,sars_cov_2,0.8,epidemic_final_size,0.4524916,0.4798,0.41282,0.013742560192812007,0.49604213264133046,0.5348507042253521,0.4680709534368071,0.013730582921440842,"Final % of
+Targeted,1,sars_cov_2,0.6000000000000001,time_to_peak_infections,59.34,56,62.775,2.081110378659254,-0.5581285599212698,-0.6456969696969697,-0.47676008202323994,0.05431646569251923,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,60%
+Targeted,1,sars_cov_2,0.8,epidemic_final_size,0.4524916,0.433048,0.4721449999999999,0.013742560192812007,0.49604213264133046,0.4753342919739123,0.5168468068424528,0.013730582921440842,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
-Targeted,1,sars_cov_2,0.8,peak_daily_incidence,5.490399999999993,6.480000000000041,4.6999999999999265,0.41872966292375063,0.8650441231518678,0.884690873405301,0.846153846153846,0.008932882929124497,"Peak daily incidence
+Targeted,1,sars_cov_2,0.8,peak_daily_incidence,5.490399999999993,4.801000000000038,6.163999999999946,0.41872966292375063,0.8650441231518678,0.8509122866669596,0.8796902845307022,0.008932882929124497,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
-Targeted,1,sars_cov_2,0.8,time_to_peak_infections,81.72,94,74,4.392897793075565,-1.1453020880711406,-0.9733333333333334,-1.4415584415584415,0.10520800986604403,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
-Targeted,1,sars_cov_2,1,epidemic_final_size,0.042838,0.0577,0.0303,0.006656946962169883,0.9522871549229971,0.9664971251658558,0.9357689910054324,0.007399039228013108,"Final % of
+Targeted,1,sars_cov_2,0.8,time_to_peak_infections,81.72,75,89.6,4.392897793075565,-1.1453020880711406,-1.3118984896382155,-0.9797142857142858,0.10520800986604403,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,80%
+Targeted,1,sars_cov_2,1,epidemic_final_size,0.042838,0.032054,0.053114999999999996,0.006656946962169883,0.9522871549229971,0.9410166376179865,0.9641301550921181,0.007399039228013108,"Final % of
 population infected","Final size
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
-Targeted,1,sars_cov_2,1,peak_daily_incidence,0.9132000000000073,1.1400000000000299,0.7200000000000539,0.07882918759143795,0.9775300715335236,0.9820179820179806,0.971837944664031,0.0020418222844325942,"Peak daily incidence
+Targeted,1,sars_cov_2,1,peak_daily_incidence,0.9132000000000073,0.7890000000000119,1.0419999999999816,0.07882918759143795,0.9775300715335236,0.9741347998534207,0.9805508956112333,0.0020418222844325942,"Peak daily incidence
 per 1,000 population","Peak incidence
 reduction (%)",SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
-Targeted,1,sars_cov_2,1,time_to_peak_infections,7.66,17,5,3.099440370816141,0.7981866243347995,0.8734177215189873,0.5466666666666666,0.08361439297371032,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
+Targeted,1,sars_cov_2,1,time_to_peak_infections,7.66,5,14.324999999999996,3.099440370816141,0.7981866243347995,0.6230263157894737,0.871045621045621,0.08361439297371032,Time to peak infections,Time to peak infections,SARS-CoV-2,Coverage strategy,Efficacy,100%,100%
