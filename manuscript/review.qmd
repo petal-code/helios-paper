@@ -865,7 +865,7 @@ knitr::include_graphics(here::here("figures", "computational_performance", "plot
 
 In the Methods, we have added the following where we introduce the `helios` package:
 
-> Line X: “A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor, with run time increasing approximately linearly with the duration simulated (see Supplementary Information for scaling with population size).”
+> Line X: “A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor (see Supplementary Information for further information).”
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 The model is described as stochastic and individual based, with individuals progressing through susceptible, exposed, infectious and recovered states.
