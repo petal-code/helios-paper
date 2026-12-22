@@ -337,7 +337,7 @@ Following @blatchley2023quantitative, we described airborne pathogen concentrati
 $$\nu \frac{dC\left({t}\right)}{dt}=-QC\left({t}\right)-{k}_{\mathrm{D}}\nu C\left({t}\right)+I\pi ,$$
 
 where $\nu$ is room volume, $Q$ is air flow rate, $I$ is the number of infectious occupants, ${k}_{\mathrm{D}}=0.64{h}^{-1}$ is a pathogen decay constant [@blatchley2023quantitative], and $\pi =27$ virions per person per hour is the emission rate [@blatchley2023quantitative].
-The decay constant is the rate at which airborne virus loses infectivity, regardless of ventilation; the value used corresponds to a half-life of approximately 65 minutes.
+The decay constant is the rate at which airborne virus loses infectivity, regardless of ventilation; the value used corresponds to a half-life of approximately 65 minutes, consistent with experimental measurements for SARS-CoV-2 aerosols [@vandoremalen2020aerosol].
 We assumed room volume $\nu =N{D}_{s}H$ where $N$ is the maximum room occupancy, ${D}_{s}$ is floor area (${m}^{2}$) per person (${D}_{\mathrm{household}}=20$, ${D}_{\mathrm{school}}=3.33$, ${D}_{\mathrm{workplace}}=10$, ${D}_{\mathrm{leisure}}=2$ [@kelechava2022ventilation]), and $H=2.5m$ is the room height.
 We evaluated the steady-state concentration for one infectious occupant ($I=1$),
 
