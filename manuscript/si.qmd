@@ -272,8 +272,8 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 
 | Parameter | Influenza A/B | SARS-CoV-2 |
 |:---|:---:|:---:|
-| $\sigma$, gamma mean for exposed duration (days) | 1 | 2 |
-| $\delta$, gamma mean for infectious duration (days) | 2 | 4 |
+| $\sigma$, gamma mean for exposed duration (days)\* | 1 | 2 |
+| $\delta$, gamma mean for infectious duration (days)\* | 2 | 4 |
 | $\beta_{\text{household}}$ | 0.207 | 0.24 |
 | $\beta_{\text{school}}$ | 0.207 | 0.24 |
 | $\beta_{\text{workplace}}$ | 0.207 | 0.24 |
@@ -281,6 +281,20 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 | $\beta_{\text{community}}$ | 0.069 | 0.08 |
 
   : Pathogen parameters required to generate epidemic final sizes for pathogens with $R_{0}$ values equivalent to those of influenza A/B and SARS-CoV-2. {#tbl-archetype-params}
+
+```{=latex}
+\begingroup
+\footnotesize
+\setstretch{1.1}
+```
+
+`\noindent`{=latex}\* The mean time spent in each state is 1.5 days longer than the gamma mean shown: one day is added to each sampled duration, and each state is occupied for one further 0.5-day timestep (Section @sec-disease-states).
+The resulting mean latent and infectious periods are 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
+
+```{=latex}
+\par
+\endgroup
+```
 
 Natural history parameters for each archetype, with supporting references, are given in Table @tbl-natural-history.
 The latent and infectious periods in this table are the mean times spent in the exposed and infectious states (Section @sec-disease-states), rather than the gamma means $\sigma$ and $\delta$ in Table @tbl-archetype-params.
