@@ -19,8 +19,8 @@ table_data <- data.frame(
   ),
   "Source(s)" = c(
     "[@liu2020the; @biggerstaff2014estimates]",
-    "Supported by [@tuite2010estimated; @zhao2021estimating; @li2020substantial; @xin2022estimating]",
-    "Supported by [@tuite2010estimated; @cauchemez2004a; @carrat2008time; @suess2012comparison; @hakki2022onset; @wu2023duration; @killingley2022safety]",
+    "Supported by [@tuite2010estimated; @zhao2021estimating; @li2020substantial]",
+    "Supported by [@tuite2010estimated; @cauchemez2004a; @hakki2022onset; @wu2023duration; @killingley2022safety]",
     "Model assumption; see [@ranjeva2019agespecific; @wraith2022homotypic; @cohen2021asymptomatic; @bobrovitz2023protective]"
   ),
   check.names = FALSE,

@@ -471,18 +471,18 @@ In the subsection “Disease and AQI scenario modelling”, pathogen archetype n
 
 Thank you for raising this point.
 We agree that the natural history features of the pathogen archetypes should be appropriately referenced.
-We have added references to the subsection “Disease and AQI scenario modelling”, and to the corresponding rows of Table 1:
+We have added supporting references for these features to Table 1, and have added a table to the “Pathogen archetypes” section of the Supplementary Information.
+The new table lists the value used for each parameter alongside selected published estimates, with notes on what each study measured.
+We refer to both in the subsection “Disease and AQI scenario modelling”:
 
-> Line X: “These values are supported by published estimates of the latent period [@tuite2010estimated; @zhao2021estimating; @li2020substantial; @xin2022estimating], infectious period [@tuite2010estimated; @cauchemez2004a; @carrat2008time; @suess2012comparison; @hakki2022onset; @wu2023duration; @killingley2022safety], and reproduction number [@biggerstaff2014estimates; @liu2020the].
-> Natural history parameters for each archetype, with supporting references, are given in Table 1 and the Supplementary Information.”
+> Line X: “Natural history parameters for each archetype, with supporting references, are given in Table 1 and the Supplementary Information.”
 
 We have also added references for the assumed mean duration of immunity in the same subsection:
 
 > Line X: “The assumed duration of immunity is a simplification, as protection against reinfection varies by virus strain and time since infection [@ranjeva2019agespecific; @wraith2022homotypic; @cohen2021asymptomatic; @bobrovitz2023protective].”
 
-In addition, we have added a table to the “Pathogen archetypes” section of the Supplementary Information, which lists the value used for each parameter alongside published estimates, with notes on how the two compare.
-Our archetypes are loosely based on influenza A/B and SARS-CoV-2, and are not intended as precise representations of either virus.
-The values we use are supported by the published estimates, though these vary between studies, particularly for the generation time and duration of immunity, and the table notes where our values differ from them.
+Our aim is to represent broad archetypes of transmission that are reflective of influenza A/B and SARS-CoV-2, rather than to match either virus precisely.
+The values we use are broadly supported by the estimates listed, though these vary between studies, particularly for the generation time and duration of immunity.
 
 The mean latent and infectious periods now given in the manuscript also differ from those in the original submission, which did not correspond to the mean durations in the simulations.
 Please see our response to Reviewer 3 Comment 7 for further details.
