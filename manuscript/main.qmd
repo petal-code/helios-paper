@@ -328,7 +328,7 @@ This connects observed variation in ventilation to differences in transmission r
 We represent interventions as assumed proportional reductions in location-specific force of infection to compare efficacy, coverage, and allocation strategies; the efficacy achievable with specific ventilation, filtration, or disinfection must be established separately.
 A flowchart in the Supplementary Information summarises the framework, showing which aspects of transmission are set using epidemiological estimates, which are informed by the indoor-air model, and how these are combined in the individual-based simulation.
 This framework (described in further detail below) is implemented in R as an open-source package [@helios], built using the *individual* R package; package documentation, vignettes, and source code are publicly available.
-Further model details are provided below, but see [https://petal-code.github.io/helios/](https://petal-code.github.io/helios/) for full details.
+Further model details are provided below and in the Supplementary Information, and package documentation is available at [https://petal-code.github.io/helios/](https://petal-code.github.io/helios/).
 A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r format_result(performance_value("total_seconds_median", years = 40) / 60)` minutes on a single core of a 2.3 GHz Intel Xeon processor (see Supplementary Information for further information).
 
 ## Transmission dynamics and calculation of individual force of infection
@@ -387,6 +387,7 @@ Holding the other exposure parameters fixed, the lower and upper ends of the ACH
 The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.
 This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
 Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.
+The Wells–Riley infection probability $P_i(\tau)$ therefore affects the force of infection only through $\gamma_{j,s}$.
 
 ## Modelling the impact of air quality interventions
 
@@ -396,6 +397,7 @@ Given substantial heterogeneity between different AQIs in terms of changes to eA
 $${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right),$$
 
 where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection, rather than in ventilation rate, clean air delivery or airborne pathogen concentration.
+We therefore model AQIs as acting directly on the force of infection, without changing the Wells–Riley infection probability $P_i(\tau)$ or the multipliers $\gamma_{j,s}$, which are set before the simulation starts.
 If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).
 
 With this formulation, we then carried out a suite of sensitivity analyses varying AQI efficacy, coverage level (i.e. the target proportion of combined eligible non-household floor area receiving AQI installation), and allocation strategy (randomly distributed across locations vs. targeted to highest-risk eligible locations).
@@ -692,6 +694,11 @@ knitr::kable(
 ```
 
 : Simulation parameter settings {#tbl-simulation}
+
+# Data and code availability
+
+The code used to run the simulations, analyse the results and produce the figures is available at <https://github.com/petal-code/helios-paper>, along with summary results.
+The simulations used version 1.0 of the `helios` package, which is available at <https://github.com/petal-code/helios/tree/helios-v1.0> and includes the household and school data used to generate the synthetic population.
 
 # Acknowledgements
 

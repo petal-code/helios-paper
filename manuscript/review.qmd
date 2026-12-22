@@ -516,15 +516,28 @@ Can the authors ensure that this is explained in full in the main text, as it is
 
 **Response**
 
-We have revised the Methods to clarify how the Wells–Riley calculations inform location-specific transmission risk and how this enters the population model.
+We agree that this connection was not clear, and have revised the Methods to explain it.
+
+$P(t)$ does not appear in the formulation of $\lambda$ because it is not calculated during the simulation.
+We use it beforehand, to determine how much transmission risk varies between locations of the same setting type.
+This variation enters $\lambda$ through the location-specific multiplier $\gamma_{j,s}$:
 
 > Line X: “The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.
 > This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
-> Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
+> Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.
+> The Wells–Riley infection probability $P_i(\tau)$ therefore affects the force of infection only through $\gamma_{j,s}$.”
 
-We have also clarified the distinction between this parameterisation and the assumed intervention effects.
+In our model, AQIs do not change $P(t)$.
+We instead assume that they reduce $\lambda$ directly, by a proportion equal to their efficacy, and now state this where we introduce the intervention model:
+
+> Line X: “We therefore model AQIs as acting directly on the force of infection, without changing the Wells–Riley infection probability $P_i(\tau)$ or the multipliers $\gamma_{j,s}$, which are set before the simulation starts.”
+
+We have also clarified how these assumed effects should be interpreted:
 
 > Line X: “We represent interventions as assumed proportional reductions in location-specific force of infection to compare efficacy, coverage, and allocation strategies; the efficacy achievable with specific ventilation, filtration, or disinfection must be established separately.”
+
+Finally, we have added a flowchart of the framework to the Supplementary Information, reproduced in our response to Reviewer 1 Comment 1 (@fig-flowchart-review).
+It shows how the Wells–Riley calculations (panel C) and AQIs (panel E) each enter the force of infection.
 
 ::: {.callout-note collapse="true" title="Comment 2"}
 This is a conceptual issue.
@@ -786,11 +799,13 @@ Please ensure the model github is up to date so that I can review this.
 
 Thank you for this comment.
 We clarify that `helios` was originally developed to model UVC interventions, but can be applied more generally to IAQ control measures.
-The code specific to this manuscript is available in the repository [`helios-paper`](https://github.com/petal-code/helios-paper).
+The code specific to this manuscript is available in the repository [`helios-paper`](https://github.com/petal-code/helios-paper), as we now state in a “Data and code availability” section.
 We have fixed the failing model checks, which now pass on the main branch of the [`helios`](https://github.com/petal-code/helios) repository.
 The package documentation has moved to <https://petal-code.github.io/helios/>.
 
-*Draft response: the vignettes remain to be addressed. The technical model description still opens with a warning that it is not up to date, and does not describe interventions.*
+The technical vignette in the package documentation has not yet been updated to reflect recent changes to the model.
+The Supplementary Information describes the version of the model used in this study, including how AQIs are represented, and should be used in its place.
+We have revised the Methods to refer readers to the Supplementary Information for further details of the model.
 
 ::: {.callout-note collapse="true" title="Comment 11"}
 Claude is a co-author in the github repo, but the use of AI tools is not mentioned in the paper.
