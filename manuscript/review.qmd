@@ -253,9 +253,15 @@ Similarly, previous work has highlighted that aggregated mobile network data can
 
 **Response**
 
-*Response to be added.*
+Thank you for this suggestion.
+We have reviewed the model inputs and their sources, and have:
 
-**Charlie**: This is vague but let's find a couple of examples of this and just address them to show we're taking this seriously (if there are any, this is fair comment).
+- added supporting references for the pathogen natural history parameters to Table 1, along with a new table in the Supplementary Information comparing the values we use with published estimates (please also see our response to Reviewer 2 Comment 6);
+- corrected and expanded the sources in Table 2, distinguishing inputs taken from the literature from modelling assumptions;
+- reported the ventilation range used for each setting type in the Supplementary Information, with the original studies; and
+- explained in the Supplementary Information which of the indoor-air inputs materially affect between-location variation in risk.
+
+Where we found no suitable data, such as for leisure venue size and visit frequency, we now state this explicitly.
 
 ::: {.callout-note collapse="true" title="Comment 11"}
 - In the background it is said that "…we lack a coherent framework to quantify the impact of IAQ interventions in airborne transmission dynamics".
