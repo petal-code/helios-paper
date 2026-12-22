@@ -572,8 +572,10 @@ We also neglect inter-room airflows and building-scale transport, representing b
 These simplifications were chosen for computational tractability at population scale, but they omit mechanisms that can materially influence risk in specific spaces [@noakes2009mathematical; @mukherjee2022a].
 Further refining our current representation of indoor space and adding more realistic spatial structure and airflow within a particular location, such as computational fluid dynamics (CFD) models with our existing IBM would be valuable.
 
-A further key limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
-Modelling AQIs in this way would be more mechanistically consistent, and would capture how the impact of an intervention depends on the baseline ventilation of the location in which it is installed.
+A further limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
+This approach does not capture heterogeneity in intervention efficacy arising from differences in baseline ventilation, room characteristics or intervention implementation.
+For example, a given increase in eACH would produce a greater proportional reduction in the long-range airborne force of infection in less well-ventilated locations.
+Such heterogeneity could affect the relative benefits of targeted and random allocation if intervention efficacy is correlated with baseline transmission risk.
 At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
 For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments [@dalporto2022characterizing; @ackley2022effectiveness].
 However, parameterising such an approach is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
