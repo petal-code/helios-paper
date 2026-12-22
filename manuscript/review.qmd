@@ -544,9 +544,8 @@ Supplementary plots showing how mean values change with # of simulations may be 
 
 **Response**
 
-*Response to be added.*
-
-**Charlie**: Seem my comment above and agree with this reviewer - this is the sensitivity analysis I'm proposing.
+Based on our sensitivity analysis, we increased the number of stochastic replicates per scenario from 25 to 50 to improve the precision of our estimates.
+Please see our response to Reviewer 1 Comment 12 for further details.
 
 ::: {.callout-note collapse="true" title="Comment 15"}
 Methods: “For endemic scenarios we computed…”, also say what you compute for epidemic scenarios.
