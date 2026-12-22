@@ -19,6 +19,23 @@ format:
     toc: true
 ---
 
+```{r}
+#| include: false
+here::i_am("manuscript/review.qmd")
+
+sample_size_dir <- here::here("scripts", "sample_size")
+precision <- readr::read_csv(
+  file.path(sample_size_dir, "sample-size-epidemic.csv"),
+  show_col_types = FALSE
+)
+
+max_mcse <- function(replicates) {
+  values <- precision$mcse_percentage_points[precision$n == replicates]
+  stopifnot(length(values) == 4, all(is.finite(values)))
+  sprintf("%.2f", max(values))
+}
+```
+
 {{< pagebreak >}}
 
 # Reviewer 1
@@ -243,10 +260,27 @@ Was there a sensitivity assessment made say with 10 or 100x larger ?
 
 **Response**
 
-*Response to be added.*
+We increased the number of stochastic replicates per scenario from 25 to 50.
+To assess the gain in precision, we used bootstrap resampling to compare batches of up to 100 replicates in a representative epidemic scenario for each pathogen archetype (@fig-replicate-sensitivity).
+Across the two pathogen archetypes and two outcomes, the largest Monte Carlo standard error of the estimated mean percentage reduction fell from `r max_mcse(25)` percentage points at 25 replicates to `r max_mcse(50)` at 50 and `r max_mcse(100)` at 100.
+We chose 50 replicates to balance precision against computational cost.
+The 5th and 95th percentiles remained less precisely estimated than the means.
 
-**Charlie**: I think we can just do a set of runs with 10, 25, 50 and 100 and show that the mean and error bars are pretty similar from 25 onwards, or something like that.
-Basically some very small analysis to show it's not a big issue.
+```{r}
+#| label: fig-replicate-sensitivity
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   Monte Carlo precision of estimated reductions in final epidemic size and peak daily incidence as the number of replicates increases.
+#|   For each pathogen archetype (influenza-like and SARS-CoV-2-like), we paired 100 intervention runs (random allocation, 40% coverage, 60% efficacy) with 100 no-intervention runs by iteration.
+#|   For each pair, we expressed the difference between baseline and intervention outcomes as a percentage of baseline.
+#|   At each batch size (10, 25, 50 or 100 pairs), we drew 1,000 bootstrap samples with replacement from the 100 paired reductions.
+#|   Within each sample, we calculated the 5th percentile, mean and 95th percentile of the reductions (columns).
+#|   We estimated the Monte Carlo standard error of each mean as its standard deviation across bootstrap samples.
+#|   Points show the median of each statistic across bootstrap samples. Bars show its central 90% sampling interval (5th to 95th percentiles across samples).
+#|   Dashed lines show each statistic calculated from all 100 pairs.
+knitr::include_graphics(file.path(sample_size_dir, "sample-size-epidemic.png"))
+```
 
 ::: {.callout-note collapse="true" title="Comment 13"}
 - The definition of "high-risk settings" (i.e. list of locations) should be stated explicitly in the main manuscript .
@@ -526,9 +560,8 @@ Supplementary plots showing how mean values change with # of simulations may be 
 
 **Response**
 
-*Response to be added.*
-
-**Charlie**: Seem my comment above and agree with this reviewer - this is the sensitivity analysis I'm proposing.
+Based on our sensitivity analysis, we increased the number of stochastic replicates per scenario from 25 to 50 to improve the precision of our estimates.
+Please see our response to Reviewer 1 Comment 12 for further details.
 
 ::: {.callout-note collapse="true" title="Comment 15"}
 Methods: “For endemic scenarios we computed…”, also say what you compute for epidemic scenarios.
