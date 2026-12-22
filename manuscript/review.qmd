@@ -850,7 +850,7 @@ Our revised endemic analyses comprise `r format(endemic_runs, big.mark = ",")` s
 As each simulation runs on a single core, these can be run in parallel, and we ran them on a multi-core workstation with a 2.3 GHz Intel Xeon processor.
 
 We have added a section on computational performance to the Supplementary Information, including a new figure (reproduced below as @fig-performance-review) showing how run time scales with population size and the duration simulated.
-Run time increased approximately linearly with the duration simulated, and slightly super-linearly with population size.
+Run time increased approximately linearly with the duration simulated, and super-linearly with population size.
 We have also updated the Supplementary Information to state the hardware on which the simulations were run.
 
 ```{r}
@@ -865,7 +865,7 @@ knitr::include_graphics(here::here("figures", "computational_performance", "plot
 
 In the Methods, we have added the following where we introduce the `helios` package:
 
-> Line X: “A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor, with run time increasing approximately linearly with the duration simulated and population size (see Supplementary Information).”
+> Line X: “A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r minutes("total_seconds_median", years = 40)` minutes on a single core of a 2.3 GHz Intel Xeon processor, with run time increasing approximately linearly with the duration simulated (see Supplementary Information for scaling with population size).”
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 The model is described as stochastic and individual based, with individuals progressing through susceptible, exposed, infectious and recovered states.
