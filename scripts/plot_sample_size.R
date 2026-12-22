@@ -62,6 +62,7 @@ sampling_intervals <- function(x) {
       n = n,
       statistic = names(full),
       full = unname(full),
+      mcse_percentage_points = 100 * apply(draws, 1, sd),
       lower = bounds[1, ],
       median = bounds[2, ],
       upper = bounds[3, ]
@@ -86,6 +87,12 @@ sampling <- effects |>
       c("5th percentile", "Mean", "95th percentile")
     )
   )
+
+# Precision of the estimated means
+sampling |>
+  filter(statistic == "Mean") |>
+  select(archetype, metric, n, mcse_percentage_points) |>
+  write_csv(file.path(data_dir, "sample-size-epidemic.csv"))
 
 references <- distinct(sampling, archetype, metric, statistic, full)
 
