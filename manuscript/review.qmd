@@ -135,13 +135,25 @@ Not specifying the AQI technologies is not only impacting the cost, it might als
 
 **Response**
 
-*Response to be added.*
+Thank you for this comment.
+We agree that modelling how AQIs affect eACH and inhaled dose would be more consistent with the Wells–Riley framework used to parameterise between-location variation in risk.
+Limited data on ventilation at individual locations make it difficult to specify baseline air change rates and calibrate such a model.
+We therefore explored a range of fixed proportional reductions in the force of infection, assuming the same efficacy across treated locations within each setting type.
 
-**Charlie**: Slightly more challenging to rebuttal this, as it's a fair point and something we have addressed in subsequent work - I suggest we agree with them and add extensive text to the Discussion acknowledging this both as a limitation and a source of future work.
+The model already accounts for the nonlinear relationship between the force of infection and infection probability.
+The new derivation and figure in the Supplementary Information show how the proportional reduction in the long-range airborne force of infection for a given increase in eACH depends on baseline ventilation.
+We are exploring how to represent this variation in ongoing work.
+We have also revised the Discussion to explain that assuming a fixed efficacy may understate the benefit of targeted relative to random allocation, because the same increase in eACH has a greater effect in the poorly ventilated locations that targeting prioritises:
 
-My suggestion would be us to say that we appreciate this feedback, flag these as very valid criticisms, and say that we agree that this represents an important avenue for future extension to the model (which is ongoing).
-However, we can also note the challenges surrounding parameterisation of this, especially given the paucity of ACH data that is currently available and the other related challenges around calibrating the model given this lack of data (i.e. we'll say here all the reasons that make it challenging to do this, and use that as an excuse for not doing that here).
-We'll then say we agree this is important for the future though, and also a key limitation of this framework and so have added text to the Discussion reflect this (and we can add a new para to the Discussion for this).
+> Line X: “A further limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
+> This approach does not capture heterogeneity in intervention efficacy arising from differences in baseline ventilation, room characteristics or intervention implementation.
+> For example, adding five eACH would reduce the long-range airborne force of infection by approximately 85% at the lower end of our assumed workplace ventilation range (0.22 air changes per hour), but by 48% at the upper end (4.84 air changes per hour).
+> As the highest-risk locations in our model represent those with the poorest ventilation, assuming a fixed efficacy may understate the benefit of targeted relative to random allocation.
+> At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
+> For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments, with the upper end requiring four units [@dalporto2022characterizing; @ackley2022effectiveness].
+> The highest efficacies we explore may therefore be optimistic for well-ventilated locations (an 80% reduction at 4.84 air changes per hour would require approximately 22 additional eACH), or where short-range transmission is common.
+> However, parameterising a model based on eACH is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
+> Extending our framework to represent AQIs explicitly through their effect on eACH is therefore an important direction for future work.”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 The Wells–Riley equation and the steady-state C(t) is only used to define the limits of ACH to create the logN distributions, not dynamically coupled to the infection events.
@@ -178,7 +190,7 @@ Thank you for raising this concern.
 We agree that air quality interventions are unlikely to impact short-range transmission to the same degree as long-range transmission, which influences the estimated effects.
 We have clarified in the Methods that the efficacy parameter can be interpreted as the product of the proportion of transmission occurring via the long-range airborne route and the reduction in that transmission achieved by the intervention:
 
-> Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
+> Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).”
 
 We have revised the Discussion to explain how prolonged close-proximity interactions could affect our estimates of AQI impact.
 
@@ -401,12 +413,12 @@ If an AQI prevents all long-range transmission and leaves short-range transmissi
 Under this assumption, our existing results for AQI efficacies of 20%–100% correspond directly to the sensitivity analysis the reviewer suggests.
 We have clarified this interpretation in the Methods.
 
-> Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).”
+> Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).”
 
 The Intervention model section of the Supplementary Information gives the derivation and a numerical example.
 
-> “Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
-> If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
+> “Suppose the long-range airborne route accounts for a proportion $f$ of the force of infection.
+> If an AQI reduces this component by a proportion $e$ and leaves other routes unaffected, the force of infection becomes
 >
 > $$
 > \begin{aligned}
@@ -417,8 +429,12 @@ The Intervention model section of the Supplementary Information gives the deriva
 > $$
 >
 > Hence $E_{j,s} = f \times e$.
-> For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
-> This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.”
+> This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.
+>
+> […]
+>
+> For example, at two ACH with $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$, adding 10.6 eACH reduces the long-range airborne force of infection by about 80%.
+> If this route accounts for half of the force of infection ($f = 0.5$), overall efficacy is about 40% ($E_{j,s} \approx 0.5 \times 0.8 = 0.4$).”
 
 We have also clarified in the Discussion how this interpretation depends on the assumption that the proportion of long-range airborne transmission is constant across setting types.
 
@@ -442,10 +458,8 @@ We have added a paragraph to the Background introducing the Wells–Riley framew
 
 We also have added a new paragraph describing studies that combine population-level models with Wells–Riley to study epidemic dynamics, and how our work differs from them, as well as a paragraph in the discussion section that highlights the novelty of our framework compared to previous studies.
 
-> Line X: “Our work extends this literature in a few ways.
-> We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
-> Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
-> We also use a stochastic individual-based model with household, school and workplace assignments, in which the relative contribution of each setting type to transmission is based on previous estimates, including from digital contact tracing [@ferretti2024digital; @Fergusonetal2006].”
+> Line X: “Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characterized by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen.
+> Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 The implementation of locations within settings is currently not explained in the main paper or the supplement.
@@ -795,16 +809,22 @@ I am not suggesting that the authors need to model individual technologies; rath
 
 **Response**
 
-*Response to be added.*
+Thank you for this comment.
+We agree that 80% efficacy is not the same as an 80% improvement in ventilation or clean air delivery, or necessarily an 80% reduction in airborne pathogen concentration.
+We have now stated this distinction in the Methods:
 
-**Charlie**: I think there are three things that we can do here:
+> Line X: “where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection, rather than in ventilation rate, clean air delivery or airborne pathogen concentration.”
 
-i) Add in text to the methods stating the distinction more prominently, as the reviewer requests.
+To illustrate what the explored efficacy range means in practice, we have added a derivation and figure to the Supplementary Information relating additional equivalent air changes per hour (eACH) to reductions in the long-range airborne force of infection.
+In the Discussion, we now compare these values with those achieved in classroom experiments, and note where the highest efficacies may be optimistic.
 
-ii) Use the curves that Geetha has previously generated for delta ACH -\> efficacy to give them a sense of what the efficacy range could plausibly refer to.
-Put that graph in the SI, and then reference it in a paragraph in the Discussion where we talk about the limitation of not representing ACH directly - we can say the efficacy ranges explored broadly map onto X-Y ACH, which in turn is consistent with what we see for various interventions etc.
+> Line X: “At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
+> For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments, with the upper end requiring four units [@dalporto2022characterizing; @ackley2022effectiveness].
+> The highest efficacies we explore may therefore be optimistic for well-ventilated locations (an 80% reduction at 4.84 air changes per hour would require approximately 22 additional eACH), or where short-range transmission is common.”
 
-iii) (maybe) I think we can also use this comment as an opportunity to also flag that a related point is we don't deal with short/long range transmission distinction - something raised by other reviewers and which we can note we've addressed, and add the text that addresses this point here.
+We also discuss why the same increase in eACH may have different effects across locations (see our response to Reviewer 1, Comment 3).
+
+A related point, also raised by Reviewer 1 (Comment 5) and Reviewer 2 (Comment 2), is that our framework does not distinguish short-range from long-range airborne transmission, which we now address in the Methods and Discussion.
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 Also, the abstract concludes quite strongly that the findings support treating clean indoor air as core public-health infrastructure.
