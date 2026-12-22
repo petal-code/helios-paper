@@ -570,6 +570,8 @@ Although our framework links between-location variation in ventilation to transm
 We also neglect inter-room airflows and building-scale transport, representing between-location variation through stochastic heterogeneity in overall transmission risk rather than explicitly coupling that altered risk to changes or differences in airflow.
 These simplifications were chosen for computational tractability at population scale, but they omit mechanisms that can materially influence risk in specific spaces [@noakes2009mathematical; @mukherjee2022a].
 Further refining our current representation of indoor space and adding more realistic spatial structure and airflow within a particular location, such as computational fluid dynamics (CFD) models with our existing IBM would be valuable.
+Relatedly, because we model broad pathogen archetypes rather than specific viruses, the same decay rate and per-virion infectivity were applied to both.
+The per-virion infectivity cancels from the riskiness ratio, and the decay rate lies within the range measured for both pathogens, though a materially higher decay rate would compress between-location variation in risk (see Supplementary Information).
 
 Another limitation is that we do not represent specific AQI technologies or undertake health-economic evaluations, limiting our ability to assess the cost-effectiveness of interventions aiming to improve IAQ.
 This choice reflects the present evidence base: randomized and quasi-experimental studies of venue-level AQIs remain limited in number, heterogeneous in design, and mixed in outcomes.
