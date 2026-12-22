@@ -15,7 +15,7 @@
 ##' 3. Drops the Figure 3 random allocation runs, which have the same settings and seed as a Figure 2
 ##'    run and so would be identical
 ##'
-##' 4. Runs an instance of run_simulation_hipercow() for each remaining parameter list using a PSOCK
+##' 4. Runs an instance of run_simulation() for each remaining parameter list using a PSOCK
 ##'    cluster (works on Windows, macOS and Linux)
 ##'
 ##' 5. Stores the outputs in the helios-paper/figures/endemic_scenario/outputs and
@@ -36,7 +36,7 @@ source(here::here("R/run.R"))
 # connections, so the cluster is capped at 64 workers):
 n_cores <- min(parallel::detectCores() - 2, 64)
 
-# Output directories (run_simulation_hipercow() pastes the file name onto the directory, so each
+# Output directories (run_simulation() pastes the file name onto the directory, so each
 # must end in "/"):
 out_dir_fig2 <- "figures/endemic_scenario/outputs/"
 out_dir_fig3 <- "figures/endemic_targeting/outputs/"
@@ -133,7 +133,7 @@ invisible(parallel::clusterEvalQ(cl, {
   source(here::here("R/run.R"))
 }))
 invisible(parallel::parLapplyLB(cl, jobs, function(job) {
-  run_simulation_hipercow(
+  run_simulation(
     job$parameters,
     file_save = TRUE,
     directory = job$directory

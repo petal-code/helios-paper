@@ -1,0 +1,17 @@
+archetype,metric,n,mcse_percentage_points
+Influenza-like,Final size,10,0.9853537119975244
+Influenza-like,Final size,25,0.6648484886944384
+Influenza-like,Final size,50,0.4581379606247473
+Influenza-like,Final size,100,0.3171912890481645
+Influenza-like,Peak daily incidence,10,2.0347792125796778
+Influenza-like,Peak daily incidence,25,1.2513907110038192
+Influenza-like,Peak daily incidence,50,0.9210386539976181
+Influenza-like,Peak daily incidence,100,0.6312200385484089
+SARS-CoV-2-like,Final size,10,0.21764874756472688
+SARS-CoV-2-like,Final size,25,0.1383618867897593
+SARS-CoV-2-like,Final size,50,0.10226946352259597
+SARS-CoV-2-like,Final size,100,0.06970175630794373
+SARS-CoV-2-like,Peak daily incidence,10,1.0200511937717742
+SARS-CoV-2-like,Peak daily incidence,25,0.6753666099491065
+SARS-CoV-2-like,Peak daily incidence,50,0.4606654262329449
+SARS-CoV-2-like,Peak daily incidence,100,0.32337416759270765

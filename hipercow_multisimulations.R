@@ -18,7 +18,7 @@
 ##' your working directory is the root.
 ##'
 ##' The ouputs from the simulations should save into a directory: "figures/figure_X/figure_X_simulations/"
-##' which is specifed in the run_simulation_hipercow() call and will need to be made prior to running
+##' which is specifed in the run_simulation() call and will need to be made prior to running
 ##' the simulations (I think - it may generate automatically but not worth chancing it)
 
 # Set the working directory to the project root:
@@ -94,7 +94,7 @@ for (i in 1:length(sub_parameter_lists)) {
       NULL,
       sub_parameter_lists[[i]],
       function(p) {
-        run_simulation_hipercow(
+        run_simulation(
           p,
           file_save = TRUE,
           directory = "figures/figure_X/figure_X_simulations/"
