@@ -403,6 +403,7 @@ For both pathogen archetypes, we carried out a suite of simulations assuming bot
 
 We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations (@tbl-simulation).
 Each scenario was replicated 50 times to account for stochastic variation between model runs.
+We report means across replicates, with the 5th–95th percentiles in parentheses.
 For each pathogen archetype, we paired replicates by random seed - whilst pairing does not guarantee exact individual-level counterfactuals because the same random draws can apply to different events after intervention, it reduces variation in comparisons across scenarios that arises due to the stochastic nature of the modeling framework presented here [@stoutKeepingNoiseDown2008].
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
 Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
@@ -412,8 +413,6 @@ For epidemic scenarios, we computed epidemic final size and peak infection incid
 Epidemic simulations were run for 4 years, with interventions introduced at the start of the simulation.
 
 # Results
-
-We report means across 50 stochastic simulations, with the 5th–95th percentiles in parentheses where shown.
 
 **AQI installation is projected to substantially reduce endemic respiratory virus infection incidence, depending on coverage and assumed efficacy.**
 Across the explored scenarios, AQI installation reduced annualized disease incidence and the prevalence of active infections across both pathogen archetypes considered, though overall impact depended strongly on coverage (defined as the target proportion of non-household floor area receiving AQI installation) and the efficacy of the AQI (defined as the proportion reduction in the force of infection experienced by a susceptible individual in the space where the AQI was installed).
