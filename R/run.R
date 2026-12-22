@@ -24,7 +24,6 @@ run_simulation <- function(
   # Get the date/time stamp:
   time_stamp <- format(Sys.time(), "%Y%m%d_%H%M")
 
-  # TODO: Improve parameter list generation across figures to enable effective naming of files
   # Save the outputs in the specified directory:
   if (file_save) {
     saveRDS(
