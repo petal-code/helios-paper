@@ -215,25 +215,30 @@ For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that
 
 ## Intervention model {#sec-intervention}
 
-We modelled the impact of air quality interventions (AQIs) as a multiplicative reduction to the force of infection (Equation @eq-foisetting) such that
+We modelled the effect of an air quality intervention (AQI) at location $j$ in setting $s$ as a proportional reduction $E_{j,s}$ in the force of infection (Equation @eq-foisetting)
 
 $$
-\lambda^{\text{AQI}}_{i, j, s}(t) = (1 - E_{s}) \times \lambda_{i, j, s}(t),
+\lambda^{\mathrm{AQI}}_{i,j,s}(t) = (1 - E_{j,s}) \times \lambda_{i,j,s}(t).
 $$
-where $E_{s}$ is applied uniformly to all locations within setting $s$ that receive an AQI.
-We considered assumed efficacy values of 20%, 40%, 60%, 80%, and 100%.
-These values are a modelling assumption, and not derived based on the measured performance of particular IAQ technologies.
-We applied AQIs across schools, workplaces and leisure settings, excluding households as they are unlikely to have AQIs installed.
 
-As described in the main text, $E_s$ can be interpreted as the product of the proportion of transmission in a location occurring via the long-range airborne route ($f$) and the reduction in that airborne transmission achieved by the intervention ($e$).
-If an AQI reduces airborne transmission by a proportion $e$ and leaves the remaining transmission unchanged, the force of infection in that location becomes
+Within each setting, we assumed the same efficacy at all locations that received an AQI.
+We considered five efficacy values (20%, 40%, 60%, 80%, and 100%) as hypothetical scenarios, independent of the measured performance of any specific technology.
+We focused on AQIs in shared non-residential spaces, including schools, workplaces and leisure venues.
+
+Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
+If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
 
 $$
-\lambda^{\text{AQI}}_{i, j, s}(t) = (1 - f) \times \lambda_{i, j, s}(t) + (1 - e) \times f \times \lambda_{i, j, s}(t) = (1 - f \times e) \times \lambda_{i, j, s}(t),
+\begin{aligned}
+\lambda^{\mathrm{AQI}}_{i,j,s}(t)
+&= [(1-f) + (1-e)f] \times \lambda_{i,j,s}(t) \\
+&= (1 - f \times e) \times \lambda_{i,j,s}(t).
+\end{aligned}
 $$
-such that $E_s = f \times e$.
-For example, an efficacy of 40% corresponds to an intervention that removes all airborne transmission in a location where 40% of transmission is airborne, and to an intervention that removes 80% of airborne transmission in a location where half of transmission is airborne.
-This interpretation assumes that the airborne proportion is the same across schools, workplaces and leisure venues.
+
+Hence $E_{j,s} = f \times e$.
+For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
+This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.
 
 Coverage was defined as the target proportion of combined school, workplace and leisure floor area receiving AQI installation, with households excluded.
 Modelled floor area was calculated as location occupancy multiplied by the setting-specific floor area per person.
