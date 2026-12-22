@@ -244,8 +244,7 @@ Additionally, prior work has not systematically examined how the population-leve
 As a result, the potential public-health impact of IAQ interventions under varying epidemiological conditions remains poorly characterized.
 Characterizing this will be crucial in supporting rigorous, quantitative cost–benefit analyses, as well as in targeting these interventions across the diverse setting types and locations in which they could be deployed.
 Here, we develop a stochastic, individual-based epidemiological modelling framework in which individuals belong to specific households, schools, workplaces and leisure venues.
-The fraction of transsmission attributable to different setting types is based on empirical estimates of where respiratory virus transmission occurs, while variation in risk between locations of the same setting type is informed by measured variation in ventilation rates, using a well-mixed airborne concentration model and the Wells–Riley equation.
-
+The fraction of transmission attributable to different setting types is based on empirical estimates of where respiratory virus transmission occurs, while variation in risk between locations of the same setting type is informed by measured variation in ventilation rates, using a well-mixed airborne concentration model and the Wells–Riley equation.
 Using pathogen archetypes with properties similar to SARS-CoV-2 and influenza A/B, we simulate indoor air interventions of varying efficacy, coverage and allocation strategy (random, or targeted to the highest-risk locations) under both endemic scenarios, in which waning immunity permits repeated reinfection, and epidemic scenarios, in which a novel pathogen with similar properties emerges, and estimate their effects on infection incidence, epidemic trajectories and final epidemic size.
 Our model projections suggest substantial potential public-health benefits from improving indoor air quality, and underscore the utility of treating “clean indoor air” as core public-health infrastructure to be optimized alongside vaccines and therapeutics.
 
@@ -362,9 +361,10 @@ Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this dis
 We modeled the impact of generic air quality interventions (AQIs) that either modify the physical number of air changes per hour (ACH) or increase the rate at which exhaled virus becomes inactive (thereby decreasing the total virus concentration in a room, in what is typically referred to as the “effective air changes per hour” or eACH).
 Given substantial heterogeneity between different AQIs in terms of changes to eACH and dependence on the specific ventilation dynamics of each space, as well as the initial, exploratory nature of this work, we made the simplifying assumption that modeled AQIs installed in a given setting would reduce the location-specific FOI multiplicatively by efficacy ${E}_{j,s}$ and modify the FOI as follows
 
-$${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right).$$
+$${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right),$$
 
-where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection. If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).
+where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection.
+If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).
 
 With this formulation, we then carried out a suite of sensitivity analyses varying AQI efficacy, coverage level (i.e. the target proportion of combined eligible non-household floor area receiving AQI installation), and allocation strategy (randomly distributed across locations vs. targeted to highest-risk eligible locations).
 AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
@@ -506,7 +506,8 @@ Taken together, our analyses suggest that interventions improving indoor air cou
 
 Our work builds on prior studies modelling airborne infection risk indoors, specifically those that combined the Wells–Riley framework with population-level epidemic dynamics, using a synthetic city-scale indoor contact network [@gao2016building] and a metapopulation model of sub-populations with varying ventilation levels [@wilson2026insights].
 Our study supports the findings of these previous studies, with our results demonstrating that heterogeneity in indoor air quality shapes population-level transmission, and that interventions focused on the highest-risk environments yield disproportionate benefits.
-Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characteried by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen. Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
+Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characterized by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen.
+Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
 
 In our endemic simulations, reductions in infection incidence scale with both coverage and assumed efficacy of AQIs, with larger absolute and relative effects for the influenza A/B archetype modeled than for the SARS-CoV-2 archetype.
 Near the epidemic threshold of $R\ =\ 1$, standard epidemic theory implies strongly non-linear behaviour, with small proportional reductions in transmission translating into disproportionately large changes in equilibrium incidence and prevalence when the pathogen reproduction number is closer to this threshold [@rohani2011modeling; @kermack1927a].
@@ -572,11 +573,12 @@ Further refining our current representation of indoor space and adding more real
 
 A further limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
 This approach does not capture heterogeneity in intervention efficacy arising from differences in baseline ventilation, room characteristics or intervention implementation.
-For example, a given increase in eACH would produce a greater proportional reduction in the long-range airborne force of infection in less well-ventilated locations.
-Such heterogeneity could affect the relative benefits of targeted and random allocation if intervention efficacy is correlated with baseline transmission risk.
+For example, adding five eACH would reduce the long-range airborne force of infection by approximately 85% at the lower end of our assumed workplace ventilation range (0.22 air changes per hour), but by 48% at the upper end (4.84 air changes per hour).
+As the highest-risk locations in our model represent those with the poorest ventilation, assuming a fixed efficacy may understate the benefit of targeted relative to random allocation.
 At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
-For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments [@dalporto2022characterizing; @ackley2022effectiveness].
-However, parameterising such an approach is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
+For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments, with the upper end requiring four units [@dalporto2022characterizing; @ackley2022effectiveness].
+The highest efficacies we explore may therefore be optimistic for well-ventilated locations (an 80% reduction at 4.84 air changes per hour would require approximately 22 additional eACH), or where short-range transmission is common.
+However, parameterising a model based on eACH is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
 Extending our framework to represent AQIs explicitly through their effect on eACH is therefore an important direction for future work.
 
 Another limitation is that we do not represent specific AQI technologies or undertake health-economic evaluations, limiting our ability to assess the cost-effectiveness of interventions aiming to improve IAQ.
