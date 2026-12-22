@@ -71,6 +71,36 @@ The model is available as an open-source R package called `helios` (<https://git
 
 # Model structure {#sec-structure}
 
+## Overview {#sec-overview}
+
+@fig-flowchart summarises the modelling framework.
+We first generate a synthetic population, in which each individual has an age group and is assigned to specific locations (panel A; Sections @sec-population to @sec-settings).
+The force of infection at each location then combines two sources of information.
+Epidemiological estimates determine the transmissibility of each setting type, $\beta_s$ (panel B; Section @sec-between), while the indoor-air model determines how much risk varies between locations of the same setting type, through the riskiness multipliers $\gamma_{j,s}$ (panel C; Section @sec-within).
+The indoor-air model is used only to set the distributions of these multipliers, before the simulation starts.
+At each timestep of the simulation, we calculate the force of infection from the number of infectious individuals at each location, sample new infections, and update disease states (panel D; Sections @sec-disease-states and @sec-foi).
+AQIs reduce the force of infection at the locations where they are installed (panel E; Section @sec-intervention), and we assess their impact using the outcomes described in Section @sec-outputs (panel F).
+Community transmission is not assigned to specific locations, so it is unaffected by the riskiness multipliers or AQIs.
+The figure omits the small external force of infection applied in endemic scenarios.
+
+```{r}
+#| label: fig-flowchart
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-pos: "p"
+#| fig-cap: >
+#|   **Overview of the modelling framework.**
+#|   The central equation gives the force of infection, with each term in the colour of the component that determines it.
+#|   **(A)** Synthetic population, with an example of 200,000 individuals.
+#|   **(B)** Epidemiological estimates set the transmissibility of each setting type, $\beta_s$.
+#|   **(C)** Ventilation ranges and a Wells–Riley model inform the riskiness multiplier of each location, $\gamma_{j,s}$.
+#|   **(D)** Steps repeated at each timestep.
+#|   **(E)** AQI scenarios.
+#|   **(F)** Outcomes used to assess the impact of AQIs.
+knitr::include_graphics(here::here("figures", "model_flowchart", "plot.png"))
+```
+
 ## Population {#sec-population}
 
 We simulated a human population consisting of a fixed number of individuals, $i = 1, \ldots, N$.
@@ -504,7 +534,7 @@ Epidemic scenarios assume no waning.
 \endgroup
 ```
 
-# Model outputs
+# Model outputs {#sec-outputs}
 
 To quantify the impact of AQIs on disease transmission, we summarised each model run using a set of epidemiological metrics.
 

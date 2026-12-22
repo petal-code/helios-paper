@@ -150,10 +150,28 @@ To support reproducibility, we have:
 - listed the pathogen, model and simulation parameters in Tables 1–3; and
 - made the code used to run the simulations, analyse the results and produce each figure available in the [`helios-paper`](https://github.com/petal-code/helios-paper) repository, with instructions for installing the version of `helios` used in this study ([v1.0](https://github.com/petal-code/helios/tree/helios-v1.0)).
 
-*Draft response: the flowchart remains to be addressed.*
+We have also added a flowchart of the modelling framework to the Supplementary Information (reproduced below as @fig-flowchart-review), together with a new section that describes each step.
+It shows how the synthetic population is generated, the inputs to the force of infection, the steps repeated at each timestep of the simulation, and the outcome metrics for the endemic and epidemic scenarios.
+We refer to it in the Methods:
 
-<!-- Charlie: Your suggested Draft response sounds good Adam. -->
-<!-- Adam: Need to clarify what Charlie means by this. -->
+> Line X: “A flowchart in the Supplementary Information summarises the framework, showing which aspects of transmission are set using epidemiological estimates, which are informed by the indoor-air model, and how these are combined in the individual-based simulation.”
+
+```{r}
+#| label: fig-flowchart-review
+#| echo: false
+#| out-width: "100%"
+#| fig-pos: "p"
+#| fig-cap: >
+#|   **Overview of the modelling framework.**
+#|   The central equation gives the force of infection, with each term in the colour of the component that determines it.
+#|   **(A)** Synthetic population, with an example of 200,000 individuals.
+#|   **(B)** Epidemiological estimates set the transmissibility of each setting type, $\beta_s$.
+#|   **(C)** Ventilation ranges and a Wells–Riley model inform the riskiness multiplier of each location, $\gamma_{j,s}$.
+#|   **(D)** Steps repeated at each timestep.
+#|   **(E)** AQI scenarios.
+#|   **(F)** Outcomes used to assess the impact of AQIs.
+knitr::include_graphics(here::here("figures", "model_flowchart", "plot.png"))
+```
 
 ::: {.callout-note collapse="true" title="Comment 2"}
 The results/discussion sections should also showcase and discuss the logN distributions of the riskiness values (as this is a main parameter), as well as any sensitivity analysis to the input values.
@@ -161,7 +179,7 @@ The results/discussion sections should also showcase and discuss the logN distri
 
 **Response**
 
-We have expanded [Figure 1](`r here::here("figures", "model_schematic", "plot.png")`) to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
+We have expanded [Figure 1](`r here::here("figures", "model_schematic", "plot.png")`) of the manuscript to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
 Each riskiness distribution is displayed alongside the corresponding setting-size distribution, with a dashed line marking the median multiplier of one.
 
 We have also added a sensitivity analysis to the Supplementary Information, in which we varied how much riskiness differs between locations and compared targeted with random allocation in each case.
@@ -948,9 +966,17 @@ The revised text explains more clearly how the indoor-air calculations inform th
 > This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
 > Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
 
-*Draft response: the suggested schematic remains to be considered.*
+The reviewer's interpretation is correct, and we agree that a schematic makes this clearer.
+We have added one to the Supplementary Information, reproduced in our response to Reviewer 1 Comment 1 (@fig-flowchart-review).
+It separates the two aspects of transmission that the reviewer distinguishes:
 
-**Charlie**: Agreed on both fronts (comment and draft response) Adam.
+- epidemiological calibration (panel B), in which the assumed share of transmission in each setting type and the reproduction number determine the setting-specific transmissibility $\beta_s$; and
+- the indoor-air model (panel C), which follows the sequence the reviewer suggests, from ventilation range to airborne concentration, range of infection risk, and the distribution of location-specific multipliers $\gamma_{j,s}$.
+
+The flowchart then shows how both enter the individual force of infection, and so population transmission.
+As the accompanying text in the Supplementary Information explains, the indoor-air model contributes only this variation between locations:
+
+> “The indoor-air model is used only to set the distributions of these multipliers, before the simulation starts.”
 
 ::: {.callout-note collapse="true" title="Comment 3"}
 The manuscript motivates air-quality interventions in terms of increased ventilation, filtration and air disinfection, but these different interventions are ultimately represented through a generic multiplicative reduction in the location-specific force of infection,
