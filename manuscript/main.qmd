@@ -574,7 +574,8 @@ Further refining our current representation of indoor space and adding more real
 
 A further key limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
 Modelling AQIs in this way would be more mechanistically consistent, and would capture how the impact of an intervention depends on the baseline ventilation of the location in which it is installed.
-At a baseline of two air changes per hour, reductions in airborne transmission of 20% to 80% correspond to adding approximately 0.7 to 11 equivalent air changes per hour (Supplementary Information).
+At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
+For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments [@dalporto2022characterizing; @ackley2022effectiveness].
 However, parameterising such an approach is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
 Extending our framework to represent AQIs explicitly through their effect on eACH is therefore an important direction for future work.
 

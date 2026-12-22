@@ -143,7 +143,8 @@ We agree that this is a key limitation of our framework, and have added a paragr
 
 > Line X: “A further key limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
 > Modelling AQIs in this way would be more mechanistically consistent, and would capture how the impact of an intervention depends on the baseline ventilation of the location in which it is installed.
-> At a baseline of two air changes per hour, reductions in airborne transmission of 20% to 80% correspond to adding approximately 0.7 to 11 equivalent air changes per hour (Supplementary Information).
+> At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
+> For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments [@dalporto2022characterizing; @ackley2022effectiveness].
 > However, parameterising such an approach is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
 > Extending our framework to represent AQIs explicitly through their effect on eACH is therefore an important direction for future work.”
 
@@ -794,17 +795,17 @@ We agree, and have clarified in the Methods that efficacy is a reduction in the 
 
 > Line X: “${E}_{j,s}$ is defined as a proportional reduction in the force of infection, and is not equivalent to a proportional increase in ventilation rate or clean air delivery, and is also not equivalent to a proportional reduction in airborne pathogen concentration.”
 
-To indicate what the explored range corresponds to in practice, we have added a figure to the Supplementary Information relating the assumed efficacies to the additional equivalent air changes per hour (eACH) an intervention would deliver, and reference this in the Discussion:
+To illustrate what the explored efficacy range means in practice, we have added a derivation and figure to the Supplementary Information relating additional equivalent air changes per hour (eACH) to reductions in the long-range airborne force of infection.
+In the Discussion, we now compare these values with those achieved in classroom experiments.
 
-> Line X: “At a baseline of two air changes per hour, reductions in airborne transmission of 20% to 80% correspond to adding approximately 0.7 to 11 equivalent air changes per hour (Supplementary Information).”
+> Line X: “At a baseline of two air changes per hour, adding approximately 0.7 to 11 equivalent air changes per hour reduces the long-range airborne force of infection by 20% to 80% (Supplementary Information).
+> For comparison, portable air cleaners provided approximately 1 to 12 additional eACH in classroom experiments [@dalporto2022characterizing; @ackley2022effectiveness].”
 
 We have also added a paragraph to the Discussion noting that representing AQIs through their effect on eACH would be more mechanistically consistent, and identifying this as a direction for future work:
 
 > Line X: “A further key limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.”
 
 A related point, also raised by Reviewer 1 (Comment 5) and Reviewer 2 (Comment 2), is that our framework does not distinguish short-range from long-range airborne transmission, which we now address in the Methods and Discussion.
-
-<!-- Compare the additional eACH in the example with values achieved by real-world interventions and cite supporting studies? -->
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 Also, the abstract concludes quite strongly that the findings support treating clean indoor air as core public-health infrastructure.
