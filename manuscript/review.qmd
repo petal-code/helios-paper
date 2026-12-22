@@ -39,6 +39,7 @@ max_mcse <- function(replicates) {
 }
 
 source(here::here("R", "performance.R"))
+source(here::here("R", "decay_sensitivity.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))

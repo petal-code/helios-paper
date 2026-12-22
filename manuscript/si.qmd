@@ -42,6 +42,7 @@ editor: source
 here::i_am("manuscript/si.qmd")
 
 source(here::here("R", "performance.R"))
+source(here::here("R", "decay_sensitivity.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
@@ -242,11 +243,15 @@ Holding the other exposure parameters fixed, the minimum and maximum ACH gave th
 The ratio of these probabilities (upper divided by lower) defined the setting-specific riskiness ratio $R_s$, ranging from 2.5-fold (households) to 6.35-fold (workplaces).
 For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that places approximately 80% of the probability mass of the truncated lognormal distribution within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail, identified through numerical optimization.
 
+#### Sensitivity to pathogen-specific parameters
+
 The parameters $k_{\mathrm{D}}$ and $r$ are pathogen-specific, but a single value of each was used for both archetypes.
-Because only the ratio of infection probabilities enters the model, $r$ very nearly cancels: varying it over three orders of magnitude changes $R_s$ by less than 1%.
+The infection probability $r$ scales the exponent of $P_i$ equally at every location.
+It therefore cancels from the ratio of the corresponding forces of infection, and very nearly cancels from the ratio of infection probabilities: varying $r$ over three orders of magnitude changes $R_s$ by less than 1%.
+
 The decay rate does not cancel (@fig-decay-sensitivity).
-The value used, $0.64\,\mathrm{h}^{-1}$, is derived from SARS-CoV-2 and lies both within the range measured for SARS-CoV-2 aerosols, $0.24$ to $1.39\,\mathrm{h}^{-1}$ [@smither2020experimental], and within the humidity-dependent range reported for influenza A, roughly $0$ to $2\,\mathrm{h}^{-1}$ [@yang2011dynamics].
-These ranges overlap substantially, so a single value is a reasonable approximation for both archetypes, though a materially higher decay rate would compress the between-location spread in riskiness.
+Decay removes virus at the same rate in every location, so the faster the decay, the less difference ventilation makes to the airborne concentration.
+The value used, $0.64\,\mathrm{h}^{-1}$, is derived from SARS-CoV-2 and lies both within the range reported for SARS-CoV-2 aerosols, $0.24$ to $1.39\,\mathrm{h}^{-1}$ [@smither2020experimental], and within the humidity-dependent range reported for influenza A, roughly $0$ to $2\,\mathrm{h}^{-1}$ [@yang2011dynamics].
 
 ```{r}
 #| label: fig-decay-sensitivity
@@ -257,8 +262,30 @@ These ranges overlap substantially, so a single value is a reasonable approximat
 #|   **Setting-specific riskiness ratio $R_s$ as a function of the pathogen decay rate $k_{\mathrm{D}}$.**
 #|   Ratios are computed from the transient airborne concentration evaluated at each setting's dwell time (Section @sec-within).
 #|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout.
-#|   Horizontal bars show measured decay rates for each pathogen, and the shaded band their overlap; the lower bound for influenza A falls below the plotted range.
+#|   Horizontal bars show reported decay rates for each pathogen, and the shaded band their overlap; the lower bound for influenza A falls below the plotted range.
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "plot.png"))
+```
+
+To assess how the choice of decay rate affects our results, we repeated the epidemic simulations with 40% AQI coverage and 60% efficacy at decay rates of 0.24 and $1.39\,\mathrm{h}^{-1}$ for SARS-CoV-2, and 0.24 and $2\,\mathrm{h}^{-1}$ for influenza A/B.
+For each decay rate, we recalculated $R_s$ and $\sigma_{\log,s}$ for every setting type.
+Where $R_s$ was two or less, which occurred only for households at the higher decay rates, the interval used to select $\sigma_{\log,s}$ is empty and we assumed no variation between locations.
+Because the riskiness distribution has median one, a wider distribution has a higher mean.
+We therefore rescaled each $\beta_s$ to keep the mean transmissibility $\beta_s\mathbb{E}[\gamma_{j,s}]$ at its value in the main analysis, so that differences between decay rates reflect how risk is distributed between locations rather than its average level.
+We ran 50 stochastic replicates of each scenario, using the same random seeds as the main analysis.
+
+*Results to be added: simulations are still running, and @fig-decay-simulations shows interim results from the replicates completed so far.*
+
+```{r}
+#| label: fig-decay-simulations
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Projected impact of AQIs in epidemic scenarios under alternative pathogen decay rates $k_{\mathrm{D}}$.**
+#|   Percentage reduction in final epidemic size (top) and peak daily incidence (bottom) relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
+#|   Points show the mean and vertical lines the range across 50 stochastic simulations.
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout, for which results are those of the main analysis.
+knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.png"))
 ```
 
 ## Intervention model {#sec-intervention}

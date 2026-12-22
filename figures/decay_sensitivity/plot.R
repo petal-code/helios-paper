@@ -8,61 +8,23 @@ theme_set(theme_minimal())
 # Because only the ratio of infection probabilities enters the model, r very
 # nearly cancels, while k_D does not.
 
-# Wells-Riley parameters, as used to parameterise between-location riskiness
-emission_rate <- 27 # infectious units emitted per infectious person per hour
-infection_prob_per_unit <- 1.37e-2 # probability of infection per inhaled unit
-breathing_rate <- 0.45 # m^3 per hour
-room_height <- 2.5 # m
-occupancy <- 100 # room occupants; cancels from the ratio
-
-# Decay rate used throughout the manuscript, from a SARS-CoV-2 source
-decay_rate_manuscript <- 0.64 # per hour
-
-# Floor area per person, dwell time and the ACH range of each setting type
-settings <- tibble(
-  setting = c("School", "Workplace", "Household", "Leisure"),
-  area_per_person = c(3.33, 10, 20, 2),
-  dwell_time = c(8, 8, 12, 2.5),
-  ach_min = c(0.10, 0.22, 0.21, 0.22),
-  ach_max = c(2.90, 4.84, 1.48, 4.84)
-)
-
-# Wells-Riley probability of infection for a single exposure, using the
-# transient airborne concentration evaluated at the dwell time. The transient
-# term matters only where the dwell time is short relative to 1 / (ACH + k_D),
-# which among these settings is leisure alone.
-infection_probability <- function(ach, area_per_person, dwell_time, k, r) {
-  volume <- occupancy * area_per_person * room_height
-  alpha <- ach + k
-  concentration <- emission_rate /
-    (volume * alpha) *
-    (1 - exp(-alpha * dwell_time))
-  1 - exp(-r * breathing_rate * concentration * dwell_time)
-}
-
-# Riskiness ratio: infection probability at the least ventilated location
-# divided by that at the most ventilated location of the same setting type
-riskiness_ratio <- function(setting_row, k, r) {
-  p <- function(ach) {
-    infection_probability(
-      ach,
-      setting_row$area_per_person,
-      setting_row$dwell_time,
-      k,
-      r
-    )
-  }
-  p(setting_row$ach_min) / p(setting_row$ach_max)
-}
+setting_labels <- stringr::str_to_title(riskiness_settings$setting)
 
 ratio_over <- function(k_values, r_values) {
-  expand_grid(setting = settings$setting, k = k_values, r = r_values) |>
+  expand_grid(
+    setting = riskiness_settings$setting,
+    k = k_values,
+    r = r_values
+  ) |>
     rowwise() |>
-    mutate(
-      ratio = riskiness_ratio(settings[settings$setting == setting, ], k, r)
-    ) |>
+    mutate(ratio = riskiness_ratio(setting, k, r)) |>
     ungroup() |>
-    mutate(setting = factor(setting, levels = settings$setting))
+    mutate(
+      setting = factor(
+        stringr::str_to_title(setting),
+        levels = setting_labels
+      )
+    )
 }
 
 # Measured airborne decay rates for the two pathogens. Influenza A is humidity
@@ -153,7 +115,7 @@ ggsave(
 
 # Riskiness ratio at the decay rate used in the manuscript and at the bounds of
 # the influenza range, alongside the published values
-published <- c(School = 4.75, Workplace = 6.35, Household = 2.5, Leisure = 5.5)
+published <- setNames(riskiness_settings$ratio, setting_labels)
 ratio_over(c(0.1, decay_rate_manuscript, 1, 2), infection_prob_per_unit) |>
   select(setting, k, ratio) |>
   pivot_wider(names_from = k, values_from = ratio, names_prefix = "k=") |>
