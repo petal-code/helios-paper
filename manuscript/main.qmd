@@ -315,6 +315,12 @@ $${\beta }_{\mathrm{household}}:[{\beta }_{\mathrm{school}}\text{ or } {\beta }_
 with ${\beta }_{\mathrm{school}}$ or ${\beta }_{\mathrm{workplace}}$ depending on the age-class an individual belongs to, and with the sum of ${\beta }_{s}$ values scaled to achieve overall levels of transmission consistent with reproduction number estimates for the specific pathogen archetypes modeled (see below).
 Households, workplaces, schools and leisure settings are explicitly represented within the modelling framework; “community” transmission is used to represent residual infection risk occurring in locations or contexts outside these settings.
 
+We simulated the model in discrete time steps of $\Delta t = 0.5$ days.
+At each time step, each susceptible individual became infected with probability $1-\exp\left({-\lambda_i(t)\Delta t}\right)$, sampled as an independent Bernoulli trial.
+The time each individual spent in the exposed and infectious states was drawn from gamma distributions with shape 2 and the pathogen-specific means in @tbl-pathogen, with one day added to each draw.
+In endemic scenarios, the duration of immunity was exponentially distributed, after which individuals returned to the susceptible state.
+The resulting mean durations and further details are provided in the Supplementary Information.
+
 ## Indoor air quality motivated variation in riskiness between locations {#sec-location-riskiness}
 
 We used an airborne concentration model and the Wells–Riley dose–response equation to inform the variation in riskiness $\gamma_{j,s}$ between locations $j$ of the same setting type $s$.

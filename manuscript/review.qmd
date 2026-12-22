@@ -739,11 +739,21 @@ Sufficient information in the manuscript itself would improve reproducibility.
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this point.
+We agree that the manuscript itself should state the simulation time step and how infection and disease progression are sampled, without readers needing to consult the package documentation.
+We have added the following to the Methods, in the subsection “Transmission dynamics and calculation of individual force of infection”:
 
-**Charlie**: We should add this technical detail in.
-Each individual's time in each state is drawn from a distribution, the mean of which we give (they're gammas, typically).
-In general, we should beef up the methods/SI to address this.
+> Line X: “We simulated the model in discrete time steps of $\Delta t = 0.5$ days.
+> At each time step, each susceptible individual became infected with probability $1-\exp\left({-\lambda_i(t)\Delta t}\right)$, sampled as an independent Bernoulli trial.
+> The time each individual spent in the exposed and infectious states was drawn from gamma distributions with shape 2 and the pathogen-specific means in Table 1, with one day added to each draw.
+> In endemic scenarios, the duration of immunity was exponentially distributed, after which individuals returned to the susceptible state.
+> The resulting mean durations and further details are provided in the Supplementary Information.”
+
+We have also revised the “Disease states” section of the Supplementary Information to describe these steps in more detail, including the equations used to sample the time spent in each state.
+The mean incubation and infectious periods given in the manuscript are the means of the gamma distributions.
+Accounting for the added day and the discrete time step, the resulting mean times in the exposed and infectious states are 2.5 and 3.5 days for the influenza A/B archetype, and 3.5 and 5.5 days for the SARS-CoV-2 archetype, which we now state in the Supplementary Information.
+In making these changes, we also corrected the previous Supplementary text, which described progression out of the exposed and infectious states as occurring with a fixed probability at each time step.
+The simulations used the gamma-distributed durations described above throughout, so this correction does not affect our results.
 
 ::: {.callout-note collapse="true" title="Comment 8"}
 The stronger proportional effect of interventions on the influenza-like pathogen is interesting and the explanation in terms of its reproduction number being closer to the epidemic threshold is convincing.

@@ -130,11 +130,28 @@ Particular leisure venues visited each day were drawn without replacement from t
 
 We used an individual-based implementation of an SEIR compartmental model with susceptible (S), exposed (E), infectious (I), and recovered (R) disease states.
 Discrete timesteps with a step size of $\Delta t = 0.5$ days were used in the model.
-At each timestep $t$, individuals transition between states stochastically.
-A susceptible individual transitions to exposed with probability $1 - \exp({-\lambda_i(t)\, \Delta t})$, exposed individuals become infectious with probability $1 - \exp({-\frac{1}{\sigma}\, \Delta t})$, and infectious individuals recover with probability $1 - \exp({-\frac{\Delta t}{\delta}})$.
-In the endemic model, recovered individuals return to the susceptible state with probability $1 - \exp({-\frac{\Delta t}{\omega}})$.
-The term $\lambda_{i}(t)$ is the total force of infection experienced by an individual $i$ at time $t$.
-The terms $\sigma$, $\delta$, and $\omega$ are the mean residence times in the exposed, infectious, and recovered states respectively.
+All changes of state occurring in a given timestep take effect at the end of that timestep.
+
+At each timestep $t$, a susceptible individual $i$ transitions to exposed with probability $1 - \exp({-\lambda_i(t)\, \Delta t})$, sampled as an independent Bernoulli trial for each susceptible individual.
+The term $\lambda_{i}(t)$ is the total force of infection experienced by an individual $i$ at time $t$ (Section @sec-foi).
+In endemic scenarios, a constant external force of infection of $1/N$ per day was also applied to all susceptible individuals, representing infection acquired from outside the simulated population.
+
+Progression through the remaining states was determined by durations drawn for each individual on entering a state.
+The durations of the exposed and infectious states (in days) for individual $i$ were sampled as
+
+$$
+\begin{aligned}
+T^{E}_{i} &= 1 + X_{i}, \quad X_{i} \sim \mathrm{Gamma}(\mathrm{shape} = 2,\; \mathrm{mean} = \sigma), \\
+T^{I}_{i} &= 1 + Y_{i}, \quad Y_{i} \sim \mathrm{Gamma}(\mathrm{shape} = 2,\; \mathrm{mean} = \delta),
+\end{aligned}
+$$
+where $\sigma$ and $\delta$ are pathogen-specific (Table @tbl-archetype-params), and the added day sets a minimum duration for each state.
+In endemic scenarios, the duration of immunity was drawn from an exponential distribution with mean $\omega = 365$ days, after which recovered individuals returned to the susceptible state.
+In epidemic scenarios, recovered individuals remained immune for the rest of the simulation.
+All durations were rounded to the nearest timestep.
+
+Because sampled durations are counted from the timestep after an individual enters a state, each state is occupied for one timestep longer than the duration drawn.
+Together with the added day, this gives mean times in the exposed and infectious states of $\sigma + 1.5$ and $\delta + 1.5$ days, respectively: 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
 
 ## Force of infection {#sec-foi}
 
@@ -240,8 +257,8 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 
 | Parameter | Influenza A/B | SARS-CoV-2 |
 |:---|:---:|:---:|
-| mean exposed duration | 1 | 2 |
-| mean infectious duration | 2 | 4 |
+| $\sigma$, gamma mean for exposed duration (days) | 1 | 2 |
+| $\delta$, gamma mean for infectious duration (days) | 2 | 4 |
 | $\beta_{\text{household}}$ | 0.207 | 0.24 |
 | $\beta_{\text{school}}$ | 0.207 | 0.24 |
 | $\beta_{\text{workplace}}$ | 0.207 | 0.24 |
