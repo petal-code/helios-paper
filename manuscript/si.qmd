@@ -331,10 +331,14 @@ The latent and infectious periods in this table are the mean times spent in the 
 | $R_0$ | Influenza A/B | 1.5 | 1.46 (median) [@biggerstaff2014estimates] | Rounded. Median reproduction number for the 2009 A(H1N1) pandemic, combining basic and effective estimates. |
 | $R_0$ | SARS-CoV-2 | 2.5 | 2.79 (median) [@liu2020the] | Our value is slightly lower. Early estimates for ancestral virus. |
 
-  : Natural history parameters for the two pathogen archetypes. These are broad archetypes of transmission reflective of influenza A/B and SARS-CoV-2, and are not intended to be an exact match to either virus, or to any one strain or variant. Values are shown alongside selected published estimates, which are not an exhaustive summary of the literature. Durations are means in days unless stated otherwise. {#tbl-natural-history tbl-colwidths="[14,15,8,31,32]"}
+  : Natural history parameters for the two pathogen archetypes.
+  These are broad archetypes of transmission reflective of influenza A/B and SARS-CoV-2, and are not intended to be an exact match to either virus, or to any one strain or variant.
+  Values are shown alongside selected published estimates, which are not an exhaustive summary of the literature.
+  Durations are means in days unless stated otherwise. {#tbl-natural-history tbl-colwidths="[14,15,8,31,32]"}
 
 `\noindent`{=latex}^a^ Not set directly; implied by the latent and infectious periods.\
-^b^ Exponentially distributed; applies to endemic scenarios only. Epidemic scenarios assume no waning.
+^b^ Exponentially distributed; applies to endemic scenarios only.
+Epidemic scenarios assume no waning.
 
 ```{=latex}
 \par
