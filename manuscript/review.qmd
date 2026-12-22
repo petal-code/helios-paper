@@ -145,7 +145,6 @@ The results/discussion sections should also showcase and discuss the logN distri
 We have expanded [Figure 1](`r here::here("figures", "model_schematic", "plot.png")`) to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
 Each riskiness distribution is displayed alongside the corresponding setting-size distribution, with a dashed line marking the median multiplier of one.
 
-<!-- Interim: values below update once all 50 replicates in figures/decay_sensitivity have finished. -->
 We have also added a sensitivity analysis to the Supplementary Information, in which we varied how much riskiness differs between locations and compared targeted with random allocation in each case.
 The width of each riskiness distribution is set by the riskiness ratio $R_s$, which is the ratio of the infection probabilities at the least and most ventilated locations of a setting type.
 We repeated our epidemic simulations, at 40% coverage and 60% efficacy, with narrower and wider riskiness distributions than in our main analysis.
@@ -158,6 +157,7 @@ For influenza A/B, targeting reduced the final epidemic size by `r decay_sensiti
 The corresponding values for SARS-CoV-2 were `r decay_sensitivity_value("sars_cov_2", 1.39, "difference")`, `r decay_sensitivity_value("sars_cov_2", 0.64, "difference")` and `r decay_sensitivity_value("sars_cov_2", 0.24, "difference")` percentage points.
 In contrast, the impact of random allocation on final epidemic size changed little, at between `r decay_sensitivity_value("flu", 0.24, "random")`% and `r decay_sensitivity_value("flu", 2, "random")`% for influenza A/B.
 Targeted allocation outperformed random allocation on average in every case, so our conclusion that targeting increases impact is unchanged, but the size of this benefit depends on how much riskiness varies between locations.
+In the limit of no variation, there would be no higher-risk locations to prioritise, and so no benefit from targeting.
 
 We now report this analysis in the Results and Discussion:
 
