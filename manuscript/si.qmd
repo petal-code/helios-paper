@@ -254,8 +254,8 @@ Within each setting, we assumed the same efficacy at all locations that received
 We considered five efficacy values (20%, 40%, 60%, 80%, and 100%) as hypothetical scenarios, independent of the measured performance of any specific technology.
 We focused on AQIs in shared non-residential spaces, including schools, workplaces and leisure venues.
 
-Suppose a proportion $f$ of transmission occurs via the long-range airborne route.
-If an AQI prevents a proportion $e$ of transmission via this route and leaves other routes unaffected, the force of infection becomes
+Suppose the long-range airborne route accounts for a proportion $f$ of the force of infection.
+If an AQI reduces this component by a proportion $e$ and leaves other routes unaffected, the force of infection becomes
 
 $$
 \begin{aligned}
@@ -266,11 +266,20 @@ $$
 $$
 
 Hence $E_{j,s} = f \times e$.
-For example, if half of transmission occurs via the long-range airborne route, an AQI that prevents 80% of that transmission has an overall efficacy of 40%.
 This interpretation assumes that $f$ is constant across schools, workplaces and leisure venues.
 
-The reduction in airborne transmission achieved by an intervention, $e$, can also be related to the additional equivalent air changes per hour (eACH) it delivers, whether through ventilation, filtration or air disinfection.
-Within the Wells–Riley framework described above, the value of $e$ produced by a given increase in eACH depends on the baseline air change rate of the location (@fig-ach-efficacy), and the resulting efficacy is $E_s = f \times e$.
+Under the steady-state Wells–Riley model (Section @sec-within), the long-range airborne force of infection is inversely proportional to the removal rate $\alpha = \mathrm{ACH} + k_{\mathrm{D}}$.
+Adding $\Delta$ equivalent air changes per hour (eACH) increases this rate to $\alpha + \Delta$, so
+
+$$
+e = 1 - \frac{\alpha}{\alpha + \Delta}
+  = \frac{\Delta}{\mathrm{ACH} + k_{\mathrm{D}} + \Delta}.
+$$
+
+The same increase in eACH therefore has a greater effect in less well-ventilated locations (@fig-ach-efficacy).
+For example, at two ACH with $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$, adding 10.6 eACH reduces the long-range airborne force of infection by about 80%.
+If this route accounts for half of the force of infection ($f = 0.5$), overall efficacy is about 40% ($E_{j,s} \approx 0.5 \times 0.8 = 0.4$).
+Overall efficacy cannot exceed $f$, and even when $f = 1$, 100% is a theoretical upper bound.
 
 ```{r}
 #| label: fig-ach-efficacy
@@ -278,8 +287,9 @@ Within the Wells–Riley framework described above, the value of $e$ produced by
 #| echo: false
 #| out-width: "100%"
 #| fig-cap: >
-#|   **Reduction in airborne transmission as a function of the additional equivalent air changes per hour (eACH) delivered by an intervention.**
-#|   Curves show the proportional reduction in the Wells–Riley probability of infection at different baseline air change rates, using school floor area per person and dwell time (Section @sec-within).
+#|   **Reduction in long-range airborne force of infection ($e$) with additional equivalent air changes per hour (eACH).**
+#|   Curves show different baseline ventilation rates with $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$.
+#|   Dashed lines show the simulated efficacies for $f = 1$.
 knitr::include_graphics(here::here("figures", "ach_efficacy", "plot.png"))
 ```
 
