@@ -34,7 +34,9 @@ settings <- tibble(
 infection_probability <- function(ach, area_per_person, dwell_time, k, r) {
   volume <- occupancy * area_per_person * room_height
   alpha <- ach + k
-  concentration <- emission_rate / (volume * alpha) * (1 - exp(-alpha * dwell_time))
+  concentration <- emission_rate /
+    (volume * alpha) *
+    (1 - exp(-alpha * dwell_time))
   1 - exp(-r * breathing_rate * concentration * dwell_time)
 }
 
@@ -43,7 +45,11 @@ infection_probability <- function(ach, area_per_person, dwell_time, k, r) {
 riskiness_ratio <- function(setting_row, k, r) {
   p <- function(ach) {
     infection_probability(
-      ach, setting_row$area_per_person, setting_row$dwell_time, k, r
+      ach,
+      setting_row$area_per_person,
+      setting_row$dwell_time,
+      k,
+      r
     )
   }
   p(setting_row$ach_min) / p(setting_row$ach_max)
@@ -78,8 +84,10 @@ plot_decay <- decay_curves |>
   ggplot(aes(x = k, y = ratio)) +
   annotate(
     "rect",
-    xmin = overlap[1], xmax = overlap[2],
-    ymin = 0, ymax = Inf,
+    xmin = overlap[1],
+    xmax = overlap[2],
+    ymin = 0,
+    ymax = Inf,
     fill = "grey80",
     alpha = 0.35
   ) +
@@ -155,7 +163,10 @@ ratio_over(c(0.1, decay_rate_manuscript, 1, 2), infection_prob_per_unit) |>
 
 # The ratio is almost independent of r: only the saturation of the exponential
 # depends on it, and the infection probabilities here are small
-ratio_over(decay_rate_manuscript, infection_prob_per_unit * c(0.01, 0.1, 1, 10)) |>
+ratio_over(
+  decay_rate_manuscript,
+  infection_prob_per_unit * c(0.01, 0.1, 1, 10)
+) |>
   select(setting, r, ratio) |>
   pivot_wider(names_from = r, values_from = ratio) |>
   as.data.frame() |>
