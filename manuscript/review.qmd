@@ -45,6 +45,21 @@ source(here::here("R", "performance.R"))
 source(here::here("R", "decay_sensitivity.R"))
 source(here::here("R", "riskiness.R"))
 
+# Mean peak daily incidence per 1,000 for the influenza A/B archetype at 60% efficacy
+epidemic_summary <- readr::read_csv(
+  here::here("figures", "epidemic_scenario", "results_summary.csv"),
+  show_col_types = FALSE
+)
+flu_peak_incidence <- function(coverage_type, coverage) {
+  rows <- epidemic_summary$archetype == "flu" &
+    epidemic_summary$metric == "peak_daily_incidence" &
+    epidemic_summary$coverage_type == coverage_type &
+    dplyr::near(epidemic_summary$efficacy, 0.6) &
+    dplyr::near(epidemic_summary$coverage, coverage)
+  stopifnot(sum(rows) == 1L)
+  sprintf("%.1f", epidemic_summary$mean_value[rows])
+}
+
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
 speed_up <- function(...) {
@@ -103,7 +118,20 @@ In the subsection “Indoor air quality motivated variation in riskiness between
 
 > Line X: “Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
 
-*Draft response: the flowchart, endpoint definitions, and reproduction workflow remain to be addressed.*
+In the subsection “Disease and AQI scenario modelling”, we now state the outcome metrics used for the epidemic scenarios alongside those for the endemic scenarios.
+The Supplementary Information gives the equation used to calculate each metric.
+
+> Line X: “For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.”
+
+> Line X: “For epidemic scenarios, we computed epidemic final size and peak infection incidence as metrics to assess AQI impact.”
+
+To support reproducibility, we have:
+
+- described the simulation time step and how infection and disease progression are sampled in the Methods, with full details in the Supplementary Information (please also see our response to Reviewer 3 Comment 7);
+- listed the pathogen, model and simulation parameters in Tables 1–3; and
+- made the code used to run the simulations, analyse the results and produce each figure available in the [`helios-paper`](https://github.com/petal-code/helios-paper) repository, with instructions for installing the version of `helios` used in this study ([v1.0](https://github.com/petal-code/helios/tree/helios-v1.0)).
+
+*Draft response: the flowchart remains to be addressed.*
 
 <!-- Charlie: Your suggested Draft response sounds good Adam. -->
 <!-- Adam: Need to clarify what Charlie means by this. -->
@@ -117,14 +145,32 @@ The results/discussion sections should also showcase and discuss the logN distri
 We have expanded [Figure 1](`r here::here("figures", "model_schematic", "plot.png")`) to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
 Each riskiness distribution is displayed alongside the corresponding setting-size distribution, with a dashed line marking the median multiplier of one.
 
-*Draft response: the sensitivity analysis and additional Discussion text remain to be addressed.*
+<!-- Interim: values below update once all 50 replicates in figures/decay_sensitivity have finished. -->
+We have also added a sensitivity analysis to the Supplementary Information, in which we varied how much riskiness differs between locations and compared targeted with random allocation in each case.
+The width of each riskiness distribution is set by the riskiness ratio $R_s$, which is the ratio of the infection probabilities at the least and most ventilated locations of a setting type.
+We repeated our epidemic simulations, at 40% coverage and 60% efficacy, with narrower and wider riskiness distributions than in our main analysis.
+For workplaces, for example, $R_s$ was reduced from 6.35 to `r sprintf("%.1f", riskiness_ratio("workplace", 2))` for influenza A/B and `r sprintf("%.1f", riskiness_ratio("workplace", 1.39))` for SARS-CoV-2, and increased to `r sprintf("%.1f", riskiness_ratio("workplace", 0.24))` for both.
+These distributions correspond to the range of decay rates reported for each pathogen or, equivalently, to narrower and wider ventilation ranges (please also see our responses to Comments 6 and 7).
+We held average transmissibility constant, so that differences reflect how risk is distributed between locations rather than its overall level.
+
+The more riskiness varied between locations, the greater the benefit of targeting.
+For influenza A/B, targeting reduced the final epidemic size by `r decay_sensitivity_value("flu", 2, "difference")` percentage points more than random allocation with the narrower distributions, `r decay_sensitivity_value("flu", 0.64, "difference")` with those in our main analysis, and `r decay_sensitivity_value("flu", 0.24, "difference")` with the wider distributions.
+The corresponding values for SARS-CoV-2 were `r decay_sensitivity_value("sars_cov_2", 1.39, "difference")`, `r decay_sensitivity_value("sars_cov_2", 0.64, "difference")` and `r decay_sensitivity_value("sars_cov_2", 0.24, "difference")` percentage points.
+In contrast, the impact of random allocation on final epidemic size changed little, at between `r decay_sensitivity_value("flu", 0.24, "random")`% and `r decay_sensitivity_value("flu", 2, "random")`% for influenza A/B.
+Targeted allocation outperformed random allocation on average in every case, so our conclusion that targeting increases impact is unchanged, but the size of this benefit depends on how much riskiness varies between locations.
+
+We now report this analysis in the Results and Discussion:
+
+> Line X: “The benefit of targeting also depended on the pathogen decay rate (the rate at which airborne virus loses infectivity), as slower decay increases the differences in risk between well and poorly ventilated locations.”
+
+> Line X: “The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.”
+
+In addition, the Supplementary Information now explains which of the indoor-air inputs affect the riskiness distributions.
+These are mainly the ventilation range and the decay rate, along with the dwell time for leisure venues.
+
+*Draft response: the additional Discussion text is only partly addressed. The Discussion now notes that the ventilation ranges are based on few studies (ii below), but does not present variation in riskiness as a core innovation (i) or say how valuable routine ventilation data would be (iii).*
 
 **Charlie**: I think let's:
-
-- Add the logN distributions to Figure 1 as an additional panel(s)- it'll get a bit busy, but I think helpful to show that've addressed the "showcase" part of the comment.
-
-- Add a sensitivity analysis to the SI where we vary the assumed amount of riskiness variation within setting-types and compare targeted vs random allocation under those different assumptions.
-  E.g. do three scenarios i.e. i) current riskiness variation; ii) reduced riskiness variation and iii) no riskiness variation (i.e. uniform riskiness) and show the differences between targeted and random in each case.
 
 - Add a few sentences to the Discussion highlighting i) that including explicit consideration of variation in riskiness due to variation in ACH is a core innovation of the modelling framework; but that ii) current paramterisation is based on very limited data; and iii) in general this data isn't routinely available but it would be exceptionally helpful if it was.
 
@@ -177,7 +223,12 @@ In the methods subsection "Indoor air quality motivated variation in riskiness b
 
 > Line X: “Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.”
 
-<!-- Charlie: Additional thought - given this is the other "main comment" and we haven't done much with the biggest one, we might consider adding some more here (e.g. add some more Discussion point about this as a limitation). -->
+We have retained this limitation in the Discussion, and revised it to make clear that the steady-state, well-mixed approximation applies to the indoor-air calculations used for parameterisation:
+
+> Line X: “Although our framework links between-location variation in ventilation to transmission risk using a Wells–Riley-based model [@szeto2010review], the indoor-air calculations used for parameterisation assume a steady-state, well-mixed approximation for each location that fails to capture fine-scale within-location granularity in airflow dynamics and spread of exhaled infectious virus throughout the space [@edwards2024the].
+> We also neglect inter-room airflows and building-scale transport, representing between-location variation through stochastic heterogeneity in overall transmission risk rather than explicitly coupling that altered risk to changes or differences in airflow.”
+
+We have also added a paragraph to the Discussion on a related limitation, that AQIs are represented as fixed reductions in the force of infection rather than through their effect on airborne concentrations (please see our response to Comment 3).
 
 ## Assumptions and limitations
 
@@ -316,7 +367,8 @@ We have reviewed the model inputs and their sources, and have:
 
 - added supporting references for the pathogen natural history parameters to Table 1, along with a new table in the Supplementary Information comparing the values we use with published estimates (please also see our response to Reviewer 2 Comment 6);
 - corrected and expanded the sources in Table 2, distinguishing inputs taken from the literature from modelling assumptions;
-- reported the ventilation range used for each setting type in the Supplementary Information, with the original studies; and
+- reported the ventilation range used for each setting type in the Supplementary Information, with the original studies;
+- compared the pathogen decay rate we use with experimental measurements for each virus (please also see our response to Comment 7); and
 - explained in the Supplementary Information which of the indoor-air inputs materially affect between-location variation in risk.
 
 Where we found no suitable data, such as for leisure venue size and visit frequency, we now state this explicitly.
@@ -655,6 +707,10 @@ Please ensure the model github is up to date so that I can review this.
 Thank you for this comment.
 We clarify that `helios` was originally developed to model UVC interventions, but can be applied more generally to IAQ control measures.
 The code specific to this manuscript is available in the repository [`helios-paper`](https://github.com/petal-code/helios-paper).
+We have fixed the failing model checks, which now pass on the main branch of the [`helios`](https://github.com/petal-code/helios) repository.
+The package documentation has moved to <https://petal-code.github.io/helios/>.
+
+*Draft response: the vignettes remain to be addressed. The technical model description still opens with a warning that it is not up to date, and does not describe interventions.*
 
 ::: {.callout-note collapse="true" title="Comment 11"}
 Claude is a co-author in the github repo, but the use of AI tools is not mentioned in the paper.
@@ -693,9 +749,10 @@ We consider one decimal place appropriate for the calculated results, since roun
 We have therefore standardised the calculated results reported in the manuscript text to one decimal place, including those previously presented to two decimal places.
 This provides a consistent basis for comparison without implying that small differences are substantively meaningful.
 
-For example, peak daily incidence values previously reported as 7.06 and 6.30 per 1,000 are now reported to one decimal place:
+For example, peak daily incidence values previously reported as 7.06 and 6.30 per 1,000 are now reported to one decimal place.
+The values themselves have also changed, as we have since rerun the simulations (please see “Paired seeds” below):
 
-> Line X: “For the influenza A/B archetype at 60% efficacy, the random strategy required 60% coverage to reach an average peak daily incidence of 7.1 per 1,000, while the targeted strategy achieved lower results with only 40% coverage, producing an average peak daily incidence of 6.3 per 1,000”
+> Line X: “For the influenza A/B archetype at 60% efficacy, the random strategy required 60% coverage to reach a peak daily incidence of `r flu_peak_incidence("Random", 0.6)` per 1,000, while the targeted strategy achieved lower results with only 40% coverage, producing a peak daily incidence of `r flu_peak_incidence("Targeted", 0.4)` per 1,000”
 
 ::: {.callout-note collapse="true" title="Comment 14"}
 Why is the model only run 25 times?
@@ -898,10 +955,17 @@ To highlight this, we have qualified the interpretation in the results section a
 
 > Line X: “These results indicate that, if the highest-risk locations can be accurately identified, targeting them can reduce the coverage required for equivalent population-level impact and substantially improve the efficiency of AQI deployment.”
 
-In the discussion section we retain an explanation that identifying these locations in practice is challenging and that ventilation and other observable proxies capture transmission risk imperfectly.
+In the Discussion, we describe the value of identifying these locations:
 
-**Charlie**: I think we should also highlight in the Discussion both the *value* of doing so, and the *viability/plausibility* of doing so.
-Geetha will know some references on indoor air monitoring that I think can be helpful with this.
+> Line X: “Our results indicate that targeting IAQ interventions to locations that contribute disproportionately to onward transmission yields larger population-level benefits than random allocation at the same coverage, with the advantage of targeting greatest when coverage is low and diminishing as coverage approaches saturation.”
+
+We have also revised our discussion of how feasible this would be in practice, including the potential for indoor air monitoring to identify poorly ventilated locations, and why ventilation and other observable proxies capture transmission risk imperfectly:
+
+> Line X: “Our projections suggest that targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
+> In this work, we used ventilation as a proxy for risk.
+> This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
+> Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
+> However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].”
 
 ## Minor comments
 
@@ -1009,6 +1073,8 @@ I suggest slightly qualifying this statement unless separate analyses demonstrat
 We have added a sentence to the discussion:
 
 > Line X: “As $R_0$ and the generation interval varied simultaneously between our two pathogen archetypes, we did not disentangle their respective contributions to the observed difference in intervention impact.”
+
+*Draft response: the statement in the Results that the reviewer refers to is unchanged, and still attributes the difference to both lower $R_0$ and shorter generation times. It remains to be qualified.*
 
 ::: {.callout-note collapse="true" title="Comment 9"}
 Coverage is defined in terms of the proportion of eligible non-household floor area receiving an intervention.
