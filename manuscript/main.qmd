@@ -61,7 +61,7 @@ endemic_value <- function(archetype, efficacy, coverage, statistic) {
   if (nrow(rows) != 1L) {
     stop("Expected one endemic summary row")
   }
-  rows |> pull(all_of(statistic))
+  unlist(rows[statistic], use.names = FALSE)
 }
 
 targeting_value <- function(
@@ -83,7 +83,7 @@ targeting_value <- function(
   if (nrow(rows) != 1L) {
     stop("Expected one targeting summary row")
   }
-  rows |> pull(all_of(statistic))
+  unlist(rows[statistic], use.names = FALSE)
 }
 
 format_result <- function(value, digits = 1, scale = 1) {
@@ -120,22 +120,6 @@ epidemic_summary <- readr::read_csv(
     efficacy = signif(efficacy, 2)
   )
 
-epidemic_baseline <- epidemic_summary |>
-  filter(coverage == 0 | efficacy == 0) |>
-  group_by(archetype, metric) |>
-  summarise(
-    mean_value = mean(mean_value),
-    min_value = min(min_value),
-    max_value = max(max_value),
-    .groups = "drop"
-  )
-
-epidemic_baseline_value <- function(archetype, metric, statistic) {
-  epidemic_baseline |>
-    filter(archetype == .env$archetype, metric == .env$metric) |>
-    pull(all_of(statistic))
-}
-
 epidemic_value <- function(
   archetype,
   metric,
@@ -155,7 +139,47 @@ epidemic_value <- function(
   if (nrow(rows) != 1L) {
     stop("Expected one epidemic summary row")
   }
-  rows |> pull(all_of(statistic))
+  unlist(rows[statistic], use.names = FALSE)
+}
+
+format_interval <- function(values, percent = TRUE) {
+  stopifnot(length(values) == 3L)
+  x <- if (percent) paste0(format_result(values, scale = 100), "%") else format_result(values)
+  sprintf("%s (%s–%s)", x[1], x[2], x[3])
+}
+
+endemic_result <- function(archetype, efficacy, coverage) {
+  stats <- c("mean_incidence_reduction", "low_incidence", "hi_incidence")
+  format_interval(endemic_value(archetype, efficacy, coverage, stats))
+}
+
+targeting_result <- function(
+  archetype,
+  efficacy,
+  coverage,
+  coverage_type = "targeted_riskiness",
+  metric = "incidence_reduction"
+) {
+  values <- targeting_value(
+    archetype, efficacy, coverage, coverage_type, metric,
+    c("mean_value", "q05", "q95")
+  )
+  format_interval(values)
+}
+
+# Defaults match the zero-coverage reference in the epidemic analysis.
+epidemic_result <- function(
+  archetype,
+  metric,
+  strategy = "Random",
+  efficacy = 0.2,
+  coverage = 0,
+  reduction = FALSE
+) {
+  suffix <- if (reduction) "pct_reduction" else "value"
+  stats <- paste0(c("mean_", "q05_", "q95_"), suffix)
+  values <- epidemic_value(archetype, metric, strategy, efficacy, coverage, stats)
+  format_interval(values, percent = reduction || metric == "epidemic_final_size")
 }
 
 epidemic_reduction <- function(efficacy, coverage) {
@@ -380,6 +404,7 @@ For both pathogen archetypes, we carried out a suite of simulations assuming bot
 
 We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations (@tbl-simulation).
 Each scenario was replicated 50 times to account for stochastic variation between model runs.
+We report means across replicates, with the 5th–95th percentiles in parentheses.
 For each pathogen archetype, we paired replicates by random seed - whilst pairing does not guarantee exact individual-level counterfactuals because the same random draws can apply to different events after intervention, it reduces variation in comparisons across scenarios that arises due to the stochastic nature of the modeling framework presented here [@stoutKeepingNoiseDown2008].
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
 Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
@@ -392,11 +417,11 @@ Epidemic simulations were run for 4 years, with interventions introduced at the 
 
 **AQI installation is projected to substantially reduce endemic respiratory virus infection incidence, depending on coverage and assumed efficacy.**
 Across the explored scenarios, AQI installation reduced annualized disease incidence and the prevalence of active infections across both pathogen archetypes considered, though overall impact depended strongly on coverage (defined as the target proportion of non-household floor area receiving AQI installation) and the efficacy of the AQI (defined as the proportion reduction in the force of infection experienced by a susceptible individual in the space where the AQI was installed).
-Assuming random allocation of AQIs to locations, at 20% coverage and 80% efficacy, annualized disease incidence decreased by `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% (5th–95th percentile `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "low_incidence"), scale = 100)`%-`r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "hi_incidence"), scale = 100)`% across `r endemic_value("sars_cov_2", 0.8, 0.2, "n_post")` stochastic simulations) for the SARS-CoV-2 archetype and by `r format_result(endemic_value("flu", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% (5th–95th percentile `r format_result(endemic_value("flu", 0.8, 0.2, "low_incidence"), scale = 100)`%-`r format_result(endemic_value("flu", 0.8, 0.2, "hi_incidence"), scale = 100)`%) for the influenza A/B archetype (@fig-endemic, panels A and D).
-Active infection prevalence declined by `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_prevalence_reduction"), scale = 100)`%, from `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_prevalence_baseline"), digits = 1, scale = 1)`% to `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_prevalence_post"), digits = 1, scale = 1)`% on average for the SARS-CoV-2 archetype and declined by `r format_result(endemic_value("flu", 0.8, 0.2, "mean_prevalence_reduction"), scale = 100)`%, from `r format_result(endemic_value("flu", 0.8, 0.2, "mean_prevalence_baseline"), digits = 1, scale = 1)`% to `r format_result(endemic_value("flu", 0.8, 0.2, "mean_prevalence_post"), digits = 1, scale = 1)`% for the influenza A/B archetype on average (@fig-endemic, panels B and E).
+With random allocation at 20% coverage and 80% efficacy, annualized incidence fell by `r endemic_result("sars_cov_2", 0.8, 0.2)` for the SARS-CoV-2 archetype and `r endemic_result("flu", 0.8, 0.2)` for the influenza A/B archetype (@fig-endemic, panels A and D).
+Active infection prevalence declined by `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_prevalence_reduction"), scale = 100)`%, from `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_prevalence_baseline"), digits = 1, scale = 1)`% to `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_prevalence_post"), digits = 1, scale = 1)`% for the SARS-CoV-2 archetype and declined by `r format_result(endemic_value("flu", 0.8, 0.2, "mean_prevalence_reduction"), scale = 100)`%, from `r format_result(endemic_value("flu", 0.8, 0.2, "mean_prevalence_baseline"), digits = 1, scale = 1)`% to `r format_result(endemic_value("flu", 0.8, 0.2, "mean_prevalence_post"), digits = 1, scale = 1)`% for the influenza A/B archetype (@fig-endemic, panels B and E).
 Increasing coverage or efficacy both led to larger reductions in infection incidence (@fig-endemic, panels C and F).
-For example, keeping efficacy fixed at 80% and increasing coverage to 60%, reductions in annualized incidence were `r format_result(endemic_value("sars_cov_2", 0.8, 0.6, "mean_incidence_reduction"), scale = 100)`% (5th–95th percentile `r format_result(endemic_value("sars_cov_2", 0.8, 0.6, "low_incidence"), scale = 100)`%-`r format_result(endemic_value("sars_cov_2", 0.8, 0.6, "hi_incidence"), scale = 100)`%) and `r format_result(endemic_value("flu", 0.8, 0.6, "mean_incidence_reduction"), scale = 100)`% (5th–95th percentile `r format_result(endemic_value("flu", 0.8, 0.6, "low_incidence"), scale = 100)`%-`r format_result(endemic_value("flu", 0.8, 0.6, "hi_incidence"), scale = 100)`%) for the SARS-CoV-2 and influenza A/B archetypes, respectively.
-Similarly, fixing coverage at 20%, average reductions in annualized incidence were `r format_result(endemic_value("sars_cov_2", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("sars_cov_2", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the SARS-CoV-2 archetype at 40%, 60% and 80% assumed efficacy, respectively, and `r format_result(endemic_value("flu", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("flu", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("flu", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the influenza A/B archetype.
+At 60% coverage and the same efficacy, annualized incidence fell by `r endemic_result("sars_cov_2", 0.8, 0.6)` and `r endemic_result("flu", 0.8, 0.6)` for the SARS-CoV-2 and influenza A/B archetypes, respectively.
+Similarly, fixing coverage at 20%, reductions in annualized incidence were `r format_result(endemic_value("sars_cov_2", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("sars_cov_2", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the SARS-CoV-2 archetype at 40%, 60% and 80% assumed efficacy, respectively, and `r format_result(endemic_value("flu", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("flu", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("flu", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the influenza A/B archetype.
 
 **Projected AQI impact is larger for the influenza A/B archetype than for the SARS-CoV-2 archetype.**
 Across all intervention scenarios explored, AQI installation produced greater proportional reductions in disease for the influenza A/B archetype than for the SARS-CoV-2 archetype (@fig-endemic).
@@ -406,8 +431,8 @@ These differences reflect the higher sensitivity of pathogens with lower $R_0$ a
 
 **Specifically targeting the highest-risk locations substantially increases the projected impact of AQI installation.**
 Across all efficacy and coverage combinations explored, targeting installation of AQI to the highest-risk locations consistently produced greater reductions in infection incidence compared to scenarios where installation was done randomly (i.e. installed in locations irrespective of transmission risk) (@fig-targeting, panel A).
-For example, at 20% coverage and 80% efficacy, targeting installation to highest-risk locations reduced annual incidence by an average of `r format_result(targeting_value("sars_cov_2", 0.8, 0.2, "targeted_riskiness", "incidence_reduction", "mean_value"), scale = 100)`% (5th–95th percentile `r format_result(targeting_value("sars_cov_2", 0.8, 0.2, "targeted_riskiness", "incidence_reduction", "q05"), scale = 100)`%-`r format_result(targeting_value("sars_cov_2", 0.8, 0.2, "targeted_riskiness", "incidence_reduction", "q95"), scale = 100)`%) for the SARS-CoV-2 archetype compared with `r format_result(targeting_value("sars_cov_2", 0.8, 0.2, "random"), scale = 100)`% under random installation (5th–95th percentile `r format_result(targeting_value("sars_cov_2", 0.8, 0.2, "random", "incidence_reduction", "q05"), scale = 100)`%-`r format_result(targeting_value("sars_cov_2", 0.8, 0.2, "random", "incidence_reduction", "q95"), scale = 100)`%), a `r format_result(targeting_relative_increase("sars_cov_2", 0.8, 0.2), scale = 100)`% relative increase in impact (@fig-targeting, panel B).
-Similar patterns were observed for the influenza A/B archetype, with targeted deployment achieving a `r format_result(targeting_value("flu", 0.8, 0.2, "targeted_riskiness", "incidence_reduction", "mean_value"), scale = 100)`% (5th–95th percentile `r format_result(targeting_value("flu", 0.8, 0.2, "targeted_riskiness", "incidence_reduction", "q05"), scale = 100)`%-`r format_result(targeting_value("flu", 0.8, 0.2, "targeted_riskiness", "incidence_reduction", "q95"), scale = 100)`%) reduction compared to the random installation achieving a `r format_result(targeting_value("flu", 0.8, 0.2, "random"), scale = 100)`% reduction at equivalent coverage and efficacy, a `r format_result(targeting_relative_increase("flu", 0.8, 0.2), scale = 100)`% relative increase in impact (@fig-targeting, panel E).
+At 20% coverage and 80% efficacy, annualized incidence for the SARS-CoV-2 archetype fell by `r targeting_result("sars_cov_2", 0.8, 0.2)` under targeted allocation and `r targeting_result("sars_cov_2", 0.8, 0.2, "random")` under random allocation, a `r format_result(targeting_relative_increase("sars_cov_2", 0.8, 0.2), scale = 100)`% relative increase in impact (@fig-targeting, panel B).
+For the influenza A/B archetype, the corresponding reductions were `r targeting_result("flu", 0.8, 0.2)` and `r targeting_result("flu", 0.8, 0.2, "random")`, a `r format_result(targeting_relative_increase("flu", 0.8, 0.2), scale = 100)`% relative increase in impact (@fig-targeting, panel E).
 In the model, targeting AQI installation to the highest-risk locations enables the same reduction in annualized incidence to be achieved with lower levels of overall coverage.
 For example, for the SARS-CoV-2 archetype at 80% efficacy, a 30% reduction in annualized incidence required approximately 65% coverage under random allocation and 50% coverage under targeted allocation (@fig-targeting, panel B).
 For the influenza A/B archetype at 80% efficacy, annualized incidence fell by `r format_result(targeting_value("flu", 0.8, 0.2), scale = 100)`% at 20% coverage with targeted allocation and by `r format_result(targeting_value("flu", 0.8, 0.4, "random"), scale = 100)`% at 40% coverage with random allocation.
@@ -416,8 +441,8 @@ These results indicate that, if the highest-risk locations can be accurately ide
 
 **Risk-based targeting provided the greatest relative benefit at low coverage levels.**
 Across both pathogen archetypes, the relative benefit of targeting AQI installation based on riskiness (compared to random allocation) was greatest at low coverage levels and declined as coverage increased (and thus the two strategies converge; becoming identical when 100% of locations have AQI installed) (@fig-targeting, panels C and F).
-At 20% coverage and 60% efficacy, the 5th–95th percentile range of relative extra impact from targeting AQI installation was `r format_result(targeting_value("sars_cov_2", 0.6, 0.2, "targeted_vs_random", "rel_extra_impact", "q05"), scale = 100)`%–`r format_result(targeting_value("sars_cov_2", 0.6, 0.2, "targeted_vs_random", "rel_extra_impact", "q95"), scale = 100)`% for the SARS-CoV-2 archetype, and `r format_result(targeting_value("flu", 0.6, 0.2, "targeted_vs_random", "rel_extra_impact", "q05"), scale = 100)`%–`r format_result(targeting_value("flu", 0.6, 0.2, "targeted_vs_random", "rel_extra_impact", "q95"), scale = 100)`% for the influenza A/B archetype.
-The benefit remained substantial at moderate coverage but diminished at higher levels, with relative extra impacts falling to `r format_result(targeting_value("sars_cov_2", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact", "mean_value"), scale = 100)`% (5th–95th percentile `r format_result(targeting_value("sars_cov_2", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact", "q05"), scale = 100)`%-`r format_result(targeting_value("sars_cov_2", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact", "q95"), scale = 100)`%) for the SARS-CoV-2 archetype and `r format_result(targeting_value("flu", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact", "mean_value"), scale = 100)`% (5th–95th percentile `r format_result(targeting_value("flu", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact", "q05"), scale = 100)`%-`r format_result(targeting_value("flu", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact", "q95"), scale = 100)`%) for the influenza A/B archetype at 80% coverage and 60% efficacy.
+At 20% coverage and 60% efficacy, the relative extra impact of targeting was `r targeting_result("sars_cov_2", 0.6, 0.2, "targeted_vs_random", "rel_extra_impact")` for the SARS-CoV-2 archetype and `r targeting_result("flu", 0.6, 0.2, "targeted_vs_random", "rel_extra_impact")` for the influenza A/B archetype.
+At 80% coverage and the same efficacy, these benefits fell to `r targeting_result("sars_cov_2", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact")` and `r targeting_result("flu", 0.6, 0.8, "targeted_vs_random", "rel_extra_impact")`, respectively.
 This is due to the fact that as coverage increases, there is a greater overlap between locations selected by random and riskiness-based targeting.
 The absolute difference in percentage reduction between random and targeted allocation strategies followed a similar pattern (@fig-targeting, panels D and G), generally peaking at mid-range coverage before converging at high coverages (as in these scenarios, most locations received AQIs).
 These results indicate that targeting the highest-risk locations provides the largest proportional advantage when deployment resources are limited.
@@ -425,9 +450,10 @@ These results indicate that targeting the highest-risk locations provides the la
 **AQI installation is also projected to substantially affect transmission dynamics and infection incidence in epidemic scenarios.**
 Next, we evaluated the impact of AQIs on infection incidence across two epidemic scenarios, representing the influenza A/B and SARS-CoV-2 archetypes.
 Across both epidemic archetypes, higher efficacy or wider coverage led to reductions in infection incidence across all metrics considered.
-Without intervention, the peak incidence of the influenza A/B archetype was `r format_result(epidemic_baseline_value("flu", "peak_daily_incidence", "mean_value"))` per 1,000 (range `r format_result(epidemic_baseline_value("flu", "peak_daily_incidence", "min_value"))`-`r format_result(epidemic_baseline_value("flu", "peak_daily_incidence", "max_value"))`) with a final epidemic size of `r format_result(epidemic_baseline_value("flu", "epidemic_final_size", "mean_value"), scale = 100)`% of total population (range `r format_result(epidemic_baseline_value("flu", "epidemic_final_size", "min_value"), scale = 100)`%-`r format_result(epidemic_baseline_value("flu", "epidemic_final_size", "max_value"), scale = 100)`%), whereas the SARS-CoV-2 archetype yielded a peak incidence of `r format_result(epidemic_baseline_value("sars_cov_2", "peak_daily_incidence", "mean_value"))` per 1,000 (range `r format_result(epidemic_baseline_value("sars_cov_2", "peak_daily_incidence", "min_value"))`-`r format_result(epidemic_baseline_value("sars_cov_2", "peak_daily_incidence", "max_value"))`) and a final epidemic size of `r format_result(epidemic_baseline_value("sars_cov_2", "epidemic_final_size", "mean_value"), scale = 100)`% of total population (range `r format_result(epidemic_baseline_value("sars_cov_2", "epidemic_final_size", "min_value"), scale = 100)`%-`r format_result(epidemic_baseline_value("sars_cov_2", "epidemic_final_size", "max_value"), scale = 100)`%).
+Without intervention, peak daily incidence was `r epidemic_result("flu", "peak_daily_incidence")` per 1,000 for the influenza A/B archetype and `r epidemic_result("sars_cov_2", "peak_daily_incidence")` per 1,000 for the SARS-CoV-2 archetype.
+Final epidemic sizes were `r epidemic_result("flu", "epidemic_final_size")` and `r epidemic_result("sars_cov_2", "epidemic_final_size")` of the population, respectively.
 As with our results examining endemic scenarios, the impact of AQI installation was more pronounced in the influenza A/B archetype.
-Random AQI installation at 40% coverage and 60% efficacy reduced the final epidemic size by `r format_result(epidemic_value("flu", "epidemic_final_size", "Random", 0.6, 0.4, "mean_pct_reduction"), scale = 100)`% (range `r format_result(epidemic_value("flu", "epidemic_final_size", "Random", 0.6, 0.4, "min_pct_reduction"), scale = 100)`%-`r format_result(epidemic_value("flu", "epidemic_final_size", "Random", 0.6, 0.4, "max_pct_reduction"), scale = 100)`%), compared with only `r format_result(epidemic_value("sars_cov_2", "epidemic_final_size", "Random", 0.6, 0.4, "mean_pct_reduction"), scale = 100)`% (range `r format_result(epidemic_value("sars_cov_2", "epidemic_final_size", "Random", 0.6, 0.4, "min_pct_reduction"), scale = 100)`%-`r format_result(epidemic_value("sars_cov_2", "epidemic_final_size", "Random", 0.6, 0.4, "max_pct_reduction"), scale = 100)`%) for the SARS-CoV-2 archetype under the same settings (@fig-epidemic, panels A and E).
+Random AQI installation at 40% coverage and 60% efficacy reduced final epidemic size by `r epidemic_result("flu", "epidemic_final_size", "Random", 0.6, 0.4, reduction = TRUE)` for the influenza A/B archetype, compared with `r epidemic_result("sars_cov_2", "epidemic_final_size", "Random", 0.6, 0.4, reduction = TRUE)` for the SARS-CoV-2 archetype (@fig-epidemic, panels A and E).
 
 ```{r}
 #| label: fig-endemic
@@ -438,7 +464,7 @@ Random AQI installation at 40% coverage and 60% efficacy reduced the final epide
 #|   **Projected impact of AQI installation on infection incidence.**
 #|   **(A)** The percentage reduction in annual incidence of infection (y-axis) and how this varies with AQI coverage (x-axis), for the SARS-CoV-2 archetype.
 #|   Coloured lines represent different assumptions about the efficacy of installed AQIs at reducing onward transmission.
-#|   Error bars show the 5th–95th percentiles of impact across 50 stochastic simulations.
+#|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
 #|   **(B)** Active infection prevalence (y-axis) and its dependence on AQI coverage for the SARS-CoV-2 archetype.
 #|   **(C)** Heatmap showing percentage reduction in annualized disease incidence across AQI coverage and efficacy.
 #|   **(D)** As for **(A)**, but for the influenza A/B archetype.
@@ -457,7 +483,7 @@ knitr::include_graphics(here::here("figures", "endemic_scenario", "plot.png"))
 #|   **Comparison of the projected impact under random and risk-based AQI installation and deployment strategies.
 #|   (A)** Schematic contrasting random selection of locations with risk-based targeting at a target coverage of 50% of eligible non-household floor area; grey bars indicate locations without AQIs, dark blue bars indicate locations with AQIs installed.
 #|   **(B)** Percentage reduction in annual incidence (y-axis) across increasing coverage (x-axis) for random (grey) versus targeted (blue) implementation, under alternative assumptions about AQI efficacy.
-#|   Bars show the mean; error bars show the 5th–95th percentiles across simulations.
+#|   Bars show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
 #|   Relative and absolute differences between targeted and random deployment were calculated using matched simulation pairs.
 #|   **(C)** Relative added impact of targeted versus random deployment.
 #|   **(D)** Absolute difference in percentage reduction between targeted and random strategies.
@@ -475,7 +501,9 @@ knitr::include_graphics(here::here("figures", "endemic_targeting", "plot.png"))
 #| out-width: "100%"
 #| fig-cap: >
 #|   **Projected impact of air quality interventions on infection incidence across epidemic scenarios.
-#|   (A)** Final epidemic size in terms of percentage of the population infected for the SARS-CoV-2 archetype, with point-ranges showing the mean and simulated range across coverage levels for random versus targeted deployment; line and point colors denote intervention efficacy.
+#|   (A)** Final epidemic size in terms of percentage of the population infected for the SARS-CoV-2 archetype under random and targeted deployment.
+#|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
+#|   Line and point colours denote intervention efficacy.
 #|   **(B)** Heatmap of percentage reduction in final epidemic size for the SARS-CoV-2 archetype, providing sensitivity analysis across a wider range of values.
 #|   **(C)** As for **(A)**, but for the peak incidence measured in terms of daily infections per 1,000 population.
 #|   **(D)** As for **(B)**, but for the percentage reduction in peak incidence.
@@ -491,8 +519,8 @@ Increasing either efficacy or coverage yielded similar increases in the impact o
 For the influenza A/B archetype, expanding randomly allocated coverage from 40% to 60% at 40% efficacy lowered the final epidemic size by `r format_result(epidemic_reduction(0.4, 0.6), scale = 100)`%, approximately matching the `r format_result(epidemic_reduction(0.6, 0.4), scale = 100)`% from instead increasing efficacy from 40% to 60% while holding coverage at 40% (@fig-epidemic, panel E).
 
 As with our endemic scenario results, targeted AQI strategies achieved higher reductions in infection incidence at lower coverage levels than the random strategy.
-For the influenza A/B archetype at 60% efficacy, the random strategy required 60% coverage to reach an average peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Random", 0.6, 0.6))` per 1,000, while the targeted strategy achieved lower results with only 40% coverage, producing an average peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Targeted", 0.6, 0.4))` per 1,000 (@fig-epidemic, panel G).
-This pattern also held at lower coverage levels: the random strategy’s result at 40% coverage (average peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Random", 0.6, 0.4))` per 1,000) was comparable to the targeted strategy’s outcome at just 20% coverage, where peak daily incidence was `r format_result(epidemic_value("flu", "peak_daily_incidence", "Targeted", 0.6, 0.2))` per 1,000 (@fig-epidemic, panel G).
+For the influenza A/B archetype at 60% efficacy, the random strategy required 60% coverage to reach a peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Random", 0.6, 0.6))` per 1,000, while the targeted strategy achieved lower results with only 40% coverage, producing a peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Targeted", 0.6, 0.4))` per 1,000 (@fig-epidemic, panel G).
+This pattern also held at lower coverage levels: the random strategy’s result at 40% coverage (peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Random", 0.6, 0.4))` per 1,000) was comparable to the targeted strategy’s outcome at just 20% coverage, where peak daily incidence was `r format_result(epidemic_value("flu", "peak_daily_incidence", "Targeted", 0.6, 0.2))` per 1,000 (@fig-epidemic, panel G).
 In these cases, taking a targeted approach allowed a 20% reduction in the coverage required to achieve a given infection incidence reduction.
 
 # Discussion
