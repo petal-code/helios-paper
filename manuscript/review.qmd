@@ -196,14 +196,15 @@ The ACH ranges were compiled in a single report [@corsi22006ozone], but come fro
 We now cite the underlying studies in the Supplementary Information.
 
 The ACH ranges affect our simulations only through the riskiness ratio $R_s$, which sets how much transmission risk varies between locations of the same setting type.
-The pathogen decay rate acts through the same ratio, so the sensitivity analysis described in our response to Comment 7 also shows how our results depend on the ACH values.
+The pathogen decay rate acts through the same ratio, so each simulation in the sensitivity analysis described in our response to Comment 7 is also a simulation of a narrower or wider ACH range.
+We have used this to assess the sensitivity of our results to the ACH values.
 For influenza A/B, the decay rates we simulated are equivalent to changing the maximum ACH from 2.9 to between `r sprintf("%.1f", equivalent_ach_max("school", 2))` and `r sprintf("%.1f", equivalent_ach_max("school", 0.24))` for schools, from 4.84 to between `r sprintf("%.1f", equivalent_ach_max("workplace", 2))` and `r sprintf("%.1f", equivalent_ach_max("workplace", 0.24))` for workplaces, from 4.84 to between `r sprintf("%.1f", equivalent_ach_max("leisure", 2))` and `r sprintf("%.1f", equivalent_ach_max("leisure", 0.24))` for leisure venues, and from 1.48 to between `r sprintf("%.1f", equivalent_ach_max("household", 2))` and `r sprintf("%.1f", equivalent_ach_max("household", 0.24))` for households.
 
-A wider range of ventilation therefore increases the benefit of targeting, and a narrower range reduces it, while the projected impact of randomly allocated AQIs on final epidemic size changes little.
+A wider ventilation range increased the benefit of targeting, and a narrower range reduced it, while the projected impact of randomly allocated AQIs on final epidemic size changed little.
 Targeted allocation outperformed random allocation on average throughout.
 This analysis changes every setting type together, so it does not show the effect of changing the ACH range of one setting type alone.
 
-We have added this to the Supplementary Information, and noted it in the Discussion:
+We have added a table and figure showing these results to the Supplementary Information, and noted this in the Discussion:
 
 > Line X: “The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.”
 

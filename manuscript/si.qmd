@@ -295,10 +295,47 @@ We ran 50 stochastic replicates of each scenario, using the same random seeds as
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.png"))
 ```
 
-The ACH ranges in Table @tbl-riskiness also affect the simulations only through $R_s$, so this analysis indicates how sensitive our results are to the ventilation ranges assumed.
-The values of $R_s$ in the influenza A/B simulations are equivalent to keeping the decay rate at $0.64\,\mathrm{h}^{-1}$ and varying the upper end of the ACH range from `r sprintf("%.1f", equivalent_ach_max("school", 2))` to `r sprintf("%.1f", equivalent_ach_max("school", 0.24))` $\mathrm{h}^{-1}$ for schools, `r sprintf("%.1f", equivalent_ach_max("workplace", 2))` to `r sprintf("%.1f", equivalent_ach_max("workplace", 0.24))` $\mathrm{h}^{-1}$ for workplaces, `r sprintf("%.1f", equivalent_ach_max("leisure", 2))` to `r sprintf("%.1f", equivalent_ach_max("leisure", 0.24))` $\mathrm{h}^{-1}$ for leisure venues and `r sprintf("%.1f", equivalent_ach_max("household", 2))` to `r sprintf("%.1f", equivalent_ach_max("household", 0.24))` $\mathrm{h}^{-1}$ for households.
-A wider range of ventilation would therefore increase the benefit of targeting, and a narrower range would reduce it.
-As the decay rate changes every setting type together, this analysis does not show the effect of changing the ventilation range of one setting type alone.
+#### Sensitivity to ventilation ranges
+
+The ACH ranges in Table @tbl-riskiness also affect the simulations only through $R_s$, so the simulations above also show how sensitive our results are to the ventilation ranges assumed.
+For each decay rate simulated, we found the upper end of the ACH range that would give the same $R_s$ at a decay rate of $0.64\,\mathrm{h}^{-1}$, keeping the lower end fixed (Table @tbl-ventilation-sensitivity).
+A lower decay rate is equivalent to a wider ventilation range, and a higher decay rate to a narrower one.
+
+A wider ventilation range increased the benefit of targeting, and a narrower range reduced it, while the reduction in final epidemic size from random allocation changed little (@fig-ventilation-sensitivity).
+As the range changes in every setting type together, this analysis does not show the effect of changing one setting type alone.
+
+```{r}
+#| label: table-ventilation-sensitivity
+#| eval: true
+#| echo: false
+#| results: asis
+
+knitr::kable(
+  ventilation_sensitivity_table(),
+  format = "pipe",
+  align = "llcccccc"
+)
+```
+
+: Projected impact of AQIs under alternative ventilation ranges.
+  Setting columns give the upper end of the ACH range ($\mathrm{h}^{-1}$), with the riskiness ratio $R_s$ in brackets.
+  Random and targeted columns give the mean reduction in final epidemic size relative to no AQIs, at 40% coverage and 60% efficacy.
+  The assumed range is that used in the main analysis. {#tbl-ventilation-sensitivity tbl-colwidths="[15,12,13,14,13,13,10,10]"}
+
+```{r}
+#| label: fig-ventilation-sensitivity
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Sensitivity of the projected impact of AQIs to the ventilation range assumed.**
+#|   (A) Riskiness ratio $R_s$ against the upper end of the ACH range, with the lower end fixed.
+#|   Points mark the assumed range and the narrower and wider ranges simulated for influenza A/B.
+#|   (B) Percentage reduction in final epidemic size relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
+#|   Points show the mean and vertical lines the range across 50 stochastic simulations.
+#|   The ranges simulated for each archetype are given in Table @tbl-ventilation-sensitivity.
+knitr::include_graphics(here::here("figures", "decay_sensitivity", "ventilation.png"))
+```
 
 ## Intervention model {#sec-intervention}
 
