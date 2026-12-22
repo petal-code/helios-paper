@@ -816,7 +816,6 @@ As part of this revision, we have therefore rewritten the part of the model that
 This previously looped over every household, school, workplace and leisure venue at each timestep, and now calculates the force of infection for all locations of a given setting type in a single step.
 For a population of 50,000, the size used in our main analyses, this reduced the time taken to simulate one year from `r minutes("total_seconds_median", version = "previous")` minutes to `r seconds("total_seconds_median")` seconds, an approximately `r sprintf("%.0f", speed_up())`-fold speed-up (@tbl-speed-up).
 The gain was larger for longer simulations: simulating five years took `r minutes("total_seconds_median", years = 5, version = "previous")` minutes previously (a single run) and now takes `r minutes("total_seconds_median", years = 5)` minutes, a `r sprintf("%.0f", speed_up(years = 5))`-fold speed-up.
-The rewrite affects only the speed of the model: for the same random seeds, simulations before and after this change gave identical results.
 
 ```{r}
 #| label: tbl-speed-up
