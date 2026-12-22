@@ -93,8 +93,8 @@ p_targ <- set_uvc(
 )
 
 df <- bind_rows(
-  extract_df(p_rand, variables, "Random Targeting of AQI"),
-  extract_df(p_targ, variables, "Targeting AQI Based on Riskiness")
+  extract_df(p_rand, variables, "Random allocation"),
+  extract_df(p_targ, variables, "Risk-based allocation")
 ) |>
   arrange(desc(riskiness)) |>
   mutate(rank = row_number(), installed = ifelse(uvc == 1, "Yes", "No"))
@@ -108,10 +108,10 @@ panel_a <- ggplot(
   scale_colour_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
   scale_fill_manual(values = c("No" = "grey80", "Yes" = "#03113E")) +
   labs(
-    x = "Rank Order of Riskiness of Locations",
+    x = "Location rank by riskiness",
     y = "Relative riskiness",
-    fill = "AQI Installed?",
-    colour = "AQI Installed?"
+    fill = "AQI installed",
+    colour = "AQI installed"
   ) +
   theme_minimal(base_size = 12) +
   theme(
@@ -343,9 +343,9 @@ panel_b <- ggplot(
   ) +
   scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
   labs(
-    x = "AQI Coverage",
-    y = "% Reduction (vs baseline)",
-    fill = "Deployment Type"
+    x = "Coverage",
+    y = "Annual incidence\nreduction (%)",
+    fill = "Allocation"
   ) +
   guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   theme_minimal(base_size = 13) +
@@ -408,8 +408,8 @@ panel_c <- ggplot(
     labels = scales::percent_format(accuracy = 1)
   ) +
   labs(
-    x = "AQI Coverage",
-    y = "Relative Extra Impact",
+    x = "Coverage",
+    y = "Relative increase\nin impact (%)",
   ) +
   theme_minimal(base_size = 13) +
   theme(
@@ -463,10 +463,10 @@ panel_d <- ggplot(
     labels = c("40%", "60%", "80%"),
     name = "Efficacy"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
   labs(
-    x = "AQI Coverage",
-    y = "Absolute Difference \n in % Reduction",
+    x = "Coverage",
+    y = "Absolute difference\n(percentage points)",
   ) +
   theme_minimal(base_size = 13) +
   theme(
@@ -545,9 +545,9 @@ panel_e <- ggplot(
   ) +
   scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
   labs(
-    x = "AQI Coverage",
-    y = "% Reduction (vs baseline)",
-    fill = "Deployment Type"
+    x = "Coverage",
+    y = "Annual incidence\nreduction (%)",
+    fill = "Allocation"
   ) +
   guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
   theme_minimal(base_size = 13) +
@@ -608,8 +608,8 @@ panel_f <- ggplot(
     labels = scales::percent_format(accuracy = 1)
   ) +
   labs(
-    x = "AQI Coverage",
-    y = "Relative Extra Impact",
+    x = "Coverage",
+    y = "Relative increase\nin impact (%)",
   ) +
   theme_minimal(base_size = 13) +
   theme(
@@ -661,10 +661,10 @@ panel_g <- ggplot(
     labels = c("40%", "60%", "80%"),
     name = "Efficacy"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
   labs(
-    x = "AQI Coverage",
-    y = "Absolute Difference \n in % Reduction",
+    x = "Coverage",
+    y = "Absolute difference\n(percentage points)",
   ) +
   theme_minimal(base_size = 13) +
   theme(
