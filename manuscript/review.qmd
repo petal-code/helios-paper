@@ -811,9 +811,9 @@ I am not suggesting that the authors need to model individual technologies; rath
 
 Thank you for this comment.
 We agree that 80% efficacy is not the same as an 80% improvement in ventilation or clean air delivery, or necessarily an 80% reduction in airborne pathogen concentration.
-We have clarified in the Methods that efficacy refers to the force of infection:
+We have now stated this distinction in the Methods:
 
-> Line X: “where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection.”
+> Line X: “where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection, rather than in ventilation rate, clean air delivery or airborne pathogen concentration.”
 
 To illustrate what the explored efficacy range means in practice, we have added a derivation and figure to the Supplementary Information relating additional equivalent air changes per hour (eACH) to reductions in the long-range airborne force of infection.
 In the Discussion, we now compare these values with those achieved in classroom experiments, and note where the highest efficacies may be optimistic.
