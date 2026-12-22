@@ -210,7 +210,6 @@ heatmap_plot_metric <- function(metric, archetype) {
 
 # N.B.: Time to peak is questionable as metric: include in appendix?
 
-
 final_size_flu_pointrange <- pointrange_plot_metric(
   "epidemic_final_size",
   "Influenza"

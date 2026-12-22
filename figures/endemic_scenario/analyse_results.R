@@ -369,8 +369,11 @@ panelF <- ggplot(
 # Grid assembly
 pathogen_row <- function(incidence, prevalence, heatmap) {
   wrap_plots(
-    incidence, prevalence + guides(colour = "none"), heatmap,
-    nrow = 1, guides = "collect"
+    incidence,
+    prevalence + guides(colour = "none"),
+    heatmap,
+    nrow = 1,
+    guides = "collect"
   ) &
     theme(legend.position = "bottom", legend.box = "horizontal")
 }
