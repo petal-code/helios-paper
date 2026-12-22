@@ -44,7 +44,7 @@ assign_simulations <- function(
   simulation_group_index <- rep(1:n_nodes, times = sims_per_node)
 }
 
-run_simulation_hipercow <- function(
+run_simulation <- function(
   parameters,
   file_save = FALSE,
   directory = NULL
@@ -54,7 +54,6 @@ run_simulation_hipercow <- function(
     stop("Must provide a directory for output storage")
   }
 
-  # Run the simulation:
   s <- helios::run_simulation(parameters_list = parameters)
 
   # Append the simulation identifier to the simulation outputs:
