@@ -66,7 +66,7 @@ dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 purrr::walk(
   parameter_lists,
   \(parameters) {
-    run_simulation_hipercow(
+    run_simulation(
       parameters,
       file_save = TRUE,
       directory = paste0(output_dir, "/")

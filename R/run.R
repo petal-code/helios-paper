@@ -47,19 +47,13 @@ assign_simulations <- function(
 run_simulation <- function(
   parameters,
   file_save = FALSE,
-  directory = NULL,
-  paired_seed = FALSE
+  directory = NULL
 ) {
   # Terminate operation if no directory provided:
   if (is.null(directory)) {
     stop("Must provide a directory for output storage")
   }
 
-  # Run the simulation:
-  if (paired_seed) {
-    # Helios seeds base R internally. Its leisure process also uses dqrng.
-    dqrng::dqset.seed(parameters$seed)
-  }
   s <- helios::run_simulation(parameters_list = parameters)
 
   # Append the simulation identifier to the simulation outputs:

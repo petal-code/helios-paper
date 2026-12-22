@@ -19,6 +19,5 @@ purrr::walk(
   run_simulation,
   file_save = TRUE,
   directory = paste0(output_dir, "/"),
-  paired_seed = TRUE,
   .progress = "Running paired epidemic simulations"
 )
