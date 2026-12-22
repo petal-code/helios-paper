@@ -851,7 +851,7 @@ As each simulation runs on a single core, these can be run in parallel, and we r
 
 We have added a section on computational performance to the Supplementary Information, including a new figure (reproduced below as @fig-performance-review) showing how run time scales with population size and the duration simulated.
 Run time increased approximately linearly with the duration simulated, and faster than linearly with population size.
-We have also corrected the Supplementary Information to state the hardware on which the endemic simulations were run.
+We have also updated the Supplementary Information to state the hardware on which the simulations were run.
 
 ```{r}
 #| label: fig-performance-review
