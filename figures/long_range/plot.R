@@ -15,7 +15,10 @@ results <- long_range_results() |>
       "annual_incidence" = "Annualized incidence\n(endemic)",
       "epidemic_final_size" = "Final epidemic size\n(epidemic)"
     ),
-    e_label = fct_rev(factor(scales::percent(e, accuracy = 1), c("40%", "60%", "80%", "100%")))
+    e_label = fct_rev(factor(
+      scales::percent(e, accuracy = 1),
+      c("40%", "60%", "80%", "100%")
+    ))
   )
 
 # Without long-range transmission AQIs have no effect, whatever their performance
@@ -49,7 +52,9 @@ plot_long_range <- results |>
     )
   ) +
   labs(
-    x = expression("Proportion of transmission that is long-range" ~ (italic(f))),
+    x = expression(
+      "Proportion of transmission that is long-range" ~ (italic(f))
+    ),
     y = "Reduction relative to no AQIs",
     col = expression("Long-range transmission prevented by AQIs" ~ (italic(e)))
   ) +

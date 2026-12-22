@@ -48,7 +48,12 @@ long_range_results <- function(e = c(0.4, 0.6, 0.8, 1), coverage = 0.4) {
 }
 
 # Mean percentage reduction relative to no AQIs, to 1 d.p.
-long_range_value <- function(archetype, f, e = 0.8, metric = "annual_incidence") {
+long_range_value <- function(
+  archetype,
+  f,
+  e = 0.8,
+  metric = "annual_incidence"
+) {
   rows <- long_range_results(e = e) |>
     dplyr::filter(
       archetype == .env$archetype,
