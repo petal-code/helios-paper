@@ -147,12 +147,6 @@ We agree that this is a key limitation of our framework, and have added a paragr
 > However, parameterising such an approach is challenging given the limited location-level ventilation data currently available, which also constrains our ability to calibrate the resulting model.
 > Extending our framework to represent AQIs explicitly through their effect on eACH is therefore an important direction for future work.”
 
-**Charlie**: Slightly more challenging to rebuttal this, as it's a fair point and something we have addressed in subsequent work - I suggest we agree with them and add extensive text to the Discussion acknowledging this both as a limitation and a source of future work.
-
-My suggestion would be us to say that we appreciate this feedback, flag these as very valid criticisms, and say that we agree that this represents an important avenue for future extension to the model (which is ongoing).
-However, we can also note the challenges surrounding parameterisation of this, especially given the paucity of ACH data that is currently available and the other related challenges around calibrating the model given this lack of data (i.e. we'll say here all the reasons that make it challenging to do this, and use that as an excuse for not doing that here).
-We'll then say we agree this is important for the future though, and also a key limitation of this framework and so have added text to the Discussion reflect this (and we can add a new para to the Discussion for this).
-
 ::: {.callout-note collapse="true" title="Comment 4"}
 The Wells–Riley equation and the steady-state C(t) is only used to define the limits of ACH to create the logN distributions, not dynamically coupled to the infection events.
 The abstract mentions modelling "within-location airborne dynamics" although it is acknowledged as a limitation in the discussion - I would not include in the abstract if it is not used.
@@ -810,14 +804,7 @@ We have also added a paragraph to the Discussion noting that representing AQIs t
 
 A related point, also raised by Reviewer 1 (Comment 5) and Reviewer 2 (Comment 2), is that our framework does not distinguish short-range from long-range airborne transmission, which we now address in the Methods and Discussion.
 
-**Charlie**: I think there are three things that we can do here:
-
-i) Add in text to the methods stating the distinction more prominently, as the reviewer requests.
-
-ii) Use the curves that Geetha has previously generated for delta ACH -\> efficacy to give them a sense of what the efficacy range could plausibly refer to.
-Put that graph in the SI, and then reference it in a paragraph in the Discussion where we talk about the limitation of not representing ACH directly - we can say the efficacy ranges explored broadly map onto X-Y ACH, which in turn is consistent with what we see for various interventions etc.
-
-iii) (maybe) I think we can also use this comment as an opportunity to also flag that a related point is we don't deal with short/long range transmission distinction - something raised by other reviewers and which we can note we've addressed, and add the text that addresses this point here.
+<!-- Compare the additional eACH in the example with values achieved by real-world interventions and cite supporting studies? -->
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 Also, the abstract concludes quite strongly that the findings support treating clean indoor air as core public-health infrastructure.
