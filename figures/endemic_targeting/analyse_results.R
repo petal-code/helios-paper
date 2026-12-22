@@ -1,5 +1,18 @@
 source(here::here("packages.R"))
 
+# Shared presentation settings
+figure_theme <- theme_minimal() +
+  theme(
+    axis.title = element_text(size = 10),
+    axis.text = element_text(size = 8),
+    legend.position = "bottom",
+    legend.key.size = unit(10, "pt"),
+    legend.box.spacing = unit(3, "pt"),
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank(),
+    plot.margin = margin(2, 2, 2, 2, unit = "pt")
+  )
+
 # Panel A: random vs targeting
 
 # Parameters to generate location riskiness across setting types
@@ -105,22 +118,25 @@ panel_a <- ggplot(
 ) +
   geom_bar(stat = "identity") +
   facet_wrap(~type) +
+  scale_y_continuous(breaks = 0:2) +
   scale_colour_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
-  scale_fill_manual(values = c("No" = "grey80", "Yes" = "#03113E")) +
+  scale_fill_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
+  guides(
+    colour = "none",
+    fill = guide_legend(override.aes = list(colour = NA))
+  ) +
   labs(
     x = "Location rank by riskiness",
     y = "Relative riskiness",
     fill = "AQI installed",
     colour = "AQI installed"
   ) +
-  theme_minimal(base_size = 12) +
+  figure_theme +
   theme(
-    panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.line = element_line(colour = "black", linewidth = 0.3),
-    axis.text = element_text(size = 11.5),
-    strip.text = element_text(size = 13, face = "bold"),
-    legend.position = "bottom"
+    legend.position = "top",
+    legend.margin = margin(0, 0, 0, 0),
+    panel.grid = element_blank(),
+    axis.line = element_line(colour = "black", linewidth = 0.3)
   )
 panel_a
 
@@ -323,7 +339,7 @@ panel_b <- ggplot(
     position = dodge,
     width = 0.15,
     color = "black",
-    linewidth = 0.6
+    linewidth = 0.5
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
@@ -333,29 +349,20 @@ panel_b <- ggplot(
       "targeted_0.6" = "#3b5fba", # Medium blue
       "targeted_0.8" = "#1d2f5d" # Dark blue
     ),
-    breaks = c("random", "targeted_0.4", "targeted_0.6", "targeted_0.8"),
-    labels = c(
-      "Random",
-      "Targeted (40%)",
-      "Targeted (60%)",
-      "Targeted (80%)"
-    )
+    breaks = "random",
+    labels = "Random allocation"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(
+    breaks = seq(0, 1, 0.2),
+    labels = scales::percent_format(accuracy = 1)
+  ) +
   labs(
     x = "Coverage",
-    y = "Annual incidence\nreduction (%)",
-    fill = "Allocation"
+    y = "Annual incidence reduction (%)",
+    fill = NULL
   ) +
-  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold", size = 13)
-  )
+  guides(fill = guide_legend(order = 1)) +
+  figure_theme
 
 
 panel_b
@@ -396,12 +403,12 @@ panel_c <- ggplot(
     position = dodge,
     width = 0.25,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.5
   ) +
   scale_fill_manual(
     values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
     labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(
     breaks = seq(0, 0.8, 0.2),
@@ -411,14 +418,7 @@ panel_c <- ggplot(
     x = "Coverage",
     y = "Relative increase\nin impact (%)",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    axis.text = element_text(size = 11.5),
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_c
 
@@ -456,26 +456,19 @@ panel_d <- ggplot(
     position = dodge,
     width = 0.25,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.5
   ) +
   scale_fill_manual(
     values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
     labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
   labs(
     x = "Coverage",
     y = "Absolute difference\n(percentage points)",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    axis.text = element_text(size = 11.5),
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_d
 
@@ -525,7 +518,7 @@ panel_e <- ggplot(
     position = dodge,
     width = 0.15,
     color = "black",
-    linewidth = 0.6
+    linewidth = 0.5
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
@@ -535,29 +528,20 @@ panel_e <- ggplot(
       "targeted_0.6" = "#c62f5a", # Medium pink
       "targeted_0.8" = "#63172d" # Dark pink
     ),
-    breaks = c("random", "targeted_0.4", "targeted_0.6", "targeted_0.8"),
-    labels = c(
-      "Random",
-      "Targeted (40%)",
-      "Targeted (60%)",
-      "Targeted (80%)"
-    )
+    breaks = "random",
+    labels = "Random allocation"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(
+    breaks = seq(0, 1, 0.25),
+    labels = scales::percent_format(accuracy = 1)
+  ) +
   labs(
     x = "Coverage",
-    y = "Annual incidence\nreduction (%)",
-    fill = "Allocation"
+    y = "Annual incidence reduction (%)",
+    fill = NULL
   ) +
-  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold", size = 13)
-  )
+  guides(fill = guide_legend(order = 1)) +
+  figure_theme
 
 
 panel_e
@@ -596,12 +580,12 @@ panel_f <- ggplot(
     position = dodge,
     width = 0.25,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.5
   ) +
   scale_fill_manual(
     values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
     labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(
     breaks = seq(0, 0.8, 0.2),
@@ -611,14 +595,7 @@ panel_f <- ggplot(
     x = "Coverage",
     y = "Relative increase\nin impact (%)",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_f
 
@@ -654,96 +631,55 @@ panel_g <- ggplot(
     position = dodge,
     width = 0.25,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.5
   ) +
   scale_fill_manual(
     values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
     labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
   labs(
     x = "Coverage",
     y = "Absolute difference\n(percentage points)",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_g
 
+# Share the allocation and efficacy key across each pathogen's three panels.
+pathogen_row <- function(reduction, relative, absolute) {
+  wrap_plots(
+    reduction,
+    relative + guides(fill = "none"),
+    absolute,
+    design = "
+      AB
+      AC
+    ",
+    guides = "collect"
+  ) &
+    theme(
+      legend.position = "bottom",
+      legend.box = "horizontal",
+      legend.title = element_text(size = 8.8)
+    )
+}
 
-# Extra space at the top of each labelled panel, so the panel letter does not overlap the y-axis
-# title:
-tag_space <- theme(plot.margin = margin(t = 22, r = 5.5, b = 5.5, l = 5.5))
-
-# SC2 plot
-right_col <- plot_grid(
-  panel_c + tag_space,
-  panel_d + tag_space,
-  ncol = 1,
-  labels = c("C", "D"),
-  label_size = 14,
-  align = "v",
-  rel_heights = c(1, 1)
-)
-
-combined_sc2_plot <- plot_grid(
-  panel_b + tag_space,
-  right_col,
-  ncol = 2,
-  labels = c("B", ""),
-  label_size = 14,
-  rel_widths = c(1, 1)
-)
-
-combined_sc2_plot
-
-# Flu plot
-right_col <- plot_grid(
-  panel_f + tag_space,
-  panel_g + tag_space,
-  ncol = 1,
-  labels = c("F", "G"),
-  label_size = 14,
-  align = "v",
-  rel_heights = c(1, 1)
-)
-
-combined_flu_plot <- plot_grid(
-  panel_e + tag_space,
-  right_col,
-  ncol = 2,
-  labels = c("E", ""),
-  label_size = 14,
-  rel_widths = c(1, 1)
-)
-
-
-combined_flu_plot
-
-final_figure <- plot_grid(
+final_figure <- wrap_plots(
   panel_a,
-  combined_sc2_plot,
-  combined_flu_plot,
+  pathogen_row(panel_b, panel_c, panel_d),
+  pathogen_row(panel_e, panel_f, panel_g),
   ncol = 1,
-  nrow = 3,
-  rel_heights = c(1, 2.5, 2.5),
-  labels = c("A", "")
-)
-
-final_figure
+  heights = c(0.7, 2, 2)
+) +
+  plot_annotation(tag_levels = "A")
 
 ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
-  width = 12,
-  height = 16,
+  width = 10,
+  height = 10,
   units = "in",
   dpi = 600
 )
