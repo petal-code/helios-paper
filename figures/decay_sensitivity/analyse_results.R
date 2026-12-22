@@ -59,6 +59,8 @@ results_sensitivity <- reductions |>
     mean_pct_reduction = mean(pct_reduction),
     min_pct_reduction = min(pct_reduction),
     max_pct_reduction = max(pct_reduction),
+    # For the difference, how often targeting did worse than random allocation
+    n_below_zero = sum(pct_reduction < 0),
     .groups = "drop"
   )
 

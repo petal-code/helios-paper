@@ -8,14 +8,11 @@ decay_sensitivity_summary <- function() {
   )
 }
 
-# Mean percentage reduction relative to no AQIs (or, for coverage_type
-# "difference", the additional percentage points gained by targeting), to 1 d.p.
-decay_sensitivity_value <- function(
+decay_sensitivity_row <- function(
   archetype,
   decay_rate,
   coverage_type,
-  metric = "epidemic_final_size",
-  statistic = "mean_pct_reduction"
+  metric
 ) {
   rows <- decay_sensitivity_summary() |>
     dplyr::filter(
@@ -27,7 +24,34 @@ decay_sensitivity_value <- function(
   if (nrow(rows) != 1L) {
     stop("Expected one decay rate sensitivity summary row")
   }
-  sprintf("%.1f", 100 * rows[[statistic]])
+  rows
+}
+
+# Number of simulations in which targeting did worse than random allocation
+decay_sensitivity_targeted_worse <- function(
+  archetype,
+  decay_rate,
+  metric = "epidemic_final_size"
+) {
+  decay_sensitivity_row(
+    archetype,
+    decay_rate,
+    "difference",
+    metric
+  )$n_below_zero
+}
+
+# Mean percentage reduction relative to no AQIs (or, for coverage_type
+# "difference", the additional percentage points gained by targeting), to 1 d.p.
+decay_sensitivity_value <- function(
+  archetype,
+  decay_rate,
+  coverage_type,
+  metric = "epidemic_final_size",
+  statistic = "mean_pct_reduction"
+) {
+  row <- decay_sensitivity_row(archetype, decay_rate, coverage_type, metric)
+  sprintf("%.1f", 100 * row[[statistic]])
 }
 
 # The same results expressed as a sensitivity analysis on the ventilation range.
