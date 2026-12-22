@@ -1,5 +1,7 @@
 ---
 title: "Response to reviewers"
+bibliography: bibliography.bib
+suppress-bibliography: true
 toc-depth: 2
 format:
   pdf:
