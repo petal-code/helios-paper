@@ -348,6 +348,8 @@ Given substantial heterogeneity between different AQIs in terms of changes to eA
 
 $${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right).$$
 
+If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information).
+
 With this formulation, we then carried out a suite of sensitivity analyses varying AQI efficacy, coverage level (i.e. the target proportion of combined eligible non-household floor area receiving AQI installation), and allocation strategy (randomly distributed across locations vs. targeted to highest-risk eligible locations).
 AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
 Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target.
@@ -535,10 +537,14 @@ For example, children are represented as a single age group, and we do not disti
 Future extensions could represent individual rooms and distinguish more age groups.
 Time-use data, such as the American Time Use Survey [@hamermesh2005data], or mobility network data could inform schedules and dwell times, allowing a more realistic representation of non-household transmission opportunities.
 
-We also do not explicitly differentiate shorter-range, droplet-mediated transmission (more closely determined by the specific interpersonal contacts made within a location or particular room) from longer-range aerosol inhalation, which depends more on room airflows and ventilation [@wang2021airborne].
+We also do not explicitly differentiate short-range airborne transmission, which depends more on close interpersonal contact, from long-range airborne transmission, which depends more on room airflows and ventilation [@wang2021airborne].
 Recent work suggests that short-range exposure can substantially exceed long-range exposure in some settings [@henriques2025an], and that respiratory virus transmission pathways could interact with each other [@ijaz2025dynamics].
-Instead, we represent AQI effects via fixed efficacies that implicitly combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification.
-The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that relative contribution may vary across pathogens and contexts.
+Instead, we represent AQI effects via fixed efficacies that combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification (see Methods).
+If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
+We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.
+
+The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that their relative contributions may vary across pathogens and contexts.
 Infectious influenza virus has been detected in fine exhaled aerosols from symptomatic cases [@yan2018infectious] and infectious SARS-CoV-2 aerosols have been shown to be emitted by COVID-19 patients [@hawks2021infectious].
 For RSV however, aerosol spread has been demonstrated experimentally but remains less well characterized than droplet and contact routes [@kulkarni2016evidence].
 Better resolving these distinct mechanisms and integrating them into the same framework would be a valuable direction for future work.
