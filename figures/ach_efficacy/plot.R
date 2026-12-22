@@ -28,13 +28,16 @@ assumed_efficacies <- c(0.2, 0.4, 0.6, 0.8, 1)
 infection_probability <- function(ach) {
   volume <- area_per_person * room_height
   concentration <- emission_rate / (volume * (ach + decay_rate))
-  1 - exp(-infection_prob_per_unit * breathing_rate * concentration * dwell_time)
+  1 -
+    exp(-infection_prob_per_unit * breathing_rate * concentration * dwell_time)
 }
 
 # Proportional reduction in infection probability from adding eACH to a
 # location with the given baseline ventilation rate
 efficacy_from_delta <- function(baseline_ach, delta) {
-  1 - infection_probability(baseline_ach + delta) / infection_probability(baseline_ach)
+  1 -
+    infection_probability(baseline_ach + delta) /
+      infection_probability(baseline_ach)
 }
 
 # Additional eACH needed to reach a target efficacy. Efficacy approaches one
@@ -68,7 +71,11 @@ plot_ach_efficacy <- efficacy_curves |>
   ) +
   geom_line(linewidth = 0.9) +
   scale_x_continuous(breaks = seq(0, 30, 5), expand = c(0, 0)) +
-  scale_y_continuous(breaks = seq(0, 1, 0.2), limits = c(0, 1), expand = c(0, 0)) +
+  scale_y_continuous(
+    breaks = seq(0, 1, 0.2),
+    limits = c(0, 1),
+    expand = c(0, 0)
+  ) +
   scale_colour_viridis_d(end = 0.9, direction = -1) +
   labs(
     x = "Additional equivalent air changes per hour",
