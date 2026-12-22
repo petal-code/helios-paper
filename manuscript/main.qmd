@@ -232,9 +232,10 @@ A corollary of these studies is that a sizeable fraction of respiratory virus tr
 Indeed, evidence from population-level modelling of transmission rates across multiple European countries has demonstrated the role specifically of non-household settings in sustaining population-level spread; showing that closures of non-essential businesses and schools were associated with approximately 35% and 7% reductions in the reproduction number of COVID-19, respectively [@sharma2021understanding].
 Relatedly, prior work has shown that closure of schools over holiday periods in France led to significant reductions in influenza incidence [@cauchemez2008estimating], whilst recent work examining smart thermometer data from US households has suggested as much as 70% of household viral transmission might be initiated by children infected outside of the household [@tseng2023smart].
 
-Much of this transmission is thought to occur via inhalation of aerosolised virus transmitted over relatively long distances, rather than short distance transmission via direct exposure to droplets produced during symptoms such as sneezing and coughing.
+Respiratory viruses can spread through inhalation of aerosolised virus, which can accumulate in indoor air and be transmitted over relatively long distances, as well as at short range, including through direct exposure to droplets produced during symptoms such as sneezing and coughing [@wang2021airborne].
 Previous work has demonstrated the viability of exhaled SARS-CoV-2 aerosols for transmission [@alsved2023infectivity], as well as empirical evidence from COVID-19 superspreading events during the pandemic (e.g. the Skagit Valley choir superspreading event [@hamner2020high; @miller2021transmission]) and mathematical modelling of closed populations on the Diamond Princess [@azimi2021mechanistic] have all highlighted the significance of aerosolised SARS-CoV-2 transmission.
 Similar results for influenza have confirmed the presence of infectious virus in the exhaled breath of infected individuals [@yan2018infectious], and have suggested that as much as 50% of all transmission events may be attributable to aerosolised virus [@cowling2013aerosol].
+However, the relative contributions of long- and short-range transmission are not well established for many respiratory viruses, and may vary between settings [@wang2021airborne; @henriques2025an].
 
 Indoor transmission is driven, in part, by crowding and inadequate ventilation in the spaces where people spend most of their time.
 These conditions increase the risk of respiratory virus transmission.
@@ -429,6 +430,8 @@ Active infection prevalence declined by `r format_result(endemic_value("sars_cov
 Increasing coverage or efficacy both led to larger reductions in infection incidence (@fig-endemic, panels C and F).
 At 60% coverage and the same efficacy, annualized incidence fell by `r endemic_result("sars_cov_2", 0.8, 0.6)` and `r endemic_result("flu", 0.8, 0.6)` for the SARS-CoV-2 and influenza A/B archetypes, respectively.
 Similarly, fixing coverage at 20%, reductions in annualized incidence were `r format_result(endemic_value("sars_cov_2", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("sars_cov_2", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the SARS-CoV-2 archetype at 40%, 60% and 80% assumed efficacy, respectively, and `r format_result(endemic_value("flu", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("flu", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("flu", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the influenza A/B archetype.
+If AQIs affect only long-range airborne transmission, these efficacies can also be interpreted as the product of the proportion of transmission that is long-range and the proportion of long-range transmission that AQIs prevent (see Methods).
+For example, with AQIs that prevent 80% of long-range transmission, at 40% coverage, annualized incidence fell by `r endemic_result("flu", 0.4, 0.4)` for the influenza A/B archetype and `r endemic_result("sars_cov_2", 0.4, 0.4)` for the SARS-CoV-2 archetype if half of transmission is long-range, compared with `r endemic_result("flu", 0.8, 0.4)` and `r endemic_result("sars_cov_2", 0.8, 0.4)`, respectively, if all of it is (see Supplementary Information).
 
 **Projected AQI impact is larger for the influenza A/B archetype than for the SARS-CoV-2 archetype.**
 Across all intervention scenarios explored, AQI installation produced greater proportional reductions in disease for the influenza A/B archetype than for the SARS-CoV-2 archetype (@fig-endemic).
@@ -601,12 +604,15 @@ We also do not explicitly differentiate short-range airborne transmission, which
 Recent work suggests that short-range exposure can substantially exceed long-range exposure in some settings [@henriques2025an], and that respiratory virus transmission pathways could interact with each other [@ijaz2025dynamics].
 Instead, we represent AQI effects via fixed efficacies that combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification (see Methods).
 If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+For example, for AQIs that prevent 80% of long-range transmission, our results for 40% efficacy correspond to half of transmission being long-range.
+Interpreted in this way, our results show that the projected impact of AQIs depends strongly on this proportion, and would be limited for pathogens transmitted mainly at short range (see Supplementary Information).
 This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
 We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.
 
 The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that their relative contributions may vary across pathogens and contexts.
 Infectious influenza virus has been detected in fine exhaled aerosols from symptomatic cases [@yan2018infectious] and infectious SARS-CoV-2 aerosols have been shown to be emitted by COVID-19 patients [@hawks2021infectious].
 For RSV however, aerosol spread has been demonstrated experimentally but remains less well characterized than droplet and contact routes [@kulkarni2016evidence].
+Estimating the proportion of transmission that is long-range, for different pathogens and settings, would help to establish where AQIs are likely to have the greatest impact.
 Better resolving these distinct mechanisms and integrating them into the same framework would be a valuable direction for future work.
 
 A related limitation concerns our representation of within-room transmission dynamics.

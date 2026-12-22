@@ -47,6 +47,7 @@ here::i_am("manuscript/si.qmd")
 source(here::here("R", "performance.R"))
 source(here::here("R", "decay_sensitivity.R"))
 source(here::here("R", "riskiness.R"))
+source(here::here("R", "long_range.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
@@ -402,6 +403,37 @@ Because whole locations received AQIs, achieved coverage could slightly exceed t
 Two allocation strategies were considered: random and targeted.
 Under random allocation, locations were selected uniformly at random from all non-household settings until the cumulative covered floor area met or exceeded the coverage target.
 Under targeted allocation, locations were ranked by their riskiness $\gamma_{j,s}$, with AQIs installed in locations in descending order of riskiness until the cumulative covered floor area met or exceeded the coverage target.
+
+### Interpreting results by the proportion of long-range transmission {#sec-long-range}
+
+The proportion of transmission that occurs via the long-range airborne route, $f$, is not well established for many respiratory pathogens, and may vary between settings [@wang2021airborne; @henriques2025an].
+As overall efficacy is the product $f \times e$, each efficacy we simulated corresponds to a range of combinations of $f$ and $e$.
+Our main results can therefore be used to assess how sensitive the projected impact of AQIs is to $f$, without further simulations.
+For example, for AQIs that prevent 80% of long-range transmission ($e = 0.8$), our results at efficacies of 20%, 40%, 60% and 80% correspond to long-range transmission accounting for 25%, 50%, 75% and 100% of all transmission, respectively.
+
+The projected impact of AQIs increased with $f$ for every value of $e$ (@fig-long-range).
+For $e = 0.8$ and random allocation at 40% coverage, annualized incidence in endemic scenarios fell by `r long_range_value("flu", 1)`% for the influenza A/B archetype and `r long_range_value("sars_cov_2", 1)`% for the SARS-CoV-2 archetype if all transmission is long-range, by `r long_range_value("flu", 0.5)`% and `r long_range_value("sars_cov_2", 0.5)`% if half is, and by `r long_range_value("flu", 0.25)`% and `r long_range_value("sars_cov_2", 0.25)`% if a quarter is.
+The corresponding reductions in final epidemic size in epidemic scenarios were `r long_range_value("flu", 1, metric = "epidemic_final_size")`% and `r long_range_value("sars_cov_2", 1, metric = "epidemic_final_size")`%, `r long_range_value("flu", 0.5, metric = "epidemic_final_size")`% and `r long_range_value("sars_cov_2", 0.5, metric = "epidemic_final_size")`%, and `r long_range_value("flu", 0.25, metric = "epidemic_final_size")`% and `r long_range_value("sars_cov_2", 0.25, metric = "epidemic_final_size")`%.
+The impact of AQIs would therefore be limited for pathogens transmitted mainly at short range, even if AQIs were highly effective at reducing long-range transmission.
+If long-range transmission accounts for 20% of all transmission, for example, AQIs that prevent all of it ($e = 1$) reduced annualized incidence by only `r long_range_value("flu", 0.2, e = 1)`% for the influenza A/B archetype and `r long_range_value("sars_cov_2", 0.2, e = 1)`% for the SARS-CoV-2 archetype.
+
+As above, this interpretation assumes that $f$ is the same in every location.
+In practice, $f$ may be lower in setting types where people spend more time in close contact, and higher in poorly ventilated locations, where virus accumulates in the air.
+
+```{r}
+#| label: fig-long-range
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Projected impact of AQIs by the proportion of transmission that is long-range ($f$).**
+#|   Percentage reduction in annualized incidence in endemic scenarios (top) and in final epidemic size in epidemic scenarios (bottom) relative to no AQIs, for random allocation at 40% coverage.
+#|   Colours show the proportion of long-range transmission prevented by AQIs ($e$).
+#|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
+#|   All points are results from the main analysis, for which overall efficacy is $f \times e$.
+#|   Lines start at zero, as AQIs would have no effect if no transmission were long-range.
+knitr::include_graphics(here::here("figures", "long_range", "plot.png"))
+```
 
 ## Pathogen archetypes {#sec-archetypes}
 

@@ -44,6 +44,7 @@ max_mcse <- function(replicates) {
 source(here::here("R", "performance.R"))
 source(here::here("R", "decay_sensitivity.R"))
 source(here::here("R", "riskiness.R"))
+source(here::here("R", "long_range.R"))
 
 # Mean peak daily incidence per 1,000 for the influenza A/B archetype at 60% efficacy
 epidemic_summary <- readr::read_csv(
@@ -58,6 +59,24 @@ flu_peak_incidence <- function(coverage_type, coverage) {
     dplyr::near(epidemic_summary$coverage, coverage)
   stopifnot(sum(rows) == 1L)
   sprintf("%.1f", epidemic_summary$mean_value[rows])
+}
+
+# Reduction in annualized incidence with random allocation, formatted as in the main text
+endemic_summary <- readr::read_csv(
+  here::here("figures", "endemic_scenario", "results_summary.csv"),
+  show_col_types = FALSE
+)
+endemic_result <- function(archetype, efficacy, coverage) {
+  rows <- endemic_summary$archetype == archetype &
+    dplyr::near(endemic_summary$efficacy, efficacy) &
+    dplyr::near(endemic_summary$coverage, coverage)
+  stopifnot(sum(rows) == 1L)
+  sprintf(
+    "%.1f%% (%.1f%%–%.1f%%)",
+    100 * endemic_summary$mean_incidence_reduction[rows],
+    100 * endemic_summary$low_incidence[rows],
+    100 * endemic_summary$hi_incidence[rows]
+  )
 }
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
@@ -249,9 +268,13 @@ We have clarified in the Methods that the efficacy parameter can be interpreted 
 
 > Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).”
 
-We have revised the Discussion to explain how prolonged close-proximity interactions could affect our estimates of AQI impact.
+We have used this interpretation to show how our results depend on the proportion of transmission that is long-range, in a new section and figure in the Supplementary Information (please see our response to Reviewer 2 Comment 2).
+
+We have also revised the Discussion to explain how prolonged close-proximity interactions could affect our estimates of AQI impact.
 
 > Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+> For example, for AQIs that prevent 80% of long-range transmission, our results for 40% efficacy correspond to half of transmission being long-range.
+> Interpreted in this way, our results show that the projected impact of AQIs depends strongly on this proportion, and would be limited for pathogens transmitted mainly at short range (see Supplementary Information).
 > This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
 > We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
 
@@ -498,13 +521,38 @@ I suggest, at a minimum, considering sensitivity analysis exploring the impact o
 **Response**
 
 Thank you for this comment.
-We agree that the relative contribution of short- and long-range airborne transmission is a key source of uncertainty in our analysis and may vary across settings [@henriques2025an].
-We also agree that AQIs are unlikely to substantially reduce close-range transmission.
-If an AQI prevents all long-range transmission and leaves short-range transmission unchanged, its overall efficacy equals the proportion of transmission occurring at long range.
-Under this assumption, our existing results for AQI efficacies of 20%–100% correspond directly to the sensitivity analysis the reviewer suggests.
-We have clarified this interpretation in the Methods.
+We agree that this is an important point.
+AQIs are unlikely to substantially reduce close-range transmission, so their impact depends on how much transmission is long-range.
+This proportion is not well established for many respiratory pathogens, and may vary across settings [@wang2021airborne; @henriques2025an].
+
+Our model represents the effect of AQIs using a single efficacy.
+If AQIs affect only long-range transmission, this efficacy is the product of the proportion of transmission that is long-range, $f$, and the proportion of long-range transmission that AQIs prevent, $e$.
+We have clarified this in the Methods.
 
 > Line X: “If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).”
+
+Each efficacy we simulated therefore corresponds to different combinations of $f$ and $e$, and our results can be used to carry out the sensitivity analysis the reviewer suggests.
+We have added a section to the Supplementary Information that presents our results in this way, with a new figure (reproduced below as @fig-long-range-review).
+For example, for AQIs that prevent 80% of long-range transmission, at 40% coverage, the reduction in annualized incidence for the influenza A/B archetype falls from `r long_range_value("flu", 1)`% if all transmission is long-range to `r long_range_value("flu", 0.5)`% if half is, and `r long_range_value("flu", 0.25)`% if a quarter is.
+The corresponding reductions for the SARS-CoV-2 archetype are `r long_range_value("sars_cov_2", 1)`%, `r long_range_value("sars_cov_2", 0.5)`% and `r long_range_value("sars_cov_2", 0.25)`%.
+We therefore agree that AQIs would have limited impact on pathogens transmitted mainly via close contact.
+
+```{r}
+#| label: fig-long-range-review
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   Projected impact of AQIs by the proportion of transmission that is long-range ($f$).
+#|   Percentage reduction in annualized incidence in endemic scenarios (top) and in final epidemic size in epidemic scenarios (bottom) relative to no AQIs, for random allocation at 40% coverage.
+#|   Colours show the proportion of long-range transmission prevented by AQIs ($e$).
+#|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
+knitr::include_graphics(here::here("figures", "long_range", "plot.png"))
+```
+
+We now also report this in the Results.
+
+> Line X: “If AQIs affect only long-range airborne transmission, these efficacies can also be interpreted as the product of the proportion of transmission that is long-range and the proportion of long-range transmission that AQIs prevent (see Methods).
+> For example, with AQIs that prevent 80% of long-range transmission, at 40% coverage, annualized incidence fell by `r endemic_result("flu", 0.4, 0.4)` for the influenza A/B archetype and `r endemic_result("sars_cov_2", 0.4, 0.4)` for the SARS-CoV-2 archetype if half of transmission is long-range, compared with `r endemic_result("flu", 0.8, 0.4)` and `r endemic_result("sars_cov_2", 0.8, 0.4)`, respectively, if all of it is (see Supplementary Information).”
 
 The Intervention model section of the Supplementary Information gives the derivation and a numerical example.
 
@@ -527,11 +575,23 @@ The Intervention model section of the Supplementary Information gives the deriva
 > For example, at two ACH with $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$, adding 10.6 eACH reduces the long-range airborne force of infection by about 80%.
 > If this route accounts for half of the force of infection ($f = 0.5$), overall efficacy is about 40% ($E_{j,s} \approx 0.5 \times 0.8 = 0.4$).”
 
-We have also clarified in the Discussion how this interpretation depends on the assumption that the proportion of long-range airborne transmission is constant across setting types.
+In the Discussion, we now describe how our results depend on the proportion of transmission that is long-range, and note that our interpretation assumes this proportion is constant across setting types.
 
 > Line X: “If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+> For example, for AQIs that prevent 80% of long-range transmission, our results for 40% efficacy correspond to half of transmission being long-range.
+> Interpreted in this way, our results show that the projected impact of AQIs depends strongly on this proportion, and would be limited for pathogens transmitted mainly at short range (see Supplementary Information).
 > This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
 > We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.”
+
+We also highlight the value of better estimates of this proportion.
+
+> Line X: “Estimating the proportion of transmission that is long-range, for different pathogens and settings, would help to establish where AQIs are likely to have the greatest impact.”
+
+Finally, we have revised the Background, which previously stated that much transmission is thought to be long-range, to better reflect this uncertainty.
+
+> Line X: “Respiratory viruses can spread through inhalation of aerosolised virus, which can accumulate in indoor air and be transmitted over relatively long distances, as well as at short range, including through direct exposure to droplets produced during symptoms such as sneezing and coughing [@wang2021airborne].”
+
+> Line X: “However, the relative contributions of long- and short-range transmission are not well established for many respiratory viruses, and may vary between settings [@wang2021airborne; @henriques2025an].”
 
 ## Major comments
 
