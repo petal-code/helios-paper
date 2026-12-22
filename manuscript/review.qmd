@@ -461,9 +461,23 @@ I would strongly consider reframing the introduction to focus on pathogens consi
 
 **Response**
 
-*Response to be added.*
+Thank you for this suggestion.
+We agree that the opening paragraph did not reflect the pathogens we go on to analyse.
+We have rewritten the first paragraph of the Background so that it leads with influenza and COVID-19, describing first the recurring burden these diseases cause and then the pandemic risk posed by influenza viruses and coronaviruses.
 
-**Charlie**: Yes, agreed and that's fair enough, we should address this and change the text and associated focus.
+> Line X: “Influenza and COVID-19 are two prominent examples.
+> Seasonal influenza causes around a billion cases annually, including 3–5 million severe cases and an estimated 290,000–650,000 respiratory deaths [@whoInfluenza], with considerable associated healthcare costs, particularly among older adults [@langer2024the].
+> COVID-19 is now an established [@who2023statement] and increasingly endemic disease; in the United States alone, it was estimated to have caused approximately 879,000 hospitalisations and 101,000 deaths between October 2023 and September 2024 [@koumans2026estimated].”
+
+> Line X: “In addition to this endemic burden, influenza viruses and coronaviruses also pose a pandemic risk.
+> Influenza A viruses have caused four pandemics since 1918 [@saundershastings2016reviewing], with estimated deaths ranging from fewer than 300,000 in 2009 [@dawood2012estimated] to between approximately 17 and 50 million in 1918–20 [@spreeuwenberg2018reassessing; @johnson2002updating].
+> COVID-19, which followed the emergence of SARS and MERS earlier this century [@sanchez2022strategy], was associated with an estimated 14.8 million excess deaths in 2020 and 2021 alone [@msemburi2023who], whilst the school and business closures used to control its spread carried substantial educational and economic costs [@oecd2020learning; @haw2022optimizing; @rothwell2024global].”
+
+We have kept a mention of other respiratory viruses, including RSV, seasonal human coronaviruses and rhinoviruses, because they contribute to the overall burden of respiratory infection, but have condensed this to a single sentence.
+
+We have also revised the final paragraph of the Background to connect these two aspects of burden to the endemic and epidemic scenarios we simulate.
+
+> Line X: “Using pathogen archetypes with properties similar to SARS-CoV-2 and influenza A/B, we simulate indoor air interventions of varying efficacy, coverage and allocation strategy (random, or targeted to the highest-risk locations) under both endemic scenarios, in which waning immunity permits repeated reinfection, and epidemic scenarios, in which a novel pathogen with similar properties emerges, and estimate their effects on infection incidence, epidemic trajectories and final epidemic size.”
 
 ::: {.callout-note collapse="true" title="Comment 9"}
 An all-too-common error made in many modelling papers is to present an assumption as if it were a result, and the authors should temper their language in the results and throughout.
