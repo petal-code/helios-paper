@@ -163,7 +163,7 @@ In epidemic scenarios, recovered individuals remained immune for the rest of the
 All durations were rounded to the nearest timestep.
 
 Because sampled durations are counted from the timestep after an individual enters a state, each state is occupied for one timestep longer than the duration drawn.
-Together with the added day, this gives mean times in the exposed and infectious states of $\sigma + 1.5$ and $\delta + 1.5$ days, respectively: 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
+Together with the added day, this gives mean times in the exposed and infectious states of $\sigma + 1.5$ and $\delta + 1.5$ days, respectively: 2.5 and 3.5 days for the influenza A/B archetype, and 3.5 and 5.5 days for the SARS-CoV-2 archetype.
 
 ## Force of infection {#sec-foi}
 
@@ -306,7 +306,7 @@ We then determined the setting-specific transmissibility parameters ($\beta_s$) 
 ```
 
 `\noindent`{=latex}\* The mean time spent in each state is 1.5 days longer than the gamma mean shown: one day is added to each sampled duration, and each state is occupied for one further 0.5-day timestep (Section @sec-disease-states).
-The resulting mean latent and infectious periods are 2.5 and 3.5 days for influenza A/B, and 3.5 and 5.5 days for SARS-CoV-2.
+The resulting mean latent and infectious periods are 2.5 and 3.5 days for the influenza A/B archetype, and 3.5 and 5.5 days for the SARS-CoV-2 archetype.
 
 ```{=latex}
 \par

@@ -53,6 +53,11 @@ endemic_core_hours <- endemic_runs *
   performance_value("total_seconds_median", years = 40) / 3600
 ```
 
+# Overview
+
+We thank the reviewers for their thoughtful and constructive comments, and respond to each in turn below.
+In addition to the specific changes described, we have gone through the manuscript as a whole in response to the reviewers' comments, updating the text and references throughout.
+
 {{< pagebreak >}}
 
 # Reviewer 1
@@ -220,10 +225,14 @@ A few additional points:
 **Response**
 
 Thank you for this suggestion.
-We have revised the manuscript to specify that the two modelled pathogen archetypes approximate influenza A/B and SARS-CoV-2.
-We introduce this distinction explicitly and thereafter use “influenza A/B” and “SARS-CoV-2” as shorthand for the corresponding archetypes.
+We have revised the text to refer to the two modelled pathogens consistently as the influenza A/B and SARS-CoV-2 archetypes, so that the virus names on their own refer only to the viruses themselves.
+We introduce the archetypes in the Background:
 
-> Line X: “Using pathogen archetypes approximating SARS-CoV-2 and influenza A/B (hereafter referred to as SARS-CoV-2 and influenza A/B) as case studies, we simulate a range of indoor-air interventions...”
+> Line X: “Using pathogen archetypes with properties similar to SARS-CoV-2 and influenza A/B, we simulate indoor air interventions of varying efficacy, coverage and allocation strategy…”
+
+We then use this terminology throughout, for example in the Results:
+
+> Line X: “Across all intervention scenarios explored, AQI installation produced greater proportional reductions in disease for the influenza A/B archetype than for the SARS-CoV-2 archetype.”
 
 ::: {.callout-note collapse="true" title="Comment 9"}
 - Would be interesting to discuss how results might differ under target scenarios based on expected transmission burden or expected preventable infections per unit floor area per setting.
@@ -235,17 +244,17 @@ Thank you for this suggestion.
 We agree that this would be an interesting direction for future work.
 We have revised the targeting discussion to more directly discuss alternative strategies.
 
-> Line X: “Targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
-In this work, we used ventilation as a proxy for risk.
-This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
-Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
-However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
-Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
-For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
-These strategies would require estimates of transmission burden at individual locations, or proxies for it.
-The exact location in which infection occurs is not typically observed and is difficult to identify via traditional contact-tracing based methods, especially in the context of asymptomatic or pre-symptomatic transmission (as for COVID-19 [@he2020temporal; @johansson2021sarscov]) and constraints on the resourcing of contact tracing infrastructure [@lash2021covid].
-Previous work has highlighted the promise of digital contact tracing as a way to provide time-stamped proximity records that strengthen case–context linkage when recall is incomplete and exposure windows span multiple venues [@kendall2023epidemiological].
-Similarly, previous work has highlighted that aggregated mobile network data can quantify venue-level person-time and crowding from anonymized device movements to estimate setting-specific exposure and risk [@chang2021mobility].”
+> Line X: “Our projections suggest that targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
+> In this work, we used ventilation as a proxy for risk.
+> This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
+> Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
+> However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
+> Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
+> For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
+> These strategies would require estimates of transmission burden at individual locations, or proxies for it.
+> The exact location in which infection occurs is not typically observed and is difficult to identify via traditional contact-tracing based methods, especially in the context of asymptomatic or pre-symptomatic transmission (as for COVID-19 [@he2020temporal; @johansson2021sarscov]) and constraints on the resourcing of contact tracing infrastructure [@lash2021covid].
+> Previous work has highlighted the promise of digital contact tracing as a way to provide time-stamped proximity records that strengthen case–context linkage when recall is incomplete and exposure windows span multiple venues [@kendall2023epidemiological].
+> Similarly, previous work has highlighted that aggregated mobile network data can quantify venue-level person-time and crowding from anonymized device movements to estimate setting-specific exposure and risk [@chang2021mobility].”
 
 ::: {.callout-note collapse="true" title="Comment 10"}
 - Add additional references to justify the assumptions / inputs chosen - a few are lacking citations in the methods
@@ -303,7 +312,7 @@ The 5th and 95th percentiles remained less precisely estimated than the means.
 #| out-width: "100%"
 #| fig-cap: >
 #|   Monte Carlo precision of estimated reductions in final epidemic size and peak daily incidence as the number of replicates increases.
-#|   For each pathogen archetype (influenza-like and SARS-CoV-2-like), we paired 100 intervention runs (random allocation, 40% coverage, 60% efficacy) with 100 no-intervention runs by iteration.
+#|   For each pathogen archetype (influenza A/B and SARS-CoV-2), we paired 100 intervention runs (random allocation, 40% coverage, 60% efficacy) with 100 no-intervention runs by iteration.
 #|   For each pair, we expressed the difference between baseline and intervention outcomes as a percentage of baseline.
 #|   At each batch size (10, 25, 50 or 100 pairs), we drew 1,000 bootstrap samples with replacement from the 100 paired reductions.
 #|   Within each sample, we calculated the 5th percentile, mean and 95th percentile of the reductions (columns).
@@ -436,7 +445,7 @@ We also have added a new paragraph describing studies that combine population-le
 > Line X: “Our work extends this literature in a few ways.
 > We consider endemic transmission with waning immunity and reinfection, alongside the emergence of a novel pathogen.
 > Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
-> We also use a stochastic individual-based model with household, school and workplace assignments, calibrated to estimates from contact-tracing data of where transmission occurs.”
+> We also use a stochastic individual-based model with household, school and workplace assignments, in which the relative contribution of each setting type to transmission is based on previous estimates, including from digital contact tracing [@ferretti2024digital; @Fergusonetal2006].”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
 The implementation of locations within settings is currently not explained in the main paper or the supplement.
@@ -728,15 +737,15 @@ We agree that we need to better contextualize our work and include prior studies
 We have now added a new paragraph to the background section that describes the VAPOR model as well as the 2016 Gao et al. study, noting where our model differs from these previous models.
 
 > Line X: “Gao et al. combined an indoor contact network for a synthetic Hong Kong population with an SEIR model and the Wells–Riley equation, and found that improving ventilation in classrooms, offices and homes could be an effective intervention to limit transmission [@gao2016building].
-> More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that outbreaks beginning in poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights].
+> More recently, the VAPOR model investigated the impact of uneven ventilation and variable individual infectiousness on airborne epidemics, combining Reed–Frost close-contact transmission with Wells–Riley aerosol transmission across linked sub-populations with differing ventilation, and showed that improving ventilation in high-risk environments and raising baseline ventilation across all environments each independently reduced risk [@wilson2026insights].
 > […]
 > However, they have primarily been focused on outbreaks of a novel pathogen in an immunologically naive population, rather than pathogens that have established endemicity driven by waning immunity and reinfection.
 > Additionally, prior work has not systematically examined how the population-level impact of IAQ interventions depends on their efficacy, the proportion of eligible floor area covered, and how interventions are allocated across locations.”
 
 We also added a paragraph to the discussion section that compares our framework to these studies, and how our work extends analysis done in previous studies.
-We also cite VAPOR's findings on poorly ventilated environments where we discuss targeting:
+We also cite VAPOR's findings on improving ventilation in high-risk environments where we discuss targeting:
 
-> Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that poorly ventilated environments contribute disproportionately to epidemic growth [@wilson2026insights], …”
+> Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that improving ventilation in high-risk environments reduces epidemic risk [@wilson2026insights], …”
 
 ::: {.callout-note collapse="true" title="Comment 2"}
 The work would benefit from a much clearer explanation of precisely how information from the indoor-air model enters the individual-based epidemiological model.
@@ -812,6 +821,10 @@ We have revised the abstract to specify that the intervention efficacies are hyp
 
 > Line X: “These results highlight the potential for IAQ interventions to reduce respiratory infection burden, particularly through risk-based deployment.
 > Their value as public-health infrastructure will depend on real-world effectiveness, costs, implementation quality, and achievable coverage.”
+
+We have also revised the final sentence of the Background, which previously made a similarly strong claim:
+
+> Line X: “Our model projections suggest that improving indoor air quality could bring substantial public-health benefits, particularly where interventions are targeted to the highest-risk locations, though the benefits achieved in practice will depend on real-world effectiveness, costs, implementation quality, and achievable coverage.”
 
 ::: {.callout-note collapse="true" title="Comment 5"}
 The result that risk-targeted deployment outperforms random deployment is interesting (albeit perhaps expected), and particularly the finding that the advantage is greatest when intervention coverage is limited.
