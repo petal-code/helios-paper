@@ -1,10 +1,16 @@
 source(here::here("packages.R"))
 
-version <- "epidemics_scenario_outputs-humiliated_desertpupfish-20260528_181834"
+version <- "paraskavedekatriaphobic_wildebeest-20261207_111333"
+data_dir <- here::here("figures", "epidemic_scenario", "data")
+simulation_settings <- readRDS(
+  file.path(data_dir, paste0("figure_4_simulation_settings-", version, ".rds"))
+)
 files <- list.files(
-  path = file.path("figures", "epidemic_scenario", "data", version),
+  path = file.path(data_dir, version),
+  pattern = "_output\\.rds$",
   full.names = TRUE
 )
+stopifnot(length(files) == nrow(simulation_settings))
 
 get_results <- function(sim) {
   df <- pivot_to_long(sim$simulation$result)
@@ -19,7 +25,8 @@ get_results <- function(sim) {
       dt = sim$parameters$dt,
       per = 1000
     ),
-    "id" = sim$parameters$id
+    "id" = sim$parameters$id,
+    "seed" = sim$parameters$seed
   )
   return(results)
 }
@@ -34,22 +41,12 @@ results <- purrr::map_dfr(
 ) |>
   arrange(id)
 
-# simulation_settings obtained from previous script. Possible we want to save this with the simulations
-
-simulation_settings <- readRDS(
-  here::here(
-    "figures",
-    "epidemic_scenario",
-    "data",
-    "figure_4_simulation_settings-humiliated_desertpupfish-20260528_181834.rds"
-  )
+stopifnot(
+  identical(results$id, simulation_settings$id),
+  all(results$seed == simulation_settings$seed)
 )
 
-results <- arrange(results, id) |>
-  left_join(
-    simulation_settings,
-    by = "id"
-  )
+results <- left_join(results, simulation_settings, by = c("id", "seed"))
 
 results_long <- results |>
   tidyr::pivot_longer(
