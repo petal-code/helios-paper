@@ -356,7 +356,7 @@ Timings were obtained on a four-core virtual machine with a 2.3 GHz Intel Xeon p
 A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took `r minutes("total_seconds_median", years = 40)` minutes.
 Run time increased approximately linearly with the duration simulated, from `r seconds("total_seconds_median")` seconds for one year to `r minutes("total_seconds_median", years = 10)` minutes for 10 years and `r minutes("total_seconds_median", years = 20)` minutes for 20 years (@fig-performance, panel B).
 It increased faster than linearly with population size: simulating one year took `r seconds("total_seconds_median", human_population = 10000)` seconds for 10,000 individuals, `r seconds("total_seconds_median", human_population = 100000)` seconds for 100,000 and `r minutes("total_seconds_median", human_population = 300000)` minutes for 300,000 (@fig-performance, panel A).
-Peak memory use also grew faster than linearly, from `r gigabytes("peak_memory_mb_median")` GB for 50,000 individuals to `r gigabytes("peak_memory_mb_median", human_population = 300000)` GB for 300,000, and is likely to become the limiting factor for populations approaching one million.
+Peak memory use also grew faster than linearly, from `r gigabytes("peak_memory_mb_median")` GB for 50,000 individuals to `r gigabytes("peak_memory_mb_median", human_population = 300000)` GB for 300,000.
 
 ```{r}
 #| label: fig-performance
