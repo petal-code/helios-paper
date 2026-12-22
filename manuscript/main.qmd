@@ -377,9 +377,9 @@ We simulated two pathogen archetypes with epidemiological properties similar to 
 Natural history parameters for each archetype, with supporting references, are given in @tbl-pathogen and the Supplementary Information.
 For both pathogen archetypes, we carried out a suite of simulations assuming both endemic transmission (i.e. in which transmission is recurring and individuals are routinely reinfected due to declining immunity levels, and which matches the current dynamics of SARS-CoV-2 and influenza A/B); and an alternative set of “epidemic” scenarios in which a novel pathogen with properties similar to those of influenza A/B or SARS-CoV-2 emerges into the population.
 
-We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations.
-Each scenario was replicated 50 times to account for stochastic variation between model runs (@tbl-simulation).
-<!-- TODO: Explain how shared random seeds pair replicates across intervention scenarios and how we use those pairs to compare outcomes. -->
+We simulated both endemic and epidemic scenarios for each pathogen archetype under multiple AQI strategies: no AQI (baseline), random allocation of AQI to locations, and targeted allocation to the highest-risk eligible locations (@tbl-simulation).
+Each scenario was replicated 50 times to account for stochastic variation between model runs.
+For each pathogen archetype, we paired replicates by random seed - whilst pairing does not guarantee exact individual-level counterfactuals because the same random draws can apply to different events after intervention, it reduces variation in comparisons across scenarios that arises due to the stochastic nature of the modeling framework presented here. [@stoutKeepingNoiseDown2008].
 For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.
 Endemic simulations were run for 40 years with an assumed mean duration of immunity of 365 days, and interventions were introduced following the end of the 20th year, across indoor settings including workplaces, schools, and leisure venues.
 The assumed duration of immunity is a simplification, as protection against reinfection varies by virus strain and time since infection [@ranjeva2019agespecific; @wraith2022homotypic; @cohen2021asymptomatic; @bobrovitz2023protective].
