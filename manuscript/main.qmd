@@ -94,6 +94,7 @@ format_result <- function(value, digits = 1, scale = 1) {
 }
 
 source(here::here("R", "performance.R"))
+source(here::here("R", "decay_sensitivity.R"))
 
 # Ratios compare the same coverage/efficacy grid for both archetypes.
 endemic_ratio_range <- function(statistic) {
@@ -365,6 +366,7 @@ Following Blatchley and Cui [@blatchley2023quantitative], we described airborne 
 $$\nu \frac{dC\left({t}\right)}{dt}=-QC\left({t}\right)-{k}_{\mathrm{D}}\nu C\left({t}\right)+I\pi ,$$
 
 where $\nu$ is room volume, $Q$ is air flow rate, $I$ is the number of infectious occupants, ${k}_{\mathrm{D}}=0.64{h}^{-1}$ is a pathogen decay constant [@blatchley2023quantitative], and $\pi =27$ virions per person per hour is the emission rate [@blatchley2023quantitative].
+The decay constant is the rate at which airborne virus loses infectivity, regardless of ventilation; the value used corresponds to a half-life of approximately 65 minutes, consistent with experimental measurements for SARS-CoV-2 aerosols [@vandoremalen2020aerosol].
 We assumed room volume $\nu =N{D}_{s}H$ where $N$ is the maximum room occupancy, ${D}_{s}$ is floor area (${m}^{2}$) per person (${D}_{\mathrm{household}}=20$, ${D}_{\mathrm{school}}=3.33$, ${D}_{\mathrm{workplace}}=10$, ${D}_{\mathrm{leisure}}=2$ [@kelechava2022ventilation]), and $H=2.5m$ is the room height.
 We evaluated the steady-state concentration for one infectious occupant ($I=1$),
 
@@ -526,6 +528,10 @@ For the influenza A/B archetype at 60% efficacy, the random strategy required 60
 This pattern also held at lower coverage levels: the random strategy’s result at 40% coverage (peak daily incidence of `r format_result(epidemic_value("flu", "peak_daily_incidence", "Random", 0.6, 0.4))` per 1,000) was comparable to the targeted strategy’s outcome at just 20% coverage, where peak daily incidence was `r format_result(epidemic_value("flu", "peak_daily_incidence", "Targeted", 0.6, 0.2))` per 1,000 (@fig-epidemic, panel G).
 In these cases, taking a targeted approach allowed a 20% reduction in the coverage required to achieve a given infection incidence reduction.
 
+<!-- Interim: values below update once all 50 replicates in figures/decay_sensitivity have finished. -->
+The benefit of targeting also depended on the pathogen decay rate (the rate at which airborne virus loses infectivity), as slower decay increases the differences in risk between well and poorly ventilated locations.
+In a sensitivity analysis at 40% coverage and 60% efficacy, targeting reduced the final epidemic size for the influenza A/B archetype by `r decay_sensitivity_value("flu", 0.24, "difference")` percentage points more than random allocation at a decay rate of $0.24\,\mathrm{h}^{-1}$, compared with `r decay_sensitivity_value("flu", 0.64, "difference")` at the value used in our main analysis ($0.64\,\mathrm{h}^{-1}$) and `r decay_sensitivity_value("flu", 2, "difference")` at $2\,\mathrm{h}^{-1}$, whereas the impact of random allocation changed little (see Supplementary Information).
+
 # Discussion
 
 Our results highlight the potential impact that widespread improvements to indoor air quality (IAQ) could have on respiratory-virus transmission and associated disease burden.
@@ -602,6 +608,9 @@ Although our framework links between-location variation in ventilation to transm
 We also neglect inter-room airflows and building-scale transport, representing between-location variation through stochastic heterogeneity in overall transmission risk rather than explicitly coupling that altered risk to changes or differences in airflow.
 These simplifications were chosen for computational tractability at population scale, but they omit mechanisms that can materially influence risk in specific spaces [@noakes2009mathematical; @mukherjee2022a].
 Further refining our current representation of indoor space and adding more realistic spatial structure and airflow within a particular location, such as computational fluid dynamics (CFD) models with our existing IBM would be valuable.
+Relatedly, because we model broad pathogen archetypes rather than specific viruses, the same decay rate and per-virion infectivity were applied to both.
+The per-virion infectivity has almost no effect on between-location variation in risk, but the decay rate influences how much is gained by targeting, with a greater benefit for pathogens that decay more slowly (see Supplementary Information).
+The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.
 
 A further limitation is that we represent AQIs as fixed proportional reductions in the force of infection, rather than modelling their effect on eACH and inhaled dose within the Wells–Riley framework used to parameterise between-location variation in risk.
 This approach does not capture heterogeneity in intervention efficacy arising from differences in baseline ventilation, room characteristics or intervention implementation.

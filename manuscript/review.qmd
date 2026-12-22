@@ -42,6 +42,8 @@ max_mcse <- function(replicates) {
 }
 
 source(here::here("R", "performance.R"))
+source(here::here("R", "decay_sensitivity.R"))
+source(here::here("R", "riskiness.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
@@ -208,9 +210,23 @@ Could the authors comment on the sensitivity of the results to these assumptions
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this point.
+We agree that this is a limitation of our analysis.
+The ACH ranges were compiled in a single report [@corsi22006ozone], but come from separate US studies of classrooms, offices and homes, and we assumed that leisure venues match workplaces.
+We now cite the underlying studies in the Supplementary Information.
 
-**Charlie**: We should agree that that's a fair point and another limitation - we can then reference the sensitivity analysis that I suggested above in this comment as well.
+The ACH ranges affect our simulations only through the riskiness ratio $R_s$, which sets how much transmission risk varies between locations of the same setting type.
+The pathogen decay rate acts through the same ratio, so each simulation in the sensitivity analysis described in our response to Comment 7 is also a simulation of a narrower or wider ACH range.
+We have used this to assess the sensitivity of our results to the ACH values.
+For influenza A/B, the decay rates we simulated are equivalent to changing the maximum ACH from 2.9 to between `r sprintf("%.1f", equivalent_ach_max("school", 2))` and `r sprintf("%.1f", equivalent_ach_max("school", 0.24))` for schools, from 4.84 to between `r sprintf("%.1f", equivalent_ach_max("workplace", 2))` and `r sprintf("%.1f", equivalent_ach_max("workplace", 0.24))` for workplaces, from 4.84 to between `r sprintf("%.1f", equivalent_ach_max("leisure", 2))` and `r sprintf("%.1f", equivalent_ach_max("leisure", 0.24))` for leisure venues, and from 1.48 to between `r sprintf("%.1f", equivalent_ach_max("household", 2))` and `r sprintf("%.1f", equivalent_ach_max("household", 0.24))` for households.
+
+A wider ventilation range increased the benefit of targeting, and a narrower range reduced it, while the projected impact of randomly allocated AQIs on final epidemic size changed little.
+Targeted allocation outperformed random allocation on average throughout.
+This analysis changes every setting type together, so it does not show the effect of changing the ACH range of one setting type alone.
+
+We have added a table and figure showing these results to the Supplementary Information, and noted this in the Discussion:
+
+> Line X: “The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.”
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 - The values used for the Wells–Riley probability of infection (k, r) are pathogen-specific but the same values are used for Influenza and SARS-CoV-2.
@@ -218,16 +234,34 @@ Could the authors comment on the sensitivity of the results to these assumptions
 
 **Response**
 
-*Response to be added.*
+<!-- Interim: values below update once all 50 replicates in figures/decay_sensitivity have finished. -->
+Thank you for raising this concern.
+We agree that both parameters are pathogen-specific, and that we have used a single value of each across both archetypes.
+Our aim in this study is to characterise the potential impact of air quality interventions for broad pathogen archetypes rather than to generate precise estimates for particular viruses, and the measurements currently available do not pin either parameter down precisely for either pathogen.
+We have therefore assessed how much each parameter matters for our conclusions, and added this to the Supplementary Information.
 
-**Charlie**: Not entirely clear how to rebut this tbh.
-Pretty fair point from them.
-I'd potentially be inclined to re-run with pathogen specific parameters if it's not much of a faff.
-If it is, then options could be:
+In our simulations, both parameters act only through the riskiness ratio $R_s$, which sets how much transmission risk varies between locations of the same setting type.
+The infection probability per inhaled virion $r$ has almost no effect, as it scales exposure equally in every location and so cancels when locations are compared.
+Varying it over three orders of magnitude changes $R_s$ by less than 1%.
 
-i) Claiming (rightly) that they are pathogen specific but very hard to identify and that our aim here is to provide a general sense (for pathogen "archetypes", not the actual pathogens) what the impact of indoor air quality interventions could be, rather than precise numbers; and then say we recognise this is a very important point however, and so have added a bunch of text in the Discussion to reflect this as a key limitation.
+The decay rate $k_{\mathrm{D}}$ does not cancel, so we have run a sensitivity analysis.
+We repeated our epidemic simulations at a low and a high decay rate for each archetype, chosen from the ranges reported for each virus: 0.24 and $1.39\,\mathrm{h}^{-1}$ for SARS-CoV-2 [@smither2020experimental], and 0.24 and $2\,\mathrm{h}^{-1}$ for influenza A/B [@yang2011dynamics].
+We held average transmissibility constant, so that differences reflect how risk is distributed between locations.
 
-ii) OR we run a sensitivity analysis where we vary either r or k (or both) as a heatmap and show (I suspect) it doesn't make a huge difference (because we're assuming fixed efficacy) in the results, and stick that in the SI.
+This analysis shows that the decay rate has little effect on the projected impact of randomly allocated AQIs on final epidemic size, but determines how much is gained by targeting: slower decay increases the differences in risk between well and poorly ventilated locations, and so the benefit of prioritising the latter.
+For influenza A/B, targeting reduced the final epidemic size by `r decay_sensitivity_value("flu", 0.24, "difference")` percentage points more than random allocation at the low decay rate, `r decay_sensitivity_value("flu", 0.64, "difference")` at the value used in our main analysis ($0.64\,\mathrm{h}^{-1}$), and `r decay_sensitivity_value("flu", 2, "difference")` at the high decay rate.
+The corresponding values for SARS-CoV-2 were smaller, at `r decay_sensitivity_value("sars_cov_2", 0.24, "difference")`, `r decay_sensitivity_value("sars_cov_2", 0.64, "difference")` and `r decay_sensitivity_value("sars_cov_2", 1.39, "difference")` percentage points.
+Targeted allocation outperformed random allocation on average at every decay rate, so our conclusion that targeting increases impact is unchanged, but the size of this benefit depends on how quickly the pathogen decays.
+
+We now report this in the Results:
+
+> Line X: “The benefit of targeting also depended on the pathogen decay rate (the rate at which airborne virus loses infectivity), as slower decay increases the differences in risk between well and poorly ventilated locations.
+> In a sensitivity analysis at 40% coverage and 60% efficacy, targeting reduced the final epidemic size for the influenza A/B archetype by `r decay_sensitivity_value("flu", 0.24, "difference")` percentage points more than random allocation at a decay rate of $0.24\,\mathrm{h}^{-1}$, compared with `r decay_sensitivity_value("flu", 0.64, "difference")` at the value used in our main analysis ($0.64\,\mathrm{h}^{-1}$) and `r decay_sensitivity_value("flu", 2, "difference")` at $2\,\mathrm{h}^{-1}$, whereas the impact of random allocation changed little (see Supplementary Information).”
+
+We have also noted it in the Discussion:
+
+> Line X: “Relatedly, because we model broad pathogen archetypes rather than specific viruses, the same decay rate and per-virion infectivity were applied to both.
+> The per-virion infectivity has almost no effect on between-location variation in risk, but the decay rate influences how much is gained by targeting, with a greater benefit for pathogens that decay more slowly (see Supplementary Information).”
 
 ## Additional points
 
