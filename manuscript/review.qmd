@@ -40,6 +40,7 @@ max_mcse <- function(replicates) {
 
 source(here::here("R", "performance.R"))
 source(here::here("R", "decay_sensitivity.R"))
+source(here::here("R", "riskiness.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
@@ -189,9 +190,22 @@ Could the authors comment on the sensitivity of the results to these assumptions
 
 **Response**
 
-*Response to be added.*
+Thank you for raising this point.
+We agree that this is a limitation of our analysis.
+The ACH ranges were compiled in a single report [@corsi22006ozone], but come from separate US studies of classrooms, offices and homes, and we assumed that leisure venues match workplaces.
+We now cite the underlying studies in the Supplementary Information.
 
-**Charlie**: We should agree that that's a fair point and another limitation - we can then reference the sensitivity analysis that I suggested above in this comment as well.
+The ACH ranges affect our simulations only through the riskiness ratio $R_s$, which sets how much transmission risk varies between locations of the same setting type.
+The pathogen decay rate acts through the same ratio, so the sensitivity analysis described in our response to Comment 7 also shows how our results depend on the ACH values.
+For influenza A/B, the decay rates we simulated are equivalent to changing the maximum ACH from 2.9 to between `r sprintf("%.1f", equivalent_ach_max("school", 2))` and `r sprintf("%.1f", equivalent_ach_max("school", 0.24))` for schools, from 4.84 to between `r sprintf("%.1f", equivalent_ach_max("workplace", 2))` and `r sprintf("%.1f", equivalent_ach_max("workplace", 0.24))` for workplaces, and from 4.84 to between `r sprintf("%.1f", equivalent_ach_max("leisure", 2))` and `r sprintf("%.1f", equivalent_ach_max("leisure", 0.24))` for leisure venues.
+
+A wider range of ventilation therefore increases the benefit of targeting, and a narrower range reduces it, while the projected impact of randomly allocated AQIs on final epidemic size changes little.
+Targeted allocation outperformed random allocation on average throughout.
+This analysis changes every setting type together, so it does not show the effect of changing the ACH range of one setting type alone.
+
+We have added this to the Supplementary Information, and noted it in the Discussion:
+
+> Line X: “The range of ventilation assumed within each setting type, which is based on a small number of US studies, acts in the same way: a wider range would increase the benefit of targeting.”
 
 ::: {.callout-note collapse="true" title="Comment 7"}
 - The values used for the Wells–Riley probability of infection (k, r) are pathogen-specific but the same values are used for Influenza and SARS-CoV-2.

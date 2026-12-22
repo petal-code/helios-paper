@@ -43,6 +43,7 @@ here::i_am("manuscript/si.qmd")
 
 source(here::here("R", "performance.R"))
 source(here::here("R", "decay_sensitivity.R"))
+source(here::here("R", "riskiness.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
@@ -293,6 +294,11 @@ We ran 50 stochastic replicates of each scenario, using the same random seeds as
 #|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout, for which results are those of the main analysis.
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.png"))
 ```
+
+The ACH ranges in Table @tbl-riskiness also affect the simulations only through $R_s$, so this analysis indicates how sensitive our results are to the ventilation ranges assumed.
+The values of $R_s$ in the influenza A/B simulations are equivalent to keeping the decay rate at $0.64\,\mathrm{h}^{-1}$ and varying the upper end of the ACH range from `r sprintf("%.1f", equivalent_ach_max("school", 2))` to `r sprintf("%.1f", equivalent_ach_max("school", 0.24))` $\mathrm{h}^{-1}$ for schools, `r sprintf("%.1f", equivalent_ach_max("workplace", 2))` to `r sprintf("%.1f", equivalent_ach_max("workplace", 0.24))` $\mathrm{h}^{-1}$ for workplaces and `r sprintf("%.1f", equivalent_ach_max("leisure", 2))` to `r sprintf("%.1f", equivalent_ach_max("leisure", 0.24))` $\mathrm{h}^{-1}$ for leisure venues.
+A wider range of ventilation would therefore increase the benefit of targeting, and a narrower range would reduce it.
+As the decay rate changes every setting type together, this analysis does not show the effect of changing the ventilation range of one setting type alone.
 
 ## Intervention model {#sec-intervention}
 

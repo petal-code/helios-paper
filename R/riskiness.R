@@ -41,6 +41,24 @@ riskiness_ratio <- function(setting, k, r = infection_prob_per_unit) {
   p(row$ach_min) / p(row$ach_max)
 }
 
+# Upper end of the ACH range that, at the manuscript decay rate and with the lower
+# end unchanged, gives the same riskiness ratio as the decay rate k
+equivalent_ach_max <- function(setting, k) {
+  row <- riskiness_settings[riskiness_settings$setting == setting, ]
+  p <- function(ach) {
+    infection_probability(
+      ach,
+      row$area_per_person,
+      row$dwell_time,
+      decay_rate_manuscript,
+      infection_prob_per_unit
+    )
+  }
+  target <- riskiness_ratio(setting, k)
+  excess_ratio <- function(ach_max) p(row$ach_min) / p(ach_max) - target
+  uniroot(excess_ratio, c(row$ach_min, 100), tol = 1e-9)$root
+}
+
 # Log-standard deviation placing 80% of the truncated lognormal distribution
 # within [1 / sqrt(ratio / 2), sqrt(ratio / 2)]. This interval is empty for ratios
 # of two or less, for which we assume (effectively) no variation. The value is not
