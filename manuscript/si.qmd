@@ -129,7 +129,7 @@ Particular leisure venues visited each day were drawn without replacement from t
 ## Disease states {#sec-disease-states}
 
 We used an individual-based implementation of an SEIR compartmental model with susceptible (S), exposed (E), infectious (I), and recovered (R) disease states.
-Discrete timesteps with a step size of $\Delta t = 0.5$ days were used in the model though the framework can be flexibly simulated at any timestep size.
+Discrete timesteps with a step size of $\Delta t = 0.5$ days were used in the model, though the framework can also be run with other timesteps that divide evenly into one day.
 All changes of state occurring in a given timestep take effect at the end of that timestep.
 
 At each timestep $t$, a susceptible individual $i$ transitions to exposed with probability $1 - \exp({-\lambda_i(t)\, \Delta t})$, sampled as an independent Bernoulli trial for each susceptible individual.
