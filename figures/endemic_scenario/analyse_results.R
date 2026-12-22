@@ -112,7 +112,6 @@ target_efficacies <- c(0.4, 0.6, 0.8)
 target_vals <- c(0.2, 0.4, 0.6, 0.8, 1.0)
 
 # Panel A & B (SC2 lines)
-cols_a <- c("#5083DB", "#395D9C", "#253B65")
 plot_data_a <- reductions_summary |>
   filter(
     efficacy %in% target_efficacies,
@@ -144,7 +143,7 @@ panelA <- ggplot(
     limits = c(0, 1)
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_a) +
+  scale_color_manual(values = efficacy_colours$sars_cov_2) +
   theme_results() +
   labs(
     x = "Coverage (%)",
@@ -152,7 +151,6 @@ panelA <- ggplot(
     colour = "Efficacy"
   )
 
-cols_b <- cols_a
 post_active_sc2 <- metrics |>
   filter(
     window == "post",
@@ -192,7 +190,7 @@ panelB <- ggplot(
     linewidth = 0.3
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_b) +
+  scale_color_manual(values = efficacy_colours$sars_cov_2) +
   theme_results() +
   labs(
     x = "Coverage (%)",
@@ -243,7 +241,6 @@ panelC <- ggplot(
   )
 
 # Panel D & E (flu lines)
-cols_d <- c("#E68996", "#D93052", "#9D374C")
 plot_data_d <- reductions_summary |>
   filter(
     efficacy %in% target_efficacies,
@@ -275,7 +272,7 @@ panelD <- ggplot(
     limits = c(0, 1)
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_d) +
+  scale_color_manual(values = efficacy_colours$flu) +
   theme_results() +
   labs(
     x = "Coverage (%)",
@@ -283,7 +280,6 @@ panelD <- ggplot(
     colour = "Efficacy"
   )
 
-cols_e <- cols_d
 post_active_flu <- metrics |>
   filter(
     window == "post",
@@ -323,7 +319,7 @@ panelE <- ggplot(
     linewidth = 0.3
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_e) +
+  scale_color_manual(values = efficacy_colours$flu) +
   theme_results() +
   labs(
     x = "Coverage (%)",

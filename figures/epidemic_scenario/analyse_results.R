@@ -201,30 +201,28 @@ heatmap_plot_metric <- function(metric, archetype) {
     theme_results() +
     theme(
       panel.grid = element_blank(),
-      legend.key.width = unit(19, "pt"),
+      legend.key.width = unit(13, "pt"),
+      legend.key.height = unit(6, "pt"),
+      legend.margin = margin(0, 0, 0, 0),
       legend.title = element_text(margin = margin(r = 10))
     )
 }
 
 # N.B.: Time to peak is questionable as metric: include in appendix?
 
-covid_col1 <- c("#5083DB", "#395D9C", "#253B65")
-covid_col2 <- c("#83d8b4", "#3BB585", "#1d5d43")
-flu_col1 <- c("#CD86EA", "#651983", "#3F1052")
-flu_col2 <- c("#E68996", "#D93052", "#9D374C")
 
 final_size_flu_pointrange <- pointrange_plot_metric(
   "epidemic_final_size",
   "Influenza"
 ) +
   scale_y_continuous(labels = scales::percent) +
-  scale_colour_manual(values = flu_col1)
+  scale_colour_manual(values = efficacy_colours$flu)
 
 peak_incidence_flu_pointrange <- pointrange_plot_metric(
   "peak_daily_incidence",
   "Influenza"
 ) +
-  scale_colour_manual(values = flu_col2)
+  scale_colour_manual(values = efficacy_colours$flu)
 
 final_size_flu_heatmap <- heatmap_plot_metric(
   "epidemic_final_size",
@@ -234,6 +232,7 @@ final_size_flu_heatmap <- heatmap_plot_metric(
     option = "magma",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
@@ -245,6 +244,7 @@ peak_incidence_flu_heatmap <- heatmap_plot_metric(
     option = "magma",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
@@ -253,13 +253,13 @@ final_size_covid_pointrange <- pointrange_plot_metric(
   "SARS-CoV-2"
 ) +
   scale_y_continuous(labels = scales::percent) +
-  scale_colour_manual(values = covid_col1)
+  scale_colour_manual(values = efficacy_colours$sars_cov_2)
 
 peak_incidence_covid_pointrange <- pointrange_plot_metric(
   "peak_daily_incidence",
   "SARS-CoV-2"
 ) +
-  scale_colour_manual(values = covid_col2)
+  scale_colour_manual(values = efficacy_colours$sars_cov_2)
 
 final_size_covid_heatmap <- heatmap_plot_metric(
   "epidemic_final_size",
@@ -269,6 +269,7 @@ final_size_covid_heatmap <- heatmap_plot_metric(
     option = "mako",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
@@ -280,6 +281,7 @@ peak_incidence_covid_heatmap <- heatmap_plot_metric(
     option = "mako",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 

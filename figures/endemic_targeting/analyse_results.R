@@ -312,7 +312,7 @@ panel_b_summary <- reductions |>
     fill_key = ifelse(
       coverage_type == "random",
       "random",
-      paste0("targeted_", efficacy)
+      scales::percent(efficacy, accuracy = 1)
     )
   )
 
@@ -338,12 +338,7 @@ panel_b <- ggplot(
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
-    values = c(
-      "random" = "grey70",
-      "targeted_0.4" = "#839bd8", # Light blue
-      "targeted_0.6" = "#3b5fba", # Medium blue
-      "targeted_0.8" = "#1d2f5d" # Dark blue
-    ),
+    values = c(random = "grey70", efficacy_colours$sars_cov_2),
     breaks = "random",
     labels = "Random allocation"
   ) +
@@ -380,17 +375,14 @@ panel_c_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 dodge <- position_dodge(width = 0.8)
 
 panel_c <- ggplot(
   panel_c_summary,
-  aes(x = factor(coverage_label), y = mean_rel_impact, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_rel_impact, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
@@ -401,8 +393,7 @@ panel_c <- ggplot(
     linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
-    labels = c("40%", "60%", "80%"),
+    values = efficacy_colours$sars_cov_2,
     name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(
@@ -435,15 +426,12 @@ panel_d_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 panel_d <- ggplot(
   panel_d_summary,
-  aes(x = factor(coverage_label), y = mean_diff, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_diff, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
@@ -454,8 +442,7 @@ panel_d <- ggplot(
     linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
-    labels = c("40%", "60%", "80%"),
+    values = efficacy_colours$sars_cov_2,
     name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
@@ -491,7 +478,7 @@ panel_e_summary <- reductions |>
     fill_key = ifelse(
       coverage_type == "random",
       "random",
-      paste0("targeted_", efficacy)
+      scales::percent(efficacy, accuracy = 1)
     )
   )
 
@@ -517,12 +504,7 @@ panel_e <- ggplot(
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
-    values = c(
-      "random" = "grey70",
-      "targeted_0.4" = "#dc6a8b", # Light pink
-      "targeted_0.6" = "#c62f5a", # Medium pink
-      "targeted_0.8" = "#63172d" # Dark pink
-    ),
+    values = c(random = "grey70", efficacy_colours$flu),
     breaks = "random",
     labels = "Random allocation"
   ) +
@@ -557,17 +539,14 @@ panel_f_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 dodge <- position_dodge(width = 0.8)
 
 panel_f <- ggplot(
   panel_f_summary,
-  aes(x = factor(coverage_label), y = mean_rel_impact, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_rel_impact, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
@@ -578,8 +557,7 @@ panel_f <- ggplot(
     linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
-    labels = c("40%", "60%", "80%"),
+    values = efficacy_colours$flu,
     name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(
@@ -610,15 +588,12 @@ panel_g_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 panel_g <- ggplot(
   panel_g_summary,
-  aes(x = factor(coverage_label), y = mean_diff, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_diff, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
@@ -629,8 +604,7 @@ panel_g <- ggplot(
     linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
-    labels = c("40%", "60%", "80%"),
+    values = efficacy_colours$flu,
     name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
