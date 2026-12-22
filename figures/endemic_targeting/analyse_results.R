@@ -129,9 +129,7 @@ panel_a <- ggplot(
   figure_theme +
   theme(
     legend.position = "top",
-    legend.margin = margin(0, 0, 0, 0),
-    panel.grid = element_blank(),
-    axis.line = element_line(colour = "black", linewidth = 0.3)
+    legend.margin = margin(0, 0, 0, 0)
   )
 panel_a
 
