@@ -1,6 +1,6 @@
 ---
 title: "Response to reviewers"
-bibliography: bibliography.bib
+bibliography: ../bibliography.bib
 suppress-bibliography: true
 toc-depth: 2
 format:
@@ -27,7 +27,7 @@ editor:
 
 ```{r}
 #| include: false
-here::i_am("manuscript/review.qmd")
+here::i_am("manuscript/revision/review.qmd")
 
 sample_size_dir <- here::here("figures", "sample_size")
 precision <- readr::read_csv(

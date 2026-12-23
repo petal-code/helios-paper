@@ -4,7 +4,7 @@ project:
   render:
     - main.qmd
     - si.qmd
-    - review.qmd
+    - revision/review.qmd
 
 filters:
   - authors-block

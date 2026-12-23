@@ -8,6 +8,7 @@ toc: true
 toc-depth: 3
 format:
   pdf:
+    keep-tex: true
     toc: false
     documentclass: article
     fontsize: 11pt
