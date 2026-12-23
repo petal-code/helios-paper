@@ -81,6 +81,8 @@ reductions_summary <- reductions |>
     mean_prevalence_reduction = mean(prevalence_reduction, na.rm = TRUE),
     low_prev = quantile(prevalence_reduction, 0.05, na.rm = TRUE),
     hi_prev = quantile(prevalence_reduction, 0.95, na.rm = TRUE),
+    low_prevalence_post = quantile(mean_prevalence_post, 0.05, na.rm = TRUE),
+    hi_prevalence_post = quantile(mean_prevalence_post, 0.95, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -103,7 +105,7 @@ readr::write_csv(
 )
 
 x_percent_scale <- scale_x_continuous(
-  labels = scales::percent_format(accuracy = 1),
+  labels = scales::label_percent(accuracy = 1),
   limits = c(0.2, 1.0),
   breaks = c(0.2, 0.4, 0.6, 0.8, 1.0)
 )
@@ -111,17 +113,8 @@ target_coverage_intervals <- c(0.2, 0.4, 0.6, 0.8, 1.0)
 target_efficacies <- c(0.4, 0.6, 0.8)
 target_vals <- c(0.2, 0.4, 0.6, 0.8, 1.0)
 
-# Shared presentation settings
-figure_theme <- theme_minimal() +
-  theme(
-    axis.title = element_text(size = 10),
-    axis.text = element_text(size = 8),
-    legend.position = "left"
-  )
-
 # Panel A & B (SC2 lines)
-cols_a <- c("#5083DB", "#395D9C", "#253B65")
-plot_data_a <- reductions_summary |>
+plot_data_a <- results_summary |>
   filter(
     efficacy %in% target_efficacies,
     archetype == "sars_cov_2",
@@ -143,42 +136,28 @@ panelA <- ggplot(
 ) +
   geom_line() +
   geom_pointrange(
-    aes(ymin = low_incidence, ymax = hi_incidence)
+    aes(ymin = low_incidence, ymax = hi_incidence),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   scale_y_continuous(
     labels = scales::percent_format(accuracy = 1),
     limits = c(0, 1)
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_a) +
-  figure_theme +
+  scale_color_manual(values = efficacy_colours$sars_cov_2) +
+  theme_results() +
   labs(
     x = "Coverage",
-    y = "Annual incidence\nreduction (%)",
+    y = "Annual incidence\nreduction",
     colour = "Efficacy"
   )
 
-cols_b <- cols_a
-post_active_sc2 <- metrics |>
-  filter(
-    window == "post",
-    archetype == "sars_cov_2",
-    efficacy %in% target_efficacies,
-    coverage %in% target_coverage_intervals
-  ) |>
-  group_by(archetype, coverage, efficacy) |>
-  summarise(
-    mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = quantile(mean_prevalence, 0.05, na.rm = TRUE),
-    hi = quantile(mean_prevalence, 0.95, na.rm = TRUE),
-    .groups = "drop"
-  )
-
 panelB <- ggplot(
-  post_active_sc2,
+  plot_data_a,
   aes(
     x = coverage,
-    y = mean_active_infected,
+    y = mean_prevalence_post,
     color = factor(
       efficacy,
       levels = target_efficacies,
@@ -193,19 +172,21 @@ panelB <- ggplot(
     limits = c(0, NA)
   ) +
   geom_pointrange(
-    aes(ymin = low, ymax = hi)
+    aes(ymin = low_prevalence_post, ymax = hi_prevalence_post),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_b) +
-  figure_theme +
+  scale_color_manual(values = efficacy_colours$sars_cov_2) +
+  theme_results() +
   labs(
     x = "Coverage",
-    y = "Active infection\nprevalence (%)",
+    y = "Active infection\nprevalence",
     colour = "Efficacy"
   )
 
 # Panel C (SC2 heatmap)
-heat_data_c <- reductions_summary |>
+heat_data_c <- results_summary |>
   filter(
     coverage %in% target_vals,
     efficacy %in% target_vals,
@@ -234,20 +215,19 @@ panelC <- ggplot(
     option = "mako",
     direction = -1,
     limits = c(0, 1),
-    breaks = seq(0, 1, 0.2),
+    breaks = c(0, 0.5, 1),
     labels = scales::percent_format(accuracy = 1)
   ) +
-  figure_theme +
-  theme(panel.grid = element_blank(), legend.position = "right") +
+  theme_results() +
+  theme(panel.grid = element_blank(), legend.key.width = unit(16, "pt")) +
   labs(
     x = "Coverage",
     y = "Efficacy",
-    fill = "Annual incidence\nreduction (%)"
+    fill = "Annual incidence\nreduction"
   )
 
 # Panel D & E (flu lines)
-cols_d <- c("#E68996", "#D93052", "#9D374C")
-plot_data_d <- reductions_summary |>
+plot_data_d <- results_summary |>
   filter(
     efficacy %in% target_efficacies,
     archetype == "flu",
@@ -269,42 +249,28 @@ panelD <- ggplot(
 ) +
   geom_line() +
   geom_pointrange(
-    aes(ymin = low_incidence, ymax = hi_incidence)
+    aes(ymin = low_incidence, ymax = hi_incidence),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   scale_y_continuous(
     labels = scales::percent_format(accuracy = 1),
     limits = c(0, 1)
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_d) +
-  figure_theme +
+  scale_color_manual(values = efficacy_colours$flu) +
+  theme_results() +
   labs(
     x = "Coverage",
-    y = "Annual incidence\nreduction (%)",
+    y = "Annual incidence\nreduction",
     colour = "Efficacy"
   )
 
-cols_e <- cols_d
-post_active_flu <- metrics |>
-  filter(
-    window == "post",
-    archetype == "flu",
-    efficacy %in% target_efficacies,
-    coverage %in% target_coverage_intervals
-  ) |>
-  group_by(archetype, coverage, efficacy) |>
-  summarise(
-    mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = quantile(mean_prevalence, 0.05, na.rm = TRUE),
-    hi = quantile(mean_prevalence, 0.95, na.rm = TRUE),
-    .groups = "drop"
-  )
-
 panelE <- ggplot(
-  post_active_flu,
+  plot_data_d,
   aes(
     x = coverage,
-    y = mean_active_infected,
+    y = mean_prevalence_post,
     color = factor(
       efficacy,
       levels = target_efficacies,
@@ -319,19 +285,21 @@ panelE <- ggplot(
     limits = c(0, 1.5)
   ) +
   geom_pointrange(
-    aes(ymin = low, ymax = hi)
+    aes(ymin = low_prevalence_post, ymax = hi_prevalence_post),
+    size = 0.4,
+    linewidth = 0.3
   ) +
   x_percent_scale +
-  scale_color_manual(values = cols_e) +
-  figure_theme +
+  scale_color_manual(values = efficacy_colours$flu) +
+  theme_results() +
   labs(
     x = "Coverage",
-    y = "Active infection\nprevalence (%)",
+    y = "Active infection\nprevalence",
     colour = "Efficacy"
   )
 
 # Panel F (flu heatmap)
-heat_data_f <- reductions_summary |>
+heat_data_f <- results_summary |>
   filter(
     coverage %in% target_vals,
     efficacy %in% target_vals,
@@ -359,30 +327,38 @@ panelF <- ggplot(
     option = "magma",
     direction = -1,
     limits = c(0, 1),
-    breaks = seq(0, 1, 0.2),
+    breaks = c(0, 0.5, 1),
     labels = scales::percent_format(accuracy = 1)
   ) +
-  figure_theme +
-  theme(panel.grid = element_blank(), legend.position = "right") +
+  theme_results() +
+  theme(panel.grid = element_blank(), legend.key.width = unit(16, "pt")) +
   labs(
     x = "Coverage",
     y = "Efficacy",
-    fill = "Annual incidence\nreduction (%)"
+    fill = "Annual incidence\nreduction"
   )
 
 # Grid assembly
-complete_combined_plot <- ((panelA +
-  (panelB + theme(legend.position = "none")) +
-  panelC) /
-  (panelD + (panelE + theme(legend.position = "none")) + panelF) +
-  plot_annotation(tag_levels = "A")) &
-  theme(plot.margin = margin(2, 2, 2, 2, unit = "pt"))
+pathogen_row <- function(incidence, prevalence, heatmap) {
+  wrap_plots(
+    incidence,
+    prevalence + guides(colour = "none"),
+    heatmap,
+    nrow = 1,
+    guides = "collect"
+  ) &
+    theme(legend.position = "bottom", legend.box = "horizontal")
+}
+
+complete_combined_plot <- pathogen_row(panelA, panelB, panelC) /
+  pathogen_row(panelD, panelE, panelF) +
+  plot_annotation(tag_levels = "A")
 
 ggsave(
   filename = here::here("figures", "endemic_scenario", "plot.png"),
   plot = complete_combined_plot,
-  width = 9.5,
-  height = 4.5,
+  width = 6.5,
+  height = 5.4,
   units = "in",
   dpi = 600
 )
