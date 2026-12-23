@@ -22,3 +22,16 @@ perl -pi -e 's/height=\\textheight,keepaspectratio/height=0.55\\textheight,keepa
 perl -pi -e 'if (/^\\\[.*household.*community.*\\DIFadd/) { s/^/{\\scriptsize /; s/$/}/ }' output/revision/tracked.tex
 
 latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=output/revision output/revision/tracked.tex
+
+quarto render revision/submitted/si.qmd --to pdf
+quarto render si.qmd --to pdf
+latexdiff --graphics-markup=none revision/submitted/si.tex si.tex > output/revision/tracked_si.tex
+
+# The deleted HPC paragraph still cites hipercow, absent from the revised bibliography.
+sed -n '/^@Manual{hipercow,/,/^}/p' revision/submitted/bibliography.bib > output/revision/hipercow.bib
+# Allow room for both versions of the table entries.
+perl -pi -e '
+  s/\\bibliography\{bibliography.bib\}/\\bibliography{bibliography,hipercow}/;
+  s/\\begin\{document\}/\\AtBeginEnvironment{longtable}{\\footnotesize\\setlength{\\tabcolsep}{3pt}}\n\\begin{document}/;
+' output/revision/tracked_si.tex
+latexmk -pdf -halt-on-error -interaction=nonstopmode -outdir=output/revision output/revision/tracked_si.tex
