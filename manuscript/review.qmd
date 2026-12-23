@@ -179,7 +179,7 @@ The results/discussion sections should also showcase and discuss the logN distri
 
 **Response**
 
-We have expanded [Figure 1](`r here::here("figures", "model_schematic", "plot.png")`) of the manuscript to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
+We have expanded Figure 1 of the manuscript to show the setting-specific truncated lognormal distributions used to generate location-specific riskiness multipliers.
 Each riskiness distribution is displayed alongside the corresponding setting-size distribution, with a dashed line marking the median multiplier of one.
 
 We have also added a sensitivity analysis to the Supplementary Information, in which we varied how much riskiness differs between locations and compared targeted with random allocation in each case.
