@@ -302,7 +302,7 @@ ggsave(
   filename = here::here("figures", "epidemic_scenario", "plot.png"),
   plot = plot,
   width = 6.5,
-  height = 8,
+  height = 7.75,
   units = "in",
   dpi = 600
 )

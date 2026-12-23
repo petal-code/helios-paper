@@ -645,7 +645,7 @@ ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
   width = 6.5,
-  height = 8,
+  height = 7.75,
   units = "in",
   dpi = 600
 )
