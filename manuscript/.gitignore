@@ -14,3 +14,6 @@
 **/*.quarto_ipynb
 
 /output/
+
+/main.tex
+/revision/submitted/main.tex
