@@ -292,7 +292,7 @@ Our model projections suggest that improving indoor air quality could bring subs
 #|   School and workplace sizes are shown on logarithmic scales.
 #|   **(D, F, H, J)** Truncated lognormal probability densities of the location-specific riskiness multipliers for the corresponding settings, using the setting-specific simulation parameters (see Supplementary Information).
 #|   Dashed lines mark the median multiplier of one, and each density integrates to one over its setting-specific truncation bounds.
-knitr::include_graphics(here::here("figures", "model_schematic", "plot.png"))
+knitr::include_graphics(here::here("figures", "population_and_riskiness", "plot.png"))
 ```
 
 # Methods
