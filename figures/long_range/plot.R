@@ -1,6 +1,14 @@
 source(here::here("packages.R"))
 
-theme_set(theme_minimal())
+# Extend the manuscript palettes with a darker shade for 100%.
+colours <- c(
+  c(efficacy_colours$sars_cov_2, "100%" = "#09132E"),
+  c(efficacy_colours$flu, "100%" = "#300817")
+)
+colour_keys <- paste(
+  rep(c("SARS-CoV-2", "Influenza A/B"), each = 4),
+  names(colours)
+)
 
 results <- long_range_results() |>
   filter(metric %in% c("annual_incidence", "epidemic_final_size")) |>
@@ -15,10 +23,7 @@ results <- long_range_results() |>
       "annual_incidence" = "Annualized incidence\n(endemic)",
       "epidemic_final_size" = "Final epidemic size\n(epidemic)"
     ),
-    e_label = fct_rev(factor(
-      scales::percent(e, accuracy = 1),
-      c("40%", "60%", "80%", "100%")
-    ))
+    e_label = paste(archetype, scales::percent(e, accuracy = 1))
   )
 
 # Without long-range transmission AQIs have no effect, whatever their performance
@@ -44,12 +49,9 @@ plot_long_range <- results |>
     limits = c(0, NA)
   ) +
   scale_colour_manual(
-    values = c(
-      "40%" = "#8FB0E8",
-      "60%" = "#5083DB",
-      "80%" = "#395D9C",
-      "100%" = "#253B65"
-    )
+    values = setNames(colours, colour_keys),
+    breaks = colour_keys,
+    labels = names(colours)
   ) +
   labs(
     x = expression(
@@ -58,18 +60,17 @@ plot_long_range <- results |>
     y = "Reduction relative to no AQIs",
     col = expression("Long-range transmission prevented by AQIs" ~ (italic(e)))
   ) +
-  guides(colour = guide_legend(reverse = TRUE)) +
+  guides(colour = guide_legend(nrow = 2, byrow = TRUE)) +
+  theme_results() +
   theme(
-    legend.position = "bottom",
     panel.grid.minor = element_blank(),
-    panel.spacing = unit(1, "lines"),
-    strip.text = element_text(face = "bold")
+    panel.spacing = unit(1, "lines")
   )
 
 ggsave(
   here::here("figures", "long_range", "plot.png"),
   plot = plot_long_range,
-  h = 5.5,
-  w = 7,
+  h = 4.5,
+  w = 6.5,
   dpi = 600
 )
