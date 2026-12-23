@@ -20,6 +20,7 @@ setting_sizes <- population$parameters_list$setting_sizes
 age_groups <- c(Child = "child", Adult = "adult", Elderly = "elderly") |>
   map_int(\(x) population$variables_list$age_class$get_size_of(values = x))
 
+dpi <- 600
 width <- 7
 height <- 8.15
 
@@ -105,17 +106,65 @@ note <- function(
   )
 }
 
+# Typeset each label with the manuscript's Latin Modern fonts. Transparent
+# backgrounds preserve the panel colours. Plot coordinates are in inches.
 math <- function(x, y, label, size = 8, col = "grey15", hjust = 0.5) {
-  annotate(
-    "text",
-    x = x,
-    y = y,
-    label = label,
-    parse = TRUE,
-    size = pt(size),
-    colour = col,
-    hjust = hjust
-  )
+  dir <- tempfile("flowchart-")
+  dir.create(dir)
+  on.exit(unlink(dir, recursive = TRUE))
+  run <- function(command, args) {
+    output <- system2(command, args, stdout = TRUE, stderr = TRUE)
+    if (!is.null(attr(output, "status"))) {
+      stop(paste(output, collapse = "\n"))
+    }
+  }
+
+  map2(y, label, function(y, label) {
+    base <- file.path(dir, "label")
+    writeLines(
+      c(
+        "\\documentclass[border=0.5pt]{standalone}",
+        "\\usepackage{amsmath,lmodern,xcolor}",
+        "\\begin{document}",
+        sprintf("\\fontsize{%g}{%g}\\selectfont", size, size * 1.2),
+        sprintf("\\color[RGB]{%s}", paste(col2rgb(col), collapse = ",")),
+        paste0("$\\displaystyle ", label, "$"),
+        "\\end{document}"
+      ),
+      paste0(base, ".tex")
+    )
+    run(
+      "pdflatex",
+      c(
+        "-halt-on-error",
+        "-interaction=nonstopmode",
+        paste0("-output-directory=", shQuote(dir)),
+        shQuote(paste0(base, ".tex"))
+      )
+    )
+    run(
+      "pdftocairo",
+      c(
+        "-png",
+        "-transp",
+        "-singlefile",
+        "-r",
+        dpi,
+        shQuote(paste0(base, ".pdf")),
+        shQuote(base)
+      )
+    )
+    img <- png::readPNG(paste0(base, ".png"))
+    w <- ncol(img) / dpi
+    h <- nrow(img) / dpi
+    annotation_custom(
+      grid::rasterGrob(img, interpolate = TRUE),
+      xmin = x - hjust * w,
+      xmax = x + (1 - hjust) * w,
+      ymin = y - h / 2,
+      ymax = y + h / 2
+    )
+  })
 }
 
 flow <- function(x, y, col = col_model, linewidth = 0.6) {
@@ -377,7 +426,7 @@ flowchart <- ggplot() +
   math(
     2.6,
     c(4.71, 4.58),
-    c("R[0] %~~% 1.5", "R[0] %~~% 2.5"),
+    c("R_0 \\approx 1.5", "R_0 \\approx 2.5"),
     size = 6.5,
     hjust = 1
   ) +
@@ -386,7 +435,7 @@ flowchart <- ggplot() +
   math(
     1.98,
     4.1,
-    "beta[s]*' for each setting type'",
+    "\\beta_s\\ \\textsf{for each setting type}",
     size = 7.5,
     col = col_calibration
   ) +
@@ -448,7 +497,12 @@ flowchart <- ggplot() +
     colour = col_indoor,
     size = 1.5
   ) +
-  math(6.2, 5.5, "C[ss] == frac(pi, nu*(ACH + k[D]))", size = 6.5) +
+  math(
+    6.2,
+    5.5,
+    "C_{\\mathrm{ss}} = \\frac{\\pi}{\\nu(\\mathrm{ACH}+k_{\\mathrm D})}",
+    size = 6.5
+  ) +
   note(
     5.99,
     5.04,
@@ -459,11 +513,11 @@ flowchart <- ggplot() +
   flow(c(4.86, 5.08), c(5.38, 5.38), col_indoor) +
   box(5.1, 6.88, 3.82, 4.72, col_indoor) +
   heading(5.99, 4.62, "Range of infection risk") +
-  math(5.99, 4.45, "P == 1 - exp(-r*B*C[ss]*tau)", size = 7) +
+  math(5.99, 4.45, "P = 1-\\exp(-rBC_{\\mathrm{ss}}\\tau)", size = 7) +
   math(
     5.99,
     4.16,
-    "R[s] == frac(P*' at lowest ACH', P*' at highest ACH')",
+    "R_s = \\frac{P\\ \\textsf{at lowest ACH}}{P\\ \\textsf{at highest ACH}}",
     size = 6.5
   ) +
   note(
@@ -479,7 +533,7 @@ flowchart <- ggplot() +
   math(
     3.95,
     4.48,
-    "gamma['j,s']*' for each location'",
+    "\\gamma_{j,s}\\ \\textsf{for each location}",
     size = 7.5,
     col = col_indoor
   ) +
@@ -526,21 +580,21 @@ flowchart <- ggplot() +
     colour = "grey30",
     linewidth = 0.5
   ) +
-  math(eq_x["lambda"], eq_y, "lambda['i,j,s'](t)", size = 13) +
-  math(1.47, eq_y, "'='", size = 13) +
-  math(eq_x["beta"], eq_y, "beta[s]", size = 13, col = col_calibration) +
-  math(2.64, eq_y, "'' %*% ''", size = 13) +
-  math(eq_x["gamma"], eq_y, "gamma['j,s']", size = 13, col = col_indoor) +
-  math(3.87, eq_y, "'' %*% ''", size = 13) +
+  math(eq_x["lambda"], eq_y, "\\lambda_{i,j,s}(t)", size = 13) +
+  math(1.47, eq_y, "=", size = 13) +
+  math(eq_x["beta"], eq_y, "\\beta_s", size = 13, col = col_calibration) +
+  math(2.64, eq_y, "\\times", size = 13) +
+  math(eq_x["gamma"], eq_y, "\\gamma_{j,s}", size = 13, col = col_indoor) +
+  math(3.87, eq_y, "\\times", size = 13) +
   math(
     eq_x["prop"],
     eq_y,
-    "frac(I['j,s'](t), N['j,s'])",
+    "\\frac{I_{j,s}(t)}{N_{j,s}}",
     size = 10.5,
     col = col_model
   ) +
-  math(5.42, eq_y, "'' %*% ''", size = 13) +
-  math(eq_x["aqi"], eq_y, "(1 - E['j,s'])", size = 13, col = col_aqi) +
+  math(5.42, eq_y, "\\times", size = 13) +
+  math(eq_x["aqi"], eq_y, "(1-E_{j,s})", size = 13, col = col_aqi) +
   note(eq_x["lambda"], eq_label_y, "Force of infection", size = 6.5) +
   note(
     eq_x["beta"],
@@ -582,14 +636,14 @@ flowchart <- ggplot() +
   box(0.37, 1.43, 1.22, 2.18, col_model) +
   heading(0.9, 2.06, "Exposure") +
   note(0.9, 1.72, "Sum over locations\nvisited, plus\ncommunity", size = 6.5) +
-  math(0.9, 1.38, "lambda[i](t)", size = 7.5) +
+  math(0.9, 1.38, "\\lambda_i(t)", size = 7.5) +
   box(1.63, 2.65, 1.22, 2.18, col_model) +
   heading(2.14, 2.06, "Infection") +
   note(2.14, 1.72, "Each susceptible\nperson, with\nprobability", size = 6.5) +
-  math(2.14, 1.38, "1 - exp(-lambda[i]*Delta*t)", size = 7) +
+  math(2.14, 1.38, "1-\\exp(-\\lambda_i\\Delta t)", size = 7) +
   box(2.85, 3.77, 1.22, 2.18, col_model) +
   heading(3.31, 2.06, "Progression") +
-  math(3.31, 1.77, "S %->% E %->% I %->% R", size = 7) +
+  math(3.31, 1.77, "S \\to E \\to I \\to R", size = 7) +
   note(3.31, 1.44, "Immunity wanes in\nendemic scenarios", size = 6) +
   box(3.97, 4.86, 1.22, 2.18, col_model) +
   heading(4.415, 2.06, "Occupancy") +
@@ -615,8 +669,8 @@ flowchart <- ggplot() +
     size = 6.5
   ) +
   heading(6.05, 1.47, "Allocation") +
-  note(6.68, 1.33, "Random, or targeted to highest", hjust = 1, size = 6.3) +
-  math(6.71, 1.33, "gamma['j,s']", size = 7, col = col_indoor, hjust = 0) +
+  note(6.60, 1.33, "Random, or targeted to highest", hjust = 1, size = 6.3) +
+  math(6.63, 1.33, "\\gamma_{j,s}", size = 7, col = col_indoor, hjust = 0) +
   flow(c(eq_x["aqi"], eq_x["aqi"]), c(2.24, 2.7), col_aqi) +
 
   # ---- F. Outcomes
@@ -664,5 +718,5 @@ ggsave(
   plot = flowchart,
   h = height,
   w = width,
-  dpi = 600
+  dpi = dpi
 )
