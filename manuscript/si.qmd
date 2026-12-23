@@ -42,6 +42,8 @@ editor: source
 here::i_am("manuscript/si.qmd")
 
 source(here::here("R", "performance.R"))
+source(here::here("R", "decay_sensitivity.R"))
+source(here::here("R", "riskiness.R"))
 
 minutes <- function(...) sprintf("%.1f", performance_value(...) / 60)
 seconds <- function(...) sprintf("%.0f", performance_value(...))
@@ -246,6 +248,99 @@ The ratio of these probabilities (upper divided by lower) defined the setting-sp
 Room height, floor area per person, breathing rate, $\pi$ and $r$ scale both probabilities by similar amounts, so they have little effect on $R_s$ except at very low occupancy.
 The riskiness ratios are therefore determined mainly by the ACH range and $k_{\mathrm{D}}$, and additionally by the dwell time for leisure venues.
 For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that places approximately 80% of the probability mass of the truncated lognormal distribution within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail, identified through numerical optimization.
+
+#### Sensitivity to pathogen-specific parameters
+
+The parameters $k_{\mathrm{D}}$ and $r$ are pathogen-specific, but a single value of each was used for both archetypes.
+The infection probability $r$ scales the exponent of $P_i$ equally at every location.
+It therefore cancels from the ratio of the corresponding forces of infection, and very nearly cancels from the ratio of infection probabilities: varying $r$ over three orders of magnitude changes $R_s$ by less than 1%.
+
+The decay rate does not cancel (@fig-decay-sensitivity).
+Decay removes virus at the same rate in every location, so the faster the decay, the less difference ventilation makes to the airborne concentration.
+The value used, $0.64\,\mathrm{h}^{-1}$, is derived from SARS-CoV-2, consistent with a measured aerosol half-life of approximately 1.1 hours [@vandoremalen2020aerosol].
+It lies both within the range reported for SARS-CoV-2 aerosols, $0.24$ to $1.39\,\mathrm{h}^{-1}$ [@smither2020experimental], and within the humidity-dependent range reported for influenza A, roughly $0$ to $2\,\mathrm{h}^{-1}$ [@yang2011dynamics].
+
+```{r}
+#| label: fig-decay-sensitivity
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Setting-specific riskiness ratio $R_s$ as a function of the pathogen decay rate $k_{\mathrm{D}}$.**
+#|   Ratios are computed from the transient airborne concentration evaluated at each setting's dwell time (Section @sec-within).
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout.
+#|   Horizontal bars show reported decay rates for each pathogen, and the shaded band their overlap; the lower bound for influenza A falls below the plotted range.
+knitr::include_graphics(here::here("figures", "decay_sensitivity", "plot.png"))
+```
+
+To assess how the choice of decay rate affects our results, we repeated the epidemic simulations with 40% AQI coverage and 60% efficacy at decay rates of 0.24 and $1.39\,\mathrm{h}^{-1}$ for SARS-CoV-2, and 0.24 and $2\,\mathrm{h}^{-1}$ for influenza A/B.
+For each decay rate, we recalculated $R_s$ and $\sigma_{\log,s}$ for every setting type.
+Where $R_s$ was two or less, which occurred only for households at the higher decay rates, the interval used to select $\sigma_{\log,s}$ is empty and we assumed no variation between locations.
+Because the riskiness distribution has median one, a wider distribution has a higher mean.
+We therefore rescaled each $\beta_s$ to keep the mean transmissibility $\beta_s\mathbb{E}[\gamma_{j,s}]$ at its value in the main analysis, so that differences between decay rates reflect how risk is distributed between locations rather than its average level.
+We ran 50 stochastic replicates of each scenario, using the same random seeds as the main analysis.
+
+Slower decay increased the benefit of targeting (@fig-decay-simulations).
+For influenza A/B, targeted allocation reduced the final epidemic size by a mean of `r decay_sensitivity_value("flu", 0.24, "targeted_riskiness")`% at a decay rate of $0.24\,\mathrm{h}^{-1}$, `r decay_sensitivity_value("flu", 0.64, "targeted_riskiness")`% at $0.64\,\mathrm{h}^{-1}$ and `r decay_sensitivity_value("flu", 2, "targeted_riskiness")`% at $2\,\mathrm{h}^{-1}$, while random allocation reduced it by `r decay_sensitivity_value("flu", 0.24, "random")`%, `r decay_sensitivity_value("flu", 0.64, "random")`% and `r decay_sensitivity_value("flu", 2, "random")`%, respectively.
+Targeted allocation outperformed random allocation on average at every decay rate, although at the highest decay rates the advantage was small enough that random allocation gave a greater reduction in final epidemic size in `r decay_sensitivity_targeted_worse("flu", 2)` of 50 simulations for influenza A/B and `r decay_sensitivity_targeted_worse("sars_cov_2", 1.39)` of 50 for SARS-CoV-2.
+Random allocation had a somewhat greater effect on peak daily incidence for influenza A/B at higher decay rates, with a reduction of `r decay_sensitivity_value("flu", 0.24, "random", "peak_daily_incidence")`% at $0.24\,\mathrm{h}^{-1}$ and `r decay_sensitivity_value("flu", 2, "random", "peak_daily_incidence")`% at $2\,\mathrm{h}^{-1}$, but this was smaller than the corresponding change under targeting, from `r decay_sensitivity_value("flu", 0.24, "targeted_riskiness", "peak_daily_incidence")`% to `r decay_sensitivity_value("flu", 2, "targeted_riskiness", "peak_daily_incidence")`%.
+
+Differences in final epidemic size were smaller for SARS-CoV-2, for which most of the population is infected even with AQIs, so that reductions in transmission have a greater effect on peak incidence than on final size.
+Targeted allocation reduced SARS-CoV-2 peak daily incidence by `r decay_sensitivity_value("sars_cov_2", 0.24, "targeted_riskiness", "peak_daily_incidence")`% at $0.24\,\mathrm{h}^{-1}$ and `r decay_sensitivity_value("sars_cov_2", 1.39, "targeted_riskiness", "peak_daily_incidence")`% at $1.39\,\mathrm{h}^{-1}$, compared with `r decay_sensitivity_value("sars_cov_2", 0.24, "random", "peak_daily_incidence")`% and `r decay_sensitivity_value("sars_cov_2", 1.39, "random", "peak_daily_incidence")`% for random allocation.
+
+```{r}
+#| label: fig-decay-simulations
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Projected impact of AQIs in epidemic scenarios under alternative pathogen decay rates $k_{\mathrm{D}}$.**
+#|   Percentage reduction in final epidemic size (top) and peak daily incidence (bottom) relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
+#|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout, for which results are those of the main analysis.
+knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.png"))
+```
+
+#### Sensitivity to ventilation ranges
+
+We assessed how the range of ACH assumed within each setting type affects our results by simulating narrower and wider ranges, keeping the lower end of each range fixed (Table @tbl-ventilation-sensitivity).
+The ACH range and the decay rate both affect the simulations only through $R_s$, so each decay rate simulated above corresponds to a different ACH range at a decay rate of $0.64\,\mathrm{h}^{-1}$.
+We therefore used the same simulations, and calculated the upper end of the ACH range that gives the same $R_s$: lower decay rates correspond to wider ranges, and higher decay rates to narrower ones.
+
+A wider ventilation range increased the benefit of targeting, and a narrower range reduced it, while the reduction in final epidemic size from random allocation changed little (@fig-ventilation-sensitivity).
+As the range changes in every setting type together, this analysis does not show the effect of changing one setting type alone.
+
+```{r}
+#| label: table-ventilation-sensitivity
+#| eval: true
+#| echo: false
+#| results: asis
+
+knitr::kable(
+  ventilation_sensitivity_table(),
+  format = "pipe",
+  align = "llcccccc"
+)
+```
+
+: Projected impact of AQIs under alternative ventilation ranges.
+  Setting columns give the upper end of the ACH range ($\mathrm{h}^{-1}$), with the riskiness ratio $R_s$ in brackets.
+  Random and targeted columns give the mean reduction in final epidemic size relative to no AQIs, at 40% coverage and 60% efficacy.
+  The assumed range is that used in the main analysis. {#tbl-ventilation-sensitivity tbl-colwidths="[15,12,13,14,13,13,10,10]"}
+
+```{r}
+#| label: fig-ventilation-sensitivity
+#| eval: true
+#| echo: false
+#| out-width: "100%"
+#| fig-cap: >
+#|   **Sensitivity of the projected impact of AQIs to the ventilation range assumed.**
+#|   (A) Range of ACH in each setting type for the narrower, assumed and wider ranges simulated for influenza A/B, labelled with the riskiness ratio $R_s$.
+#|   (B) Percentage reduction in final epidemic size relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
+#|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
+#|   The narrower range differs between archetypes (Table @tbl-ventilation-sensitivity).
+knitr::include_graphics(here::here("figures", "decay_sensitivity", "ventilation.png"))
+```
 
 ## Intervention model {#sec-intervention}
 
