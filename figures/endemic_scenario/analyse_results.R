@@ -81,6 +81,8 @@ reductions_summary <- reductions |>
     mean_prevalence_reduction = mean(prevalence_reduction, na.rm = TRUE),
     low_prev = quantile(prevalence_reduction, 0.05, na.rm = TRUE),
     hi_prev = quantile(prevalence_reduction, 0.95, na.rm = TRUE),
+    low_prevalence_post = quantile(mean_prevalence_post, 0.05, na.rm = TRUE),
+    hi_prevalence_post = quantile(mean_prevalence_post, 0.95, na.rm = TRUE),
     .groups = "drop"
   )
 
@@ -112,7 +114,7 @@ target_efficacies <- c(0.4, 0.6, 0.8)
 target_vals <- c(0.2, 0.4, 0.6, 0.8, 1.0)
 
 # Panel A & B (SC2 lines)
-plot_data_a <- reductions_summary |>
+plot_data_a <- results_summary |>
   filter(
     efficacy %in% target_efficacies,
     archetype == "sars_cov_2",
@@ -151,26 +153,11 @@ panelA <- ggplot(
     colour = "Efficacy"
   )
 
-post_active_sc2 <- metrics |>
-  filter(
-    window == "post",
-    archetype == "sars_cov_2",
-    efficacy %in% target_efficacies,
-    coverage %in% target_coverage_intervals
-  ) |>
-  group_by(archetype, coverage, efficacy) |>
-  summarise(
-    mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = quantile(mean_prevalence, 0.05, na.rm = TRUE),
-    hi = quantile(mean_prevalence, 0.95, na.rm = TRUE),
-    .groups = "drop"
-  )
-
 panelB <- ggplot(
-  post_active_sc2,
+  plot_data_a,
   aes(
     x = coverage,
-    y = mean_active_infected,
+    y = mean_prevalence_post,
     color = factor(
       efficacy,
       levels = target_efficacies,
@@ -185,7 +172,7 @@ panelB <- ggplot(
     limits = c(0, NA)
   ) +
   geom_pointrange(
-    aes(ymin = low, ymax = hi),
+    aes(ymin = low_prevalence_post, ymax = hi_prevalence_post),
     size = 0.4,
     linewidth = 0.3
   ) +
@@ -199,7 +186,7 @@ panelB <- ggplot(
   )
 
 # Panel C (SC2 heatmap)
-heat_data_c <- reductions_summary |>
+heat_data_c <- results_summary |>
   filter(
     coverage %in% target_vals,
     efficacy %in% target_vals,
@@ -240,7 +227,7 @@ panelC <- ggplot(
   )
 
 # Panel D & E (flu lines)
-plot_data_d <- reductions_summary |>
+plot_data_d <- results_summary |>
   filter(
     efficacy %in% target_efficacies,
     archetype == "flu",
@@ -279,26 +266,11 @@ panelD <- ggplot(
     colour = "Efficacy"
   )
 
-post_active_flu <- metrics |>
-  filter(
-    window == "post",
-    archetype == "flu",
-    efficacy %in% target_efficacies,
-    coverage %in% target_coverage_intervals
-  ) |>
-  group_by(archetype, coverage, efficacy) |>
-  summarise(
-    mean_active_infected = mean(mean_prevalence, na.rm = TRUE),
-    low = quantile(mean_prevalence, 0.05, na.rm = TRUE),
-    hi = quantile(mean_prevalence, 0.95, na.rm = TRUE),
-    .groups = "drop"
-  )
-
 panelE <- ggplot(
-  post_active_flu,
+  plot_data_d,
   aes(
     x = coverage,
-    y = mean_active_infected,
+    y = mean_prevalence_post,
     color = factor(
       efficacy,
       levels = target_efficacies,
@@ -313,7 +285,7 @@ panelE <- ggplot(
     limits = c(0, 1.5)
   ) +
   geom_pointrange(
-    aes(ymin = low, ymax = hi),
+    aes(ymin = low_prevalence_post, ymax = hi_prevalence_post),
     size = 0.4,
     linewidth = 0.3
   ) +
@@ -327,7 +299,7 @@ panelE <- ggplot(
   )
 
 # Panel F (flu heatmap)
-heat_data_f <- reductions_summary |>
+heat_data_f <- results_summary |>
   filter(
     coverage %in% target_vals,
     efficacy %in% target_vals,
