@@ -2,7 +2,6 @@ source(here::here("packages.R"))
 
 source(here::here("figures", "epidemic_scenario", "version.R"))
 
-
 parameter_lists <- readRDS(file.path(
   data_dir,
   paste0("figure_4_parameter_lists-", version, ".rds")
