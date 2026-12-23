@@ -639,7 +639,8 @@ final_figure <- wrap_plots(
   ncol = 1,
   heights = c(0.7, 2, 2)
 ) +
-  plot_annotation(tag_levels = "A")
+  plot_annotation(tag_levels = "A") &
+  theme(plot.margin = margin(1, 1, 1, 1))
 
 ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
