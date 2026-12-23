@@ -284,10 +284,13 @@ peak_incidence_covid_heatmap <- heatmap_plot_metric(
     limits = c(0, 1)
   )
 
+# Show the shared efficacy legend between the two line plots for each pathogen.
 row1 <- final_size_covid_pointrange + final_size_covid_heatmap
-row2 <- peak_incidence_covid_pointrange + peak_incidence_covid_heatmap
+row2 <- (peak_incidence_covid_pointrange + guides(colour = "none")) +
+  peak_incidence_covid_heatmap
 row3 <- final_size_flu_pointrange + final_size_flu_heatmap
-row4 <- peak_incidence_flu_pointrange + peak_incidence_flu_heatmap
+row4 <- (peak_incidence_flu_pointrange + guides(colour = "none")) +
+  peak_incidence_flu_heatmap
 
 plot <- row1 /
   row2 /
