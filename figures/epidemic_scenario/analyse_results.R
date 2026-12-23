@@ -101,16 +101,16 @@ update_labels <- function(df) {
         coverage_type == "targeted_riskiness" ~ "Targeted",
       ),
       metric_label = case_when(
-        metric == "epidemic_final_size" ~ "Final % of\npopulation infected",
+        metric == "epidemic_final_size" ~ "Final epidemic\nsize",
         metric == "time_to_peak_infections" ~ "Time to peak infections",
         metric == "peak_daily_incidence" ~
           "Peak daily incidence\nper 1,000 population"
       ),
       metric_reduction_label = case_when(
         metric == "epidemic_final_size" ~
-          "Final size\nreduction (%)",
+          "Final size\nreduction",
         metric == "peak_daily_incidence" ~
-          "Peak incidence\nreduction (%)",
+          "Peak incidence\nreduction",
         TRUE ~ metric_label
       ),
       archetype_label = case_when(
@@ -162,22 +162,20 @@ pointrange_plot_metric <- function(metric, archetype) {
         ymin = q05_value,
         ymax = q95_value
       ),
-      position = position_dodge(width = 0.1),
+      size = 0.4,
+      linewidth = 0.3,
+      position = position_dodge(width = 0.1)
     ) +
     ggh4x::facet_nested(
       . ~ coverage_type
     ) +
+    scale_x_discrete(breaks = c("0%", "20%", "60%", "100%")) +
     labs(
       x = "Coverage",
       col = "Efficacy",
       y = df$metric_label[1]
     ) +
-    theme_minimal() +
-    theme(
-      axis.title = element_text(size = 10),
-      axis.text = element_text(size = 8),
-      legend.position = "left"
-    )
+    theme_results()
 }
 
 heatmap_plot_metric <- function(metric, archetype) {
@@ -194,40 +192,36 @@ heatmap_plot_metric <- function(metric, archetype) {
     ggh4x::facet_nested(
       . ~ coverage_type
     ) +
+    scale_x_discrete(breaks = c("0%", "20%", "60%", "100%")) +
     labs(
       x = "Coverage",
       y = "Efficacy",
       fill = df$metric_reduction_label[1]
     ) +
-    theme_minimal() +
+    theme_results() +
     theme(
-      axis.title = element_text(size = 10),
-      axis.text = element_text(size = 8),
-      legend.position = "right",
-      panel.grid.minor = element_blank(),
-      panel.grid.major = element_blank()
+      panel.grid = element_blank(),
+      legend.key.width = unit(13, "pt"),
+      legend.key.height = unit(6, "pt"),
+      legend.margin = margin(0, 0, 0, 0),
+      legend.title = element_text(margin = margin(r = 10))
     )
 }
 
 # N.B.: Time to peak is questionable as metric: include in appendix?
-
-covid_col1 <- c("#5083DB", "#395D9C", "#253B65")
-covid_col2 <- c("#83d8b4", "#3BB585", "#1d5d43")
-flu_col1 <- c("#CD86EA", "#651983", "#3F1052")
-flu_col2 <- c("#E68996", "#D93052", "#9D374C")
 
 final_size_flu_pointrange <- pointrange_plot_metric(
   "epidemic_final_size",
   "Influenza"
 ) +
   scale_y_continuous(labels = scales::percent) +
-  scale_colour_manual(values = flu_col1)
+  scale_colour_manual(values = efficacy_colours$flu)
 
 peak_incidence_flu_pointrange <- pointrange_plot_metric(
   "peak_daily_incidence",
   "Influenza"
 ) +
-  scale_colour_manual(values = flu_col2)
+  scale_colour_manual(values = efficacy_colours$flu)
 
 final_size_flu_heatmap <- heatmap_plot_metric(
   "epidemic_final_size",
@@ -237,6 +231,7 @@ final_size_flu_heatmap <- heatmap_plot_metric(
     option = "magma",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
@@ -248,6 +243,7 @@ peak_incidence_flu_heatmap <- heatmap_plot_metric(
     option = "magma",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
@@ -256,13 +252,13 @@ final_size_covid_pointrange <- pointrange_plot_metric(
   "SARS-CoV-2"
 ) +
   scale_y_continuous(labels = scales::percent) +
-  scale_colour_manual(values = covid_col1)
+  scale_colour_manual(values = efficacy_colours$sars_cov_2)
 
 peak_incidence_covid_pointrange <- pointrange_plot_metric(
   "peak_daily_incidence",
   "SARS-CoV-2"
 ) +
-  scale_colour_manual(values = covid_col2)
+  scale_colour_manual(values = efficacy_colours$sars_cov_2)
 
 final_size_covid_heatmap <- heatmap_plot_metric(
   "epidemic_final_size",
@@ -272,6 +268,7 @@ final_size_covid_heatmap <- heatmap_plot_metric(
     option = "mako",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
@@ -283,26 +280,29 @@ peak_incidence_covid_heatmap <- heatmap_plot_metric(
     option = "mako",
     labels = scales::percent,
     direction = -1,
+    breaks = c(0, 0.5, 1),
     limits = c(0, 1)
   )
 
+# Show the shared efficacy legend between the two line plots for each pathogen.
 row1 <- final_size_covid_pointrange + final_size_covid_heatmap
-row2 <- peak_incidence_covid_pointrange + peak_incidence_covid_heatmap
+row2 <- (peak_incidence_covid_pointrange + guides(colour = "none")) +
+  peak_incidence_covid_heatmap
 row3 <- final_size_flu_pointrange + final_size_flu_heatmap
-row4 <- peak_incidence_flu_pointrange + peak_incidence_flu_heatmap
+row4 <- (peak_incidence_flu_pointrange + guides(colour = "none")) +
+  peak_incidence_flu_heatmap
 
 plot <- row1 /
   row2 /
   row3 /
   row4 +
-  plot_annotation(tag_levels = "A") &
-  theme(plot.margin = margin(2, 2, 2, 2, unit = "pt"))
+  plot_annotation(tag_levels = "A")
 
 ggsave(
   filename = here::here("figures", "epidemic_scenario", "plot.png"),
   plot = plot,
-  width = 10,
-  height = 10,
+  width = 6.5,
+  height = 8,
   units = "in",
   dpi = 600
 )

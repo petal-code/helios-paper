@@ -1,5 +1,12 @@
 source(here::here("packages.R"))
 
+# Shared presentation settings
+figure_theme <- theme_results() +
+  theme(
+    panel.grid.minor = element_blank(),
+    panel.grid.major.x = element_blank()
+  )
+
 # Panel A: random vs targeting
 
 # Parameters to generate location riskiness across setting types
@@ -93,8 +100,8 @@ p_targ <- set_uvc(
 )
 
 df <- bind_rows(
-  extract_df(p_rand, variables, "Random Targeting of AQI"),
-  extract_df(p_targ, variables, "Targeting AQI Based on Riskiness")
+  extract_df(p_rand, variables, "Random allocation"),
+  extract_df(p_targ, variables, "Risk-based allocation")
 ) |>
   arrange(desc(riskiness)) |>
   mutate(rank = row_number(), installed = ifelse(uvc == 1, "Yes", "No"))
@@ -105,22 +112,24 @@ panel_a <- ggplot(
 ) +
   geom_bar(stat = "identity") +
   facet_wrap(~type) +
+  scale_x_continuous(expand = expansion(mult = c(0.05, 0.09))) +
+  scale_y_continuous(breaks = 0:2) +
   scale_colour_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
-  scale_fill_manual(values = c("No" = "grey80", "Yes" = "#03113E")) +
-  labs(
-    x = "Rank Order of Riskiness of Locations",
-    y = "Relative riskiness",
-    fill = "AQI Installed?",
-    colour = "AQI Installed?"
+  scale_fill_manual(values = c("No" = "grey50", "Yes" = "#03113E")) +
+  guides(
+    colour = "none",
+    fill = guide_legend(override.aes = list(colour = NA))
   ) +
-  theme_minimal(base_size = 12) +
+  labs(
+    x = "Location rank by riskiness",
+    y = "Relative riskiness",
+    fill = "AQI installed",
+    colour = "AQI installed"
+  ) +
+  figure_theme +
   theme(
-    panel.grid.major = element_blank(),
-    panel.grid.minor = element_blank(),
-    axis.line = element_line(colour = "black", linewidth = 0.3),
-    axis.text = element_text(size = 11.5),
-    strip.text = element_text(size = 13, face = "bold"),
-    legend.position = "bottom"
+    legend.position = "top",
+    legend.margin = margin(0, 0, 0, 0)
   )
 panel_a
 
@@ -301,7 +310,7 @@ panel_b_summary <- reductions |>
     fill_key = ifelse(
       coverage_type == "random",
       "random",
-      paste0("targeted_", efficacy)
+      scales::percent(efficacy, accuracy = 1)
     )
   )
 
@@ -321,41 +330,27 @@ panel_b <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = hi),
     position = dodge,
-    width = 0.15,
+    width = 0.12,
     color = "black",
-    linewidth = 0.6
+    linewidth = 0.3
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
-    values = c(
-      "random" = "grey70",
-      "targeted_0.4" = "#839bd8", # Light blue
-      "targeted_0.6" = "#3b5fba", # Medium blue
-      "targeted_0.8" = "#1d2f5d" # Dark blue
-    ),
-    breaks = c("random", "targeted_0.4", "targeted_0.6", "targeted_0.8"),
-    labels = c(
-      "Random",
-      "Targeted (40%)",
-      "Targeted (60%)",
-      "Targeted (80%)"
-    )
+    values = c(random = "grey70", efficacy_colours$sars_cov_2),
+    breaks = "random",
+    labels = "Random allocation"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(
+    breaks = seq(0, 1, 0.2),
+    labels = scales::percent_format(accuracy = 1)
+  ) +
   labs(
-    x = "AQI Coverage",
-    y = "% Reduction (vs baseline)",
-    fill = "Deployment Type"
+    x = "Coverage",
+    y = "Annual incidence reduction",
+    fill = NULL
   ) +
-  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold", size = 13)
-  )
+  guides(fill = guide_legend(order = 1)) +
+  figure_theme
 
 
 panel_b
@@ -378,47 +373,36 @@ panel_c_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 dodge <- position_dodge(width = 0.8)
 
 panel_c <- ggplot(
   panel_c_summary,
-  aes(x = factor(coverage_label), y = mean_rel_impact, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_rel_impact, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
-    labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    values = efficacy_colours$sars_cov_2,
+    name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(
     breaks = seq(0, 0.8, 0.2),
     labels = scales::percent_format(accuracy = 1)
   ) +
   labs(
-    x = "AQI Coverage",
-    y = "Relative Extra Impact",
+    x = "Coverage",
+    y = "Relative increase\nin impact",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    axis.text = element_text(size = 11.5),
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_c
 
@@ -440,42 +424,31 @@ panel_d_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 panel_d <- ggplot(
   panel_d_summary,
-  aes(x = factor(coverage_label), y = mean_diff, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_diff, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#839bd8", "0.6" = "#3b5fba", "0.8" = "#1d2f5d"),
-    labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    values = efficacy_colours$sars_cov_2,
+    name = "Targeted allocation by efficacy"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
   labs(
-    x = "AQI Coverage",
-    y = "Absolute Difference \n in % Reduction",
+    x = "Coverage",
+    y = "Absolute difference\n(percentage points)",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    axis.text = element_text(size = 11.5),
-    legend.position = "bottom",
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_d
 
@@ -503,7 +476,7 @@ panel_e_summary <- reductions |>
     fill_key = ifelse(
       coverage_type == "random",
       "random",
-      paste0("targeted_", efficacy)
+      scales::percent(efficacy, accuracy = 1)
     )
   )
 
@@ -523,41 +496,27 @@ panel_e <- ggplot(
   geom_errorbar(
     aes(ymin = low, ymax = hi),
     position = dodge,
-    width = 0.15,
+    width = 0.12,
     color = "black",
-    linewidth = 0.6
+    linewidth = 0.3
   ) +
   facet_wrap(~efficacy_label, ncol = 1) +
   scale_fill_manual(
-    values = c(
-      "random" = "grey70",
-      "targeted_0.4" = "#dc6a8b", # Light pink
-      "targeted_0.6" = "#c62f5a", # Medium pink
-      "targeted_0.8" = "#63172d" # Dark pink
-    ),
-    breaks = c("random", "targeted_0.4", "targeted_0.6", "targeted_0.8"),
-    labels = c(
-      "Random",
-      "Targeted (40%)",
-      "Targeted (60%)",
-      "Targeted (80%)"
-    )
+    values = c(random = "grey70", efficacy_colours$flu),
+    breaks = "random",
+    labels = "Random allocation"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(
+    breaks = seq(0, 1, 0.25),
+    labels = scales::percent_format(accuracy = 1)
+  ) +
   labs(
-    x = "AQI Coverage",
-    y = "% Reduction (vs baseline)",
-    fill = "Deployment Type"
+    x = "Coverage",
+    y = "Annual incidence reduction",
+    fill = NULL
   ) +
-  guides(fill = guide_legend(nrow = 2, byrow = TRUE)) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold", size = 13)
-  )
+  guides(fill = guide_legend(order = 1)) +
+  figure_theme
 
 
 panel_e
@@ -578,47 +537,36 @@ panel_f_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 dodge <- position_dodge(width = 0.8)
 
 panel_f <- ggplot(
   panel_f_summary,
-  aes(x = factor(coverage_label), y = mean_rel_impact, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_rel_impact, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
-    labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    values = efficacy_colours$flu,
+    name = "Targeted allocation by efficacy"
   ) +
   scale_y_continuous(
     breaks = seq(0, 0.8, 0.2),
     labels = scales::percent_format(accuracy = 1)
   ) +
   labs(
-    x = "AQI Coverage",
-    y = "Relative Extra Impact",
+    x = "Coverage",
+    y = "Relative increase\nin impact",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_f
 
@@ -638,112 +586,66 @@ panel_g_summary <- reductions_paired |>
   ) |>
   mutate(
     coverage_label = scales::percent(coverage, accuracy = 1),
-    efficacy_label = paste0(
-      scales::percent(efficacy, accuracy = 1),
-      " Efficacy"
-    )
+    efficacy_label = scales::percent(efficacy, accuracy = 1)
   )
 
 panel_g <- ggplot(
   panel_g_summary,
-  aes(x = factor(coverage_label), y = mean_diff, fill = factor(efficacy))
+  aes(x = factor(coverage_label), y = mean_diff, fill = efficacy_label)
 ) +
   geom_col(position = dodge, width = 0.8) +
   geom_errorbar(
     aes(ymin = low, ymax = high),
     position = dodge,
-    width = 0.25,
+    width = 0.18,
     color = "black",
-    linewidth = 0.8
+    linewidth = 0.3
   ) +
   scale_fill_manual(
-    values = c("0.4" = "#dc6a8b", "0.6" = "#C62f5a", "0.8" = "#63172d"),
-    labels = c("40%", "60%", "80%"),
-    name = "Efficacy"
+    values = efficacy_colours$flu,
+    name = "Targeted allocation by efficacy"
   ) +
-  scale_y_continuous(labels = scales::percent_format(accuracy = 1)) +
+  scale_y_continuous(labels = scales::label_number(scale = 100, accuracy = 1)) +
   labs(
-    x = "AQI Coverage",
-    y = "Absolute Difference \n in % Reduction",
+    x = "Coverage",
+    y = "Absolute difference\n(percentage points)",
   ) +
-  theme_minimal(base_size = 13) +
-  theme(
-    legend.position = "bottom",
-    axis.text = element_text(size = 11.5),
-    panel.grid.minor = element_blank(),
-    panel.grid.major.x = element_blank(),
-    strip.text = element_text(face = "bold")
-  )
+  figure_theme
 
 panel_g
 
+# Share the allocation and efficacy key across each pathogen's three panels.
+pathogen_row <- function(reduction, relative, absolute) {
+  wrap_plots(
+    reduction,
+    relative + guides(fill = "none"),
+    absolute,
+    design = "
+      AB
+      AC
+    ",
+    guides = "collect"
+  ) &
+    theme(
+      legend.position = "bottom",
+      legend.box = "horizontal"
+    )
+}
 
-# Extra space at the top of each labelled panel, so the panel letter does not overlap the y-axis
-# title:
-tag_space <- theme(plot.margin = margin(t = 22, r = 5.5, b = 5.5, l = 5.5))
-
-# SC2 plot
-right_col <- plot_grid(
-  panel_c + tag_space,
-  panel_d + tag_space,
-  ncol = 1,
-  labels = c("C", "D"),
-  label_size = 14,
-  align = "v",
-  rel_heights = c(1, 1)
-)
-
-combined_sc2_plot <- plot_grid(
-  panel_b + tag_space,
-  right_col,
-  ncol = 2,
-  labels = c("B", ""),
-  label_size = 14,
-  rel_widths = c(1, 1)
-)
-
-combined_sc2_plot
-
-# Flu plot
-right_col <- plot_grid(
-  panel_f + tag_space,
-  panel_g + tag_space,
-  ncol = 1,
-  labels = c("F", "G"),
-  label_size = 14,
-  align = "v",
-  rel_heights = c(1, 1)
-)
-
-combined_flu_plot <- plot_grid(
-  panel_e + tag_space,
-  right_col,
-  ncol = 2,
-  labels = c("E", ""),
-  label_size = 14,
-  rel_widths = c(1, 1)
-)
-
-
-combined_flu_plot
-
-final_figure <- plot_grid(
+final_figure <- wrap_plots(
   panel_a,
-  combined_sc2_plot,
-  combined_flu_plot,
+  pathogen_row(panel_b, panel_c, panel_d),
+  pathogen_row(panel_e, panel_f, panel_g),
   ncol = 1,
-  nrow = 3,
-  rel_heights = c(1, 2.5, 2.5),
-  labels = c("A", "")
-)
-
-final_figure
+  heights = c(0.7, 2, 2)
+) +
+  plot_annotation(tag_levels = "A")
 
 ggsave(
   filename = here::here("figures", "endemic_targeting", "plot.png"),
   plot = final_figure,
-  width = 12,
-  height = 16,
+  width = 6.5,
+  height = 8,
   units = "in",
   dpi = 600
 )
