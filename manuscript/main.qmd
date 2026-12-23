@@ -21,6 +21,8 @@ format:
     linestretch: 1.9
     include-in-header:
       text: |
+        \usepackage{caption}
+        \captionsetup[figure]{font=footnotesize}
         \usepackage[mathlines]{lineno}
         \AtBeginDocument{\linenumbers}
   html:
@@ -495,15 +497,11 @@ knitr::include_graphics(here::here("figures", "endemic_scenario", "plot.png"))
 #| out-width: "100%"
 #| fig-cap: >
 #|   **Comparison of the projected impact under random and risk-based AQI installation and deployment strategies.
-#|   (A)** Schematic contrasting random selection of locations with risk-based targeting at a target coverage of 50% of eligible non-household floor area; grey bars indicate locations without AQIs, dark blue bars indicate locations with AQIs installed.
+#|   (A)** Schematic contrasting random selection of locations with risk-based targeting at 50% coverage; grey and dark blue bars indicate locations without and with AQIs, respectively.
 #|   **(B)** Percentage reduction in annual incidence (y-axis) across increasing coverage (x-axis) for random (grey) versus targeted (blue) implementation for the SARS-CoV-2 archetype, under alternative assumptions about AQI efficacy.
 #|   Bars show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
-#|   Relative and absolute differences between targeted and random deployment were calculated using matched simulation pairs.
-#|   **(C)** Relative added impact of targeted versus random deployment.
-#|   **(D)** Absolute difference in percentage reduction between targeted and random strategies.
-#|   **(E)** As for (B) but for the influenza A/B archetype, with targeted implementation shown in red.
-#|   **(F)** As for (C) but for influenza A/B archetype.
-#|   **(G)** As for (D) but for influenza A/B archetype.
+#|   **(C)** Relative added impact and **(D)** absolute difference in percentage reduction between targeted and random deployment, calculated using matched simulation pairs.
+#|   **(E–G)** As for **(B–D)** but for the influenza A/B archetype, with targeted implementation shown in red.
 #|   Coverage denotes the target proportion of non-household floor area receiving AQIs.
 knitr::include_graphics(here::here("figures", "endemic_targeting", "plot.png"))
 ```
@@ -521,10 +519,7 @@ knitr::include_graphics(here::here("figures", "endemic_targeting", "plot.png"))
 #|   **(B)** Heatmap of percentage reduction in final epidemic size for the SARS-CoV-2 archetype, providing sensitivity analysis across a wider range of values.
 #|   **(C)** As for **(A)**, but for the peak incidence measured in terms of daily infections per 1,000 population.
 #|   **(D)** As for **(B)**, but for the percentage reduction in peak incidence.
-#|   **(E)** Final epidemic size for the influenza A/B archetype.
-#|   **(F)** Heatmap of percentage reduction in final epidemic size for the influenza A/B archetype.
-#|   **(G)** As for **(E)**, but for the peak incidence.
-#|   **(H)** As for **(F)**, but for the percentage reduction in peak incidence.
+#|   **(E–H)** As for **(A–D)** but for the influenza A/B archetype.
 #|   Coverage denotes the target proportion of combined school, workplace and leisure floor area receiving AQIs; households are excluded.
 knitr::include_graphics(here::here("figures", "epidemic_scenario", "plot.png"))
 ```
