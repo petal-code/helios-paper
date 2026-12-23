@@ -30,7 +30,10 @@ format:
 execute:
   eval: false
   enabled: true
-editor: source
+editor:
+  mode: source
+  markdown:
+    wrap: sentence
 ---
 
 ```{r}
@@ -229,9 +232,10 @@ A corollary of these studies is that a sizeable fraction of respiratory virus tr
 Indeed, evidence from population-level modelling of transmission rates across multiple European countries has demonstrated the role specifically of non-household settings in sustaining population-level spread; showing that closures of non-essential businesses and schools were associated with approximately 35% and 7% reductions in the reproduction number of COVID-19, respectively [@sharma2021understanding].
 Relatedly, prior work has shown that closure of schools over holiday periods in France led to significant reductions in influenza incidence [@cauchemez2008estimating], whilst recent work examining smart thermometer data from US households has suggested as much as 70% of household viral transmission might be initiated by children infected outside of the household [@tseng2023smart].
 
-Much of this transmission is thought to occur via inhalation of aerosolised virus transmitted over relatively long distances, rather than short distance transmission via direct exposure to droplets produced during symptoms such as sneezing and coughing.
+Respiratory viruses can spread through inhalation of aerosolised virus, which can accumulate in indoor air and be transmitted over relatively long distances, as well as at short range, including through direct exposure to droplets produced during symptoms such as sneezing and coughing [@wang2021airborne].
 Previous work has demonstrated the viability of exhaled SARS-CoV-2 aerosols for transmission [@alsved2023infectivity], as well as empirical evidence from COVID-19 superspreading events during the pandemic (e.g. the Skagit Valley choir superspreading event [@hamner2020high; @miller2021transmission]) and mathematical modelling of closed populations on the Diamond Princess [@azimi2021mechanistic] have all highlighted the significance of aerosolised SARS-CoV-2 transmission.
 Similar results for influenza have confirmed the presence of infectious virus in the exhaled breath of infected individuals [@yan2018infectious], and have suggested that as much as 50% of all transmission events may be attributable to aerosolised virus [@cowling2013aerosol].
+However, the relative contributions of long- and short-range transmission are not well established for many respiratory viruses, and may vary between settings [@wang2021airborne; @henriques2025an].
 
 Indoor transmission is driven, in part, by crowding and inadequate ventilation in the spaces where people spend most of their time.
 These conditions increase the risk of respiratory virus transmission.
@@ -288,7 +292,7 @@ Our model projections suggest that improving indoor air quality could bring subs
 #|   School and workplace sizes are shown on logarithmic scales.
 #|   **(D, F, H, J)** Truncated lognormal probability densities of the location-specific riskiness multipliers for the corresponding settings, using the setting-specific simulation parameters (see Supplementary Information).
 #|   Dashed lines mark the median multiplier of one, and each density integrates to one over its setting-specific truncation bounds.
-knitr::include_graphics(here::here("figures", "model_schematic", "plot.png"))
+knitr::include_graphics(here::here("figures", "population_and_riskiness", "plot.png"))
 ```
 
 # Methods
@@ -322,8 +326,9 @@ We do not explicitly represent the duration or sequence of individuals’ visits
 To quantify between-location “riskiness”, we use empirically documented variation in ventilation rates across locations belonging to the same setting type, and integrate these with an explicit model of within-room airborne virus concentration and a Wells–Riley dose–response model.
 This connects observed variation in ventilation to differences in transmission risk between locations, allowing us to assess how this heterogeneity affects population transmission and the benefits of targeting higher-risk locations.
 We represent interventions as assumed proportional reductions in location-specific force of infection to compare efficacy, coverage, and allocation strategies; the efficacy achievable with specific ventilation, filtration, or disinfection must be established separately.
+A flowchart in the Supplementary Information summarises the framework, showing which aspects of transmission are set using epidemiological estimates, which are informed by the indoor-air model, and how these are combined in the individual-based simulation.
 This framework (described in further detail below) is implemented in R as an open-source package [@helios], built using the *individual* R package; package documentation, vignettes, and source code are publicly available.
-Further model details are provided below, but see [https://mrc-ide.github.io/helios/](https://mrc-ide.github.io/helios/) for full details.
+Further model details are provided below and in the Supplementary Information, and package documentation is available at [https://petal-code.github.io/helios/](https://petal-code.github.io/helios/).
 A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took approximately `r format_result(performance_value("total_seconds_median", years = 40) / 60)` minutes on a single core of a 2.3 GHz Intel Xeon processor (see Supplementary Information for further information).
 
 ## Transmission dynamics and calculation of individual force of infection
@@ -382,6 +387,7 @@ Holding the other exposure parameters fixed, the lower and upper ends of the ACH
 The ratio of these probabilities (upper divided by lower) defined a setting-specific riskiness ratio $R_s$.
 This ratio determined the bounds $[R_s^{-1/2}, R_s^{1/2}]$ of a median-one truncated lognormal distribution, with setting-specific log-standard deviation $\sigma_{\log,s}$ selected numerically to place approximately 80% of the distribution within $[(R_s/2)^{-1/2}, (R_s/2)^{1/2}]$ and 10% in each tail (see Supplementary Information).
 Each location was assigned a fixed multiplier $\gamma_{j,s}$ drawn from this distribution, with changes in infection risk during the simulation driven by infectious occupancy through $I_{j,s}(t)/N_{j,s}$ rather than recalculated airborne concentrations or Wells–Riley probabilities.
+The Wells–Riley infection probability $P_i(\tau)$ therefore affects the force of infection only through $\gamma_{j,s}$.
 
 ## Modelling the impact of air quality interventions
 
@@ -391,12 +397,15 @@ Given substantial heterogeneity between different AQIs in terms of changes to eA
 $${\lambda }_{i,j,s}^{\mathrm{AQI}}\left({t}\right)=\left({1-{E}_{j,s}}\right)\times {\lambda }_{i,j,s}\left({t}\right),$$
 
 where ${E}_{j,s}$ is defined as a proportional reduction in the force of infection, rather than in ventilation rate, clean air delivery or airborne pathogen concentration.
+We therefore model AQIs as acting directly on the force of infection, without changing the Wells–Riley infection probability $P_i(\tau)$ or the multipliers $\gamma_{j,s}$, which are set before the simulation starts.
 If AQIs affect only long-range airborne transmission, efficacy can be expressed as $E_{j,s} = f \times e$, where $f$ is the proportion of transmission occurring via this route and $e$ is the proportion of such transmission prevented by the intervention (see Supplementary Information for further details).
 
 With this formulation, we then carried out a suite of sensitivity analyses varying AQI efficacy, coverage level (i.e. the target proportion of combined eligible non-household floor area receiving AQI installation), and allocation strategy (randomly distributed across locations vs. targeted to highest-risk eligible locations).
 AQIs were eligible for installation in schools, workplaces, and leisure venues; households and background community transmission were excluded.
 Under targeted allocation, eligible locations were ranked by their location-specific riskiness multiplier $\gamma_{j,s}$, with AQIs installed in descending order until the cumulative covered floor area met or exceeded the coverage target.
 We define highest-risk locations as those with the largest $\gamma_{j,s}$ values across these three setting types.
+Targeted allocation is therefore an idealised scenario, in which the riskiness of every eligible location is known and can be used to decide where AQIs are installed.
+In practice, the highest-risk locations would have to be identified using imperfect proxies, such as ventilation or CO$_2$ measurements, which would reduce the gains from targeting.
 
 ## Disease and AQI scenario modelling
 
@@ -424,12 +433,15 @@ Active infection prevalence declined by `r format_result(endemic_value("sars_cov
 Increasing coverage or efficacy both led to larger reductions in infection incidence (@fig-endemic, panels C and F).
 At 60% coverage and the same efficacy, annualized incidence fell by `r endemic_result("sars_cov_2", 0.8, 0.6)` and `r endemic_result("flu", 0.8, 0.6)` for the SARS-CoV-2 and influenza A/B archetypes, respectively.
 Similarly, fixing coverage at 20%, reductions in annualized incidence were `r format_result(endemic_value("sars_cov_2", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("sars_cov_2", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("sars_cov_2", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the SARS-CoV-2 archetype at 40%, 60% and 80% assumed efficacy, respectively, and `r format_result(endemic_value("flu", 0.4, 0.2, "mean_incidence_reduction"), scale = 100)`%, `r format_result(endemic_value("flu", 0.6, 0.2, "mean_incidence_reduction"), scale = 100)`% and `r format_result(endemic_value("flu", 0.8, 0.2, "mean_incidence_reduction"), scale = 100)`% for the influenza A/B archetype.
+If AQIs affect only long-range airborne transmission, these efficacies can also be interpreted as the product of the proportion of transmission that is long-range and the proportion of long-range transmission that AQIs prevent (see Methods).
+For example, with AQIs that prevent 80% of long-range transmission, at 40% coverage, annualized incidence fell by `r endemic_result("flu", 0.4, 0.4)` for the influenza A/B archetype and `r endemic_result("sars_cov_2", 0.4, 0.4)` for the SARS-CoV-2 archetype if half of transmission is long-range, compared with `r endemic_result("flu", 0.8, 0.4)` and `r endemic_result("sars_cov_2", 0.8, 0.4)`, respectively, if all of it is (see Supplementary Information).
 
 **Projected AQI impact is larger for the influenza A/B archetype than for the SARS-CoV-2 archetype.**
 Across all intervention scenarios explored, AQI installation produced greater proportional reductions in disease for the influenza A/B archetype than for the SARS-CoV-2 archetype (@fig-endemic).
 Across equivalent coverage and efficacy levels ranging from 40% to 80%, reductions in annualized disease incidence for the influenza A/B archetype were `r format_result(endemic_ratio_range("mean_incidence_reduction")$low, scale = 1)`–`r format_result(endemic_ratio_range("mean_incidence_reduction")$high, scale = 1)`$\times$ higher than those observed for the SARS-CoV-2 archetype.
 Similarly, reductions in active infection prevalence were approximately `r format_result(endemic_ratio_range("mean_prevalence_reduction")$low, scale = 1)`–`r format_result(endemic_ratio_range("mean_prevalence_reduction")$high, scale = 1)`$\times$ higher for the influenza A/B archetype than for the SARS-CoV-2 archetype across the same range of coverage and efficacy.
-These differences reflect the higher sensitivity of pathogens with lower $R_0$ and shorter generation times to reductions in per-contact transmission risk, suggesting that AQI installation would have particularly strong effects on the endemic influenza A/B archetype.
+This difference is consistent with the lower $R_0$ of the influenza A/B archetype, which places it closer to the epidemic threshold and so makes it more sensitive to reductions in transmission.
+However, the two archetypes also differ in generation time, and we did not assess the contribution of each separately.
 
 **Specifically targeting the highest-risk locations substantially increases the projected impact of AQI installation.**
 Across all efficacy and coverage combinations explored, targeting installation of AQI to the highest-risk locations consistently produced greater reductions in infection incidence compared to scenarios where installation was done randomly (i.e. installed in locations irrespective of transmission risk) (@fig-targeting, panel A).
@@ -542,6 +554,7 @@ Our work builds on prior studies modelling airborne infection risk indoors, spec
 Our study supports the findings of these previous studies, with our results demonstrating that heterogeneity in indoor air quality shapes population-level transmission, and that interventions focused on the highest-risk environments yield disproportionate benefits.
 Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characterized by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen.
 Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.
+Central to this is our representation of variation in transmission risk between individual locations of the same setting type, informed by measured variation in ventilation rates, as this variation determines how much can be gained by targeting interventions.
 
 In our endemic simulations, reductions in infection incidence scale with both coverage and assumed efficacy of AQIs, with larger absolute and relative effects for the influenza A/B archetype modeled than for the SARS-CoV-2 archetype.
 Near the epidemic threshold of $R\ =\ 1$, standard epidemic theory implies strongly non-linear behaviour, with small proportional reductions in transmission translating into disproportionately large changes in equilibrium incidence and prevalence when the pathogen reproduction number is closer to this threshold [@rohani2011modeling; @kermack1927a].
@@ -566,10 +579,13 @@ Our results indicate that targeting IAQ interventions to locations that contribu
 This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that improving ventilation in high-risk environments reduces epidemic risk [@wilson2026insights], as well as empirical evidence that a minority of venues account for a large share of infections [@chang2021mobility] and that transmission is highly overdispersed [@sneppen2021overdispersion; @wegehaupt2023superspreading].
 
 Our projections suggest that targeted allocation of IAQ interventions to the highest-risk locations could increase their impact at lower coverage, but identifying these locations in practice is difficult.
+Our targeted scenarios are idealised, as they assume that the riskiness of every eligible location is known.
 In this work, we used ventilation as a proxy for risk.
 This approach has the practical advantage that ventilation can be assessed without knowing how many infectious people attend each location.
 Scalable sensing systems, such as CO$_2$ monitoring, could therefore help identify poorly ventilated locations for prioritisation [@peng2021exhaled; @rudnick2003risk].
-However, transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
+However, ventilation is not routinely measured in most buildings at present.
+More widespread monitoring would be valuable both for directing interventions to the locations that need them most, and for establishing how much risk varies between locations, on which the benefit of targeting depends (see Supplementary Information).
+Ventilation is also only one component of risk: transmission requires infectious people to be present, and the resulting risk depends on their number as well as ventilation, occupancy, duration of co-presence, vocalization, and activity intensity [@wang2021airborne; @qian2021indoor].
 Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
 For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
 These strategies would require estimates of transmission burden at individual locations, or proxies for it.
@@ -591,12 +607,15 @@ We also do not explicitly differentiate short-range airborne transmission, which
 Recent work suggests that short-range exposure can substantially exceed long-range exposure in some settings [@henriques2025an], and that respiratory virus transmission pathways could interact with each other [@ijaz2025dynamics].
 Instead, we represent AQI effects via fixed efficacies that combine both the intrinsic performance of the intervention and the proportion of total transmission that is avertible by air-quality modification (see Methods).
 If AQIs affect only long-range airborne transmission, the range of efficacies we explore can also reflect different assumptions about the proportion of transmission occurring via this route.
+For example, for AQIs that prevent 80% of long-range transmission, our results for 40% efficacy correspond to half of transmission being long-range.
+Interpreted in this way, our results show that the projected impact of AQIs depends strongly on this proportion, and would be limited for pathogens transmitted mainly at short range (see Supplementary Information).
 This interpretation assumes the same proportion across setting types, though in practice it may vary with the frequency and duration of close-range interactions.
 We may therefore overestimate the impact of AQIs in settings where short-range transmission is more common than we assume.
 
 The comparative contributions of these different pathways currently remain poorly resolved, and evidence suggests that their relative contributions may vary across pathogens and contexts.
 Infectious influenza virus has been detected in fine exhaled aerosols from symptomatic cases [@yan2018infectious] and infectious SARS-CoV-2 aerosols have been shown to be emitted by COVID-19 patients [@hawks2021infectious].
 For RSV however, aerosol spread has been demonstrated experimentally but remains less well characterized than droplet and contact routes [@kulkarni2016evidence].
+Estimating the proportion of transmission that is long-range, for different pathogens and settings, would help to establish where AQIs are likely to have the greatest impact.
 Better resolving these distinct mechanisms and integrating them into the same framework would be a valuable direction for future work.
 
 A related limitation concerns our representation of within-room transmission dynamics.
@@ -675,6 +694,11 @@ knitr::kable(
 ```
 
 : Simulation parameter settings {#tbl-simulation}
+
+# Data and code availability
+
+The code used to run the simulations, analyse the results and produce the figures is available at <https://github.com/petal-code/helios-paper>, along with summary results.
+The simulations used version 1.0 of the `helios` package, which is available at <https://github.com/petal-code/helios/tree/helios-v1.0> and includes the household and school data used to generate the synthetic population.
 
 # Acknowledgements
 

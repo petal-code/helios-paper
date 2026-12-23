@@ -239,7 +239,7 @@ plot_population <- plot_age +
   theme(plot.margin = margin(2, 2, 2, 2))
 
 ggsave(
-  here::here("figures", "model_schematic", "plot.png"),
+  here::here("figures", "population_and_riskiness", "plot.png"),
   plot = plot_population,
   h = 7,
   w = 6.5,
