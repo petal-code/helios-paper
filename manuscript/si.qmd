@@ -303,7 +303,7 @@ It lies both within the range reported for SARS-CoV-2 aerosols, $0.24$ to $1.39\
 #| fig-cap: >
 #|   **Setting-specific riskiness ratio $R_s$ as a function of the pathogen decay rate $k_{\mathrm{D}}$.**
 #|   Ratios are computed from the transient airborne concentration evaluated at each setting's dwell time (Section @sec-within).
-#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout.
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used in the main analysis.
 #|   Horizontal bars show reported decay rates for each pathogen, and the shaded band their overlap; the lower bound for influenza A falls below the plotted range.
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "plot.png"))
 ```
@@ -332,7 +332,8 @@ Targeted allocation reduced SARS-CoV-2 peak daily incidence by `r decay_sensitiv
 #|   **Projected impact of AQIs in epidemic scenarios under alternative pathogen decay rates $k_{\mathrm{D}}$.**
 #|   Percentage reduction in final epidemic size (top) and peak daily incidence (bottom) relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
 #|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
-#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout, for which results are those of the main analysis.
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used in the main analysis.
+#|   The results at this rate come from that analysis.
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.png"))
 ```
 
