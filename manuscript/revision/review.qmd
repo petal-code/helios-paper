@@ -1240,3 +1240,9 @@ We reran the endemic and epidemic simulations using the same seed for each repli
 We standardised the reporting of stochastic variation throughout the manuscript and Figures 2–4.
 We now report means and 5th–95th percentiles across stochastic replicates.
 These percentiles are less sensitive to the number of replicates than the minimum and maximum.
+
+## Proofreading and clarifications
+
+We proofread the manuscript and Supplementary Information, corrected errors in grammar, punctuation and figure references, and standardised notation, units and the presentation of Figures 2–4.
+We also clarified that annual incidence includes reinfections.
+In the comparison of random and targeted allocation, we corrected “a 20% reduction” in coverage to “20 percentage points less coverage”.
