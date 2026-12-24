@@ -228,7 +228,7 @@ where $\beta_s$ is the transmissibility of a location with riskiness multiplier 
 
 We set $\beta_s$ using a 3:3:3:1 ratio of setting-specific transmissibility parameters $\beta_{\text{household}}:[\beta_{\text{school}} \text { or } \beta_{\text{workplace}}]:\beta_{\text{leisure}}:\beta_{\text{community}}$.
 These ratios are informed by prior estimates of the proportion of transmission that occurs within each setting [@Fergusonetal2006; @bi2021insights; @ferretti2024digital], with the split between leisure venues and the community assumed.
-We set the sum over $\beta_s$ based on the particular pathogen in order to achieve a given effective reproduction number (Section @sec-archetypes).
+For each pathogen archetype, we scaled the setting-specific transmissibility parameters $\beta_s$ to match the final epidemic size expected for the target basic reproduction number $R_0$ (Section @sec-archetypes).
 
 ### Variation in risk within settings {#sec-within}
 
