@@ -848,7 +848,7 @@ This provides a consistent basis for comparison without implying that small diff
 For example, peak daily incidence values previously reported as 7.06 and 6.30 per 1,000 are now reported to one decimal place.
 The values themselves have also changed, as we have since rerun the simulations (please see “Paired seeds” below):
 
-> Line X: “For the influenza A/B archetype at 60% efficacy, the random strategy required 60% coverage to reach a peak daily incidence of `r flu_peak_incidence("Random", 0.6)` per 1,000, while the targeted strategy achieved lower results with only 40% coverage, producing a peak daily incidence of `r flu_peak_incidence("Targeted", 0.4)` per 1,000”
+> Line X: “For the influenza A/B archetype at 60% efficacy, peak daily incidence under random allocation at 60% coverage was `r flu_peak_incidence("Random", 0.6)` per 1,000, compared with `r flu_peak_incidence("Targeted", 0.4)` per 1,000 under targeted allocation at 40% coverage”
 
 ::: {.callout-note collapse="true" title="Comment 14"}
 Why is the model only run 25 times?
