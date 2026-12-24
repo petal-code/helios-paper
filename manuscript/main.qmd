@@ -528,7 +528,7 @@ knitr::include_graphics(here::here("figures", "endemic_targeting", "plot.png"))
 knitr::include_graphics(here::here("figures", "epidemic_scenario", "plot.png"))
 ```
 
-Increasing either efficacy or coverage yielded similar increases in the impact on epidemic peak and final size.
+Under random allocation, increasing either efficacy or coverage often yielded similar increases in the impact on epidemic peak and final size.
 For the influenza A/B archetype, expanding randomly allocated coverage from 40% to 60% at 40% efficacy lowered the final epidemic size by `r format_result(epidemic_reduction(0.4, 0.6), scale = 100)`%, approximately matching the `r format_result(epidemic_reduction(0.6, 0.4), scale = 100)`% from instead increasing efficacy from 40% to 60% while holding coverage at 40% (@fig-epidemic, panel E).
 
 As with our endemic scenario results, targeted AQI strategies achieved similar reductions in infection incidence at lower coverage levels than the random strategy.
