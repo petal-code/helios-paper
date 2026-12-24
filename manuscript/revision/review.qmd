@@ -140,7 +140,7 @@ In the subsection “Indoor air quality motivated variation in riskiness between
 In the subsection “Disease and AQI scenario modelling”, we now state the outcome metrics used for the epidemic scenarios alongside those for the endemic scenarios.
 The Supplementary Information gives the equation used to calculate each metric.
 
-> Line X: “For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the time-period simulated.”
+> Line X: “For endemic scenarios, we computed annualized disease incidence and average prevalence of active infection over the period simulated.”
 
 > Line X: “For epidemic scenarios, we computed epidemic final size and peak infection incidence as metrics to assess AQI impact.”
 
@@ -395,7 +395,7 @@ We have revised the targeting discussion to more directly discuss alternative st
 > Alternative strategies could aim to more directly prioritise locations based on transmission burden or expected infections prevented per unit floor area.
 > For example, a moderately ventilated location could take priority over a poorly ventilated one if differences in attendance and exposure were expected to produce a greater number of infections.
 > These strategies would require estimates of transmission burden at individual locations, or proxies for it.
-> The exact location in which infection occurs is not typically observed and is difficult to identify via traditional contact-tracing based methods, especially in the context of asymptomatic or pre-symptomatic transmission (as for COVID-19 [@he2020temporal; @johansson2021sarscov]) and constraints on the resourcing of contact tracing infrastructure [@lash2021covid].
+> The exact location in which infection occurs is not typically observed and is difficult to identify using traditional methods based on contact tracing, especially in the context of asymptomatic or pre-symptomatic transmission (as for COVID-19 [@he2020temporal; @johansson2021sarscov]) and constraints on the resourcing of contact tracing infrastructure [@lash2021covid].
 > Previous work has highlighted the promise of digital contact tracing as a way to provide time-stamped proximity records that strengthen case–context linkage when recall is incomplete and exposure windows span multiple venues [@kendall2023epidemiological].
 > Similarly, previous work has highlighted that aggregated mobile network data can quantify venue-level person-time and crowding from anonymized device movements to estimate setting-specific exposure and risk [@chang2021mobility].”
 
@@ -433,7 +433,7 @@ We agree that the statement regarding lacking a coherent framework was overstate
 We have summarized and cited studies using mechanistic modelling to study indoor airborne infection risk, including the five papers mentioned above, in the Background and Discussion sections.
 
 > Line X: “This framework has been applied in a variety of studies, including using measured CO$_2$ concentrations to estimate the infection risk in a room [@rudnick2003risk], studying emission and clearance of pathogens indoors through ventilation and air disinfection [@nicas2005toward], comparing Wells–Riley to dose–response methods using measured pathogen counts [@szeto2010review], and incorporating imperfect room-mixing and stochasticity [@noakes2009mathematical; @edwards2024the].
-> More recently, the CARA tool developed at CERN estimated the risk of SARS-CoV-2 transmission in a single room, taking into account the impact of ventilation, filtration, masking and vaccination [@henriques2022modelling], with a followup study separating short and long range airborne transmission to capture the contributions from each [@henriques2025an].
+> More recently, the CARA tool developed at CERN estimated the risk of SARS-CoV-2 transmission in a single room, taking into account the impact of ventilation, filtration, masking and vaccination [@henriques2022modelling], with a follow-up study separating short- and long-range airborne transmission to capture the contributions from each [@henriques2025an].
 > These studies establish methods for estimating infection risk within a room/building, but do not track the spread throughout a population.”
 
 ::: {.callout-note collapse="true" title="Comment 12"}
@@ -640,7 +640,8 @@ We have added a paragraph to the Background introducing the Wells–Riley framew
 
 We also have added a new paragraph describing studies that combine population-level models with Wells–Riley to study epidemic dynamics, and how our work differs from them, as well as a paragraph in the discussion section that highlights the novelty of our framework compared to previous studies.
 
-> Line X: “Our work extends this literature in several key ways - notably, we consider endemic transmission of existing pathogens characterized by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen.
+> Line X: “Our work extends this literature in several key ways.
+> In particular, we consider endemic transmission of existing pathogens characterized by both waning immunity and extensive population-level reinfection; this is in addition to the results presented that examine the role of AQIs during epidemic and pandemic scenarios following the emergence of a novel pathogen.
 > Additionally, we systematically assess how impact depends jointly on intervention efficacy, coverage and allocation strategy.”
 
 ::: {.callout-note collapse="true" title="Comment 4"}
@@ -765,7 +766,7 @@ In particular, we now explicitly describe efficacy as an assumed reduction in fo
 
 The abstract now introduces the quantitative results as:
 
-> Line X: “In model projections at 20% AQI intervention coverage and an assumed 80% reduction in location-specific force of infection, annualized incidence was reduced…”
+> Line X: “In model projections at 20% AQI coverage and an assumed 80% reduction in location-specific force of infection, annualized incidence was reduced…”
 
 The revised results headings include:
 
@@ -882,7 +883,7 @@ We have replaced uses of “significant” and “significantly” in the result
 
 For example, “significantly increased reductions” is now “larger reductions” in the results:
 
-> Line X: “Increasing coverage or efficacy both led to larger reductions in infection incidence”
+> Line X: “Increasing either coverage or efficacy led to larger reductions in infection incidence”
 
 In the discussion, “significant reductions” is now “substantial reductions”:
 
@@ -948,7 +949,7 @@ We have now added a new paragraph to the background section that describes the V
 We also added a paragraph to the discussion section that compares our framework to these studies, and how our work extends analysis done in previous studies.
 We also cite VAPOR's findings on improving ventilation in high-risk environments where we discuss targeting:
 
-> Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that improving ventilation in high-risk environments reduces epidemic risk [@wilson2026insights], …”
+> Line X: “This pattern is consistent with previous theoretical work highlighting that strategic allocation of general transmission-reducing measures outperforms random allocation and that the two converge only at very high coverage [@tanaka2014random; @hadjichrysanthou2015epidemic], with recent modelling showing that improving ventilation in high-risk environments reduces epidemic risk [@wilson2026insights], …”
 
 ::: {.callout-note collapse="true" title="Comment 2"}
 The work would benefit from a much clearer explanation of precisely how information from the indoor-air model enters the individual-based epidemiological model.
