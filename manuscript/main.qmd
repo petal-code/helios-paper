@@ -472,7 +472,7 @@ Next, we evaluated the impact of AQIs on infection incidence across two epidemic
 Across both epidemic archetypes, higher efficacy or wider coverage led to reductions in infection incidence across all metrics considered.
 Without intervention, peak daily incidence was `r epidemic_result("flu", "peak_daily_incidence")` per 1,000 for the influenza A/B archetype and `r epidemic_result("sars_cov_2", "peak_daily_incidence")` per 1,000 for the SARS-CoV-2 archetype.
 Final epidemic sizes were `r epidemic_result("flu", "epidemic_final_size")` and `r epidemic_result("sars_cov_2", "epidemic_final_size")` of the population, respectively.
-As with our results examining endemic scenarios, the impact of AQI installation was more pronounced in the influenza A/B archetype.
+As with our results examining endemic scenarios, the proportional impact of AQI installation was more pronounced in the influenza A/B archetype.
 Random AQI installation at 40% coverage and 60% efficacy reduced final epidemic size by `r epidemic_result("flu", "epidemic_final_size", "Random", 0.6, 0.4, reduction = TRUE)` for the influenza A/B archetype, compared with `r epidemic_result("sars_cov_2", "epidemic_final_size", "Random", 0.6, 0.4, reduction = TRUE)` for the SARS-CoV-2 archetype (@fig-epidemic, panels A and E).
 
 ```{r}
@@ -564,7 +564,7 @@ For example, coverage of 40% of non-household floor area with AQIs with efficacy
 Crucially, because overall annual infection incidence for the SARS-CoV-2 archetype is higher, this still translates into sizeable reductions in absolute burden, even though it remains a (relatively) smaller fraction of total burden.
 In both cases, achieving substantial impact (e.g. \>30% reduction) was contingent on comparatively high levels of coverage and/or efficacy: to achieve 30% reduction at assumed 60% efficacy required approximately 90% and approximately 45% coverage for the SARS-CoV-2 and influenza A/B archetypes, respectively.
 
-In our modeled epidemic scenarios, installed AQIs reduced the final epidemic size and peak incidence with more pronounced effects again for the influenza A/B archetype than for the SARS-CoV-2 archetype.
+In our modeled epidemic scenarios, installed AQIs reduced the final epidemic size and peak incidence, with larger proportional reductions for the influenza A/B archetype than for the SARS-CoV-2 archetype.
 Our modeled results show that AQIs of modest efficacy and floor-area coverage are unlikely to achieve containment of the most highly transmissible pathogens on their own.
 However, these results also indicate that these measures could still play a role in both reducing and slowing epidemic growth and associated population-level spread, buying time for the development of countermeasures under accelerated (but still delayed relative to epidemic onset) timelines, as with the Coalition for Epidemic Preparedness Innovations’ 100 Days Mission.
 Moreover, by lowering baseline transmission in public and community venues, IAQ improvements may also reduce reliance on disruptive measures such as prolonged school or business closures, which carry documented and persistent educational and macroeconomic costs [@oecd2020learning; @haw2022optimizing; @rothwell2024global].
