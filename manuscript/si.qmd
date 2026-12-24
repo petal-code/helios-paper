@@ -140,7 +140,7 @@ A background force of infection term applies to all individuals regardless of th
 
 All children were assumed to attend school.
 School assignments were fixed throughout the duration of the simulation.
-To inform the distribution of school sizes, we used national-level US school data for 2019-2020 from the National Center for Education Statistics, available from de Brey et al. [@deBrey2023Digest].
+To inform the distribution of school sizes, we used national-level US school data for 2019–2020 from the National Center for Education Statistics, available from de Brey et al. [@deBrey2023Digest].
 We sampled with replacement from this list of school sizes.
 All schools categorised as prekindergarten, elementary, middle, or secondary and high were included.
 School sizes were provided in ranges (e.g. "500 to 599"), so we used the midpoint (e.g. 550).
@@ -222,13 +222,13 @@ Transmissibility varied between locations in a setting according to
 $$
 \beta_{j, s} = \gamma_{j, s} \beta_s,
 $$
-where $\beta_s$ is the transmissibility of a location with riskiness multiplier one (Section @sec-between) and $\gamma_{j, s}$ are location-specific relative riskiness parameters (Section @sec-within).
+where $\beta_s$ is the transmissibility of a location with riskiness multiplier one (Section @sec-between) and $\gamma_{j,s}$ is the location-specific riskiness multiplier (Section @sec-within).
 
 ### Variation in risk between settings {#sec-between}
 
 We set $\beta_s$ using a 3:3:3:1 ratio of setting-specific transmissibility parameters $\beta_{\text{household}}:[\beta_{\text{school}} \text { or } \beta_{\text{workplace}}]:\beta_{\text{leisure}}:\beta_{\text{community}}$.
 These ratios are informed by prior estimates of the proportion of transmission that occurs within each setting [@Fergusonetal2006; @bi2021insights; @ferretti2024digital], with the split between leisure venues and the community assumed.
-We set the sum over $\beta_s$ based on the particular pathogen in order to achieve a given effective reproduction number (Section @sec-archetypes).
+For each pathogen archetype, we scaled the setting-specific transmissibility parameters $\beta_s$ to match the final epidemic size expected for the target basic reproduction number $R_0$ (Section @sec-archetypes).
 
 ### Variation in risk within settings {#sec-within}
 
@@ -267,8 +267,8 @@ C_{\mathrm{ss}} &= \frac{I\pi}{\alpha\nu}, \\
 \alpha &= \frac{Q}{\nu} + k_{\mathrm{D}},
 \end{aligned}
 $$
-where $\nu = ND_sH$ is room volume ($N$ maximum occupants; floor area per person $D_s$; room height $H = 2.5\mathrm{m}$), $Q$ is volumetric airflow ($Q/\nu$ gives ACH), $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$ is the viral decay rate, $I = 1$ is the number of infectors, and $\pi = 27\,\mathrm{h}^{-1}$ is the infectious-unit emission rate [@blatchley2023quantitative].
-Floor area per person was parameterised as: $D_{\text{household}} = 20$, $D_{\text{school}} = 3.33$, $D_{\text{workplace}} = 10$, $D_{\text{leisure}} = 2$, based on ASHRAE Standard 62.1 (Table 6.1) [@ASHRAE].
+where $\nu = ND_sH$ is room volume ($N$ maximum occupants; floor area per person $D_s$; room height $H = 2.5\,\mathrm{m}$), $Q$ is volumetric airflow ($Q/\nu$ gives ACH), $k_{\mathrm{D}} = 0.64\,\mathrm{h}^{-1}$ is the viral decay rate, $I = 1$ is the number of infectors, and $\pi = 27\,\mathrm{h}^{-1}$ is the infectious-unit emission rate [@blatchley2023quantitative].
+We used the following values for floor area per person (in $\mathrm{m}^2$): $D_{\text{household}} = 20$, $D_{\text{school}} = 3.33$, $D_{\text{workplace}} = 10$, $D_{\text{leisure}} = 2$, based on ASHRAE Standard 62.1 (Table 6.1) [@ASHRAE].
 The probability of infection after dwell time $\tau$ is
 
 $$
@@ -282,7 +282,7 @@ Holding the other exposure parameters fixed, the lower and upper ends of the ACH
 The ratio of these probabilities (upper divided by lower) defined the setting-specific riskiness ratio $R_s$, ranging from 2.5-fold (households) to 6.35-fold (workplaces).
 Room height, floor area per person, breathing rate, $\pi$ and $r$ scale both probabilities by similar amounts, so they have little effect on $R_s$ except at very low occupancy.
 The riskiness ratios are therefore determined mainly by the ACH range and $k_{\mathrm{D}}$, and additionally by the dwell time for leisure venues.
-For each setting and riskiness ratio, we set $\sigma_{\log,s}$ to the value that places approximately 80% of the probability mass of the truncated lognormal distribution within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail, identified through numerical optimization.
+For each setting and riskiness ratio, we used numerical optimisation to select $\sigma_{\log,s}$ so that approximately 80% of the probability mass of the truncated lognormal distribution lay within the range $[\frac{1}{\sqrt{R_s/2}}, \sqrt{R_{s}/2}]$, with 10% of the mass in each tail.
 
 #### Sensitivity to pathogen-specific parameters
 
@@ -303,7 +303,7 @@ It lies both within the range reported for SARS-CoV-2 aerosols, $0.24$ to $1.39\
 #| fig-cap: >
 #|   **Setting-specific riskiness ratio $R_s$ as a function of the pathogen decay rate $k_{\mathrm{D}}$.**
 #|   Ratios are computed from the transient airborne concentration evaluated at each setting's dwell time (Section @sec-within).
-#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout.
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used in the main analysis.
 #|   Horizontal bars show reported decay rates for each pathogen, and the shaded band their overlap; the lower bound for influenza A falls below the plotted range.
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "plot.png"))
 ```
@@ -332,7 +332,8 @@ Targeted allocation reduced SARS-CoV-2 peak daily incidence by `r decay_sensitiv
 #|   **Projected impact of AQIs in epidemic scenarios under alternative pathogen decay rates $k_{\mathrm{D}}$.**
 #|   Percentage reduction in final epidemic size (top) and peak daily incidence (bottom) relative to no AQIs, for random and targeted allocation at 40% coverage and 60% efficacy.
 #|   Points show the mean and error bars show the 5th–95th percentiles across 50 stochastic simulations.
-#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used throughout, for which results are those of the main analysis.
+#|   The dashed line marks $0.64\,\mathrm{h}^{-1}$, the value used in the main analysis.
+#|   The results at this rate come from that analysis.
 knitr::include_graphics(here::here("figures", "decay_sensitivity", "simulations.png"))
 ```
 
@@ -542,11 +543,11 @@ To quantify the impact of AQIs on disease transmission, we summarised each model
 ## Endemic scenarios
 
 For endemic scenarios, we simulated 40 years of transmission dynamics.
-The first ten years served as a burn-in, with years 11-20 used as the baseline period without interventions.
-AQIs were implemented at the beginning of year 21, with outcomes assessed during years 31-40.
+The first ten years served as a burn-in, with years 11–20 used as the baseline period without interventions.
+AQIs were implemented at the beginning of year 21, with outcomes assessed during years 31–40.
 We considered two output metrics: the annualized disease incidence and active infection prevalence.
 
-Annual incidence is the proportion of the population newly infected over one year,
+Annual incidence is the number of new infections during a year, including reinfections, divided by the population size,
 
 $$
 \text{Annual incidence} = \frac{1}{N} \sum_{t \in \mathcal{T}} E_{\text{new}}(t),
@@ -591,7 +592,7 @@ Each simulation runs on a single core, so the scenarios and stochastic replicate
 We measured the run time of the version of `helios` used in this study (v1.0; <https://github.com/petal-code/helios/tree/helios-v1.0>) across a range of population sizes and simulated durations.
 Simulations used the settings of our endemic analyses for the SARS-CoV-2 archetype, with AQIs installed at 40% coverage and 60% efficacy from the start of the simulation.
 We varied the population from 10,000 to 300,000 individuals whilst simulating one year, and varied the duration from 1 to 40 years for the population of 50,000 used in our main analyses.
-For each combination we ran three stochastic replicates, and report the median time taken to run a complete simulation.
+For each combination, we ran three stochastic replicates and report the median time taken to run a complete simulation.
 Timings were obtained on a four-core virtual machine with a 2.3 GHz Intel Xeon processor, with each simulation using a single core and up to three running at once.
 
 A 40-year simulation of 50,000 individuals, as used in our endemic analyses, took `r minutes("total_seconds_median", years = 40)` minutes.
