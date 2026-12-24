@@ -1066,7 +1066,7 @@ We have also qualified the interpretation in the Results:
 
 In the Discussion, we describe the value of identifying these locations:
 
-> Line X: “Our results indicate that targeting IAQ interventions to locations that contribute disproportionately to onward transmission yields larger population-level benefits than random allocation at the same coverage, with the advantage of targeting greatest when coverage is low and diminishing as coverage approaches saturation.”
+> Line X: “Our results indicate that identifying and targeting locations with disproportionately high transmission risk yields larger population-level benefits than random allocation at the same coverage, with the advantage of targeting greatest when coverage is low and diminishing as coverage approaches saturation.”
 
 We have also revised our discussion of how feasible this would be in practice, including the potential for indoor air monitoring to identify poorly ventilated locations, and why ventilation and other observable proxies capture transmission risk imperfectly:
 
