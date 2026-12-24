@@ -566,7 +566,7 @@ In both cases, achieving substantial impact (e.g. \>30% reduction) was contingen
 
 In our modeled epidemic scenarios, installed AQIs reduced the final epidemic size and peak incidence with more pronounced effects again for the influenza A/B archetype than for the SARS-CoV-2 archetype.
 Our modeled results show that AQIs of modest efficacy and floor-area coverage are unlikely to achieve containment of the most highly transmissible pathogens on their own.
-However, these results also indicate that these measures could still play a role in both reducing and slowing epidemic growth and associated population-level spread, buying time for the development of countermeasures under accelerated (but still delayed relative to epidemic onset) timelines, as with the Coalition for Epidemic Preparedness’ 100 Days Mission.
+However, these results also indicate that these measures could still play a role in both reducing and slowing epidemic growth and associated population-level spread, buying time for the development of countermeasures under accelerated (but still delayed relative to epidemic onset) timelines, as with the Coalition for Epidemic Preparedness Innovations’ 100 Days Mission.
 Moreover, by lowering baseline transmission in public and community venues, IAQ improvements may also reduce reliance on disruptive measures such as prolonged school or business closures, which carry documented and persistent educational and macroeconomic costs [@oecd2020learning; @haw2022optimizing; @rothwell2024global].
 Together, these results position clean indoor air as a supportive component of layered epidemic control, even if not a standalone panacea for it.
 
