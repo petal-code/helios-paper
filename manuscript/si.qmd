@@ -547,7 +547,7 @@ The first ten years served as a burn-in, with years 11–20 used as the baseline
 AQIs were implemented at the beginning of year 21, with outcomes assessed during years 31–40.
 We considered two output metrics: the annualized disease incidence and active infection prevalence.
 
-Annual incidence is the proportion of the population newly infected over one year,
+Annual incidence is the number of new infections during a year, including reinfections, divided by the population size,
 
 $$
 \text{Annual incidence} = \frac{1}{N} \sum_{t \in \mathcal{T}} E_{\text{new}}(t),
